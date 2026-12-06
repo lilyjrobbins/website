@@ -477,6 +477,11 @@ h1{font-size:clamp(36px,5vw,64px);font-weight:500;line-height:1;letter-spacing:-
  .vrow .vid figcaption{font-size:16px}
 }
 .note{max-width:min(24ch,calc(100vw - 40px))!important}
+
+/* 7 Dec: clearer Back and Next */
+.controls button.nav{border:2px solid var(--ink)!important;font-weight:500;min-height:48px}
+.controls button#next{background:var(--ink);color:#F6F1E7}
+.controls button.nav:active{transform:translateY(1px)}
 </style>
 </head>
 <body>
@@ -610,7 +615,10 @@ function show(i){if(i<0){close();return}if(i>=S.length){close();return}
  const c=opening?"pop":"turn";spread.classList.remove("turn","pop");void spread.offsetWidth;spread.classList.add(c);sync()}
 function sync(){[...tabs.children].forEach((b,k)=>b.setAttribute("aria-current",k===cur?"true":"false"));$("count").textContent=cur<0?"":(cur+1)+" of "+S.length;document.body.classList.toggle("shut",cur<0);
  $("prev").textContent=cur<=0?"Close":"Back";$("prev").hidden=cur<0;
- $("next").textContent=cur<0?"Open":cur===S.length-1?"Close":"Next";sendHeight()}
+ $("next").textContent=cur<0?"Open":cur===S.length-1?"Close":"Next";sendHeight();sendState()}
+function sendState(){requestAnimationFrame(()=>{const c=document.querySelector(".controls").getBoundingClientRect();try{parent.postMessage({journey2State:{open:cur>=0,cur,total:S.length,prev:$("prev").textContent,next:$("next").textContent,ctrlTop:c.top+scrollY,ctrlH:c.height}},"*")}catch(e){}})}
+addEventListener("resize",sendState);
+addEventListener("message",e=>{const d=e.data||{};if(d.journey2Go==="next")$("next").click();if(d.journey2Go==="prev")$("prev").click()});
 $("cover").addEventListener("click",()=>show(0));
 $("prev").addEventListener("click",()=>show(cur-1));
 $("next").addEventListener("click",()=>show(cur+1));

@@ -770,6 +770,15 @@ html{scroll-padding-top:84px}
 }
 
 @media (max-width:620px){#where-i-work .where,.inside2-head{row-gap:0!important}.inside2-head form{margin-top:20px!important}#where-i-work .sue-links{margin-top:18px}}
+
+/* 7 Dec: floating Back and Next while reading the passport */
+.pbar{position:fixed;left:50%;bottom:max(16px,env(safe-area-inset-bottom));transform:translateX(-50%);z-index:60;display:flex;align-items:center;gap:6px;padding:6px;background:#FFFEFB;border:2px solid var(--ink);border-radius:999px;box-shadow:0 14px 30px -12px rgba(26,34,56,.5)}
+.pbar[hidden]{display:none}
+.pbar button{font:inherit;font-size:16px;font-weight:500;min-height:48px;min-width:96px;padding:0 18px;border-radius:999px;border:0;background:none;color:var(--ink);cursor:pointer}
+.pbar button.go-next{background:var(--ink);color:#F6F1E7}
+.pbar span{font-family:var(--typed,monospace);font-size:13px;color:var(--soft);min-width:56px;text-align:center}
+@media (prefers-reduced-motion:no-preference){.pbar{animation:pbarIn .2s ease-out}}
+@keyframes pbarIn{from{opacity:0;transform:translate(-50%,10px)}}
 </style>
 
 <div class="wrap">
@@ -1077,7 +1086,7 @@ html{scroll-padding-top:84px}
   </template>
 
   <section aria-label="Where I've been" class="road-sec" id="passport">
-    <iframe id="journey2" src="/journey2.html?v=1796590823" title="Where I've been: a maker's passport" style="width:100%;height:900px;border:0;display:block;background:transparent;color-scheme:light only" loading="lazy"></iframe>
+    <iframe id="journey2" src="/journey2.html?v=1796594063" title="Where I've been: a maker's passport" style="width:100%;height:900px;border:0;display:block;background:transparent;color-scheme:light only" loading="lazy"></iframe>
 
   </section>
   <section class="about-follow paddock" id="about-subscribe" aria-labelledby="about-follow-h">
@@ -1294,5 +1303,18 @@ addEventListener("message",e=>{const d=e.data||{};const f=document.getElementByI
 </script>
 <script>
 
+</script>
+
+<div class="pbar" id="pbar" hidden><button type="button" data-go="prev">Back</button><span id="pbar-count"></span><button type="button" data-go="next" class="go-next">Next</button></div>
+<script>
+(function(){const bar=document.getElementById("pbar");if(!bar)return;let st=null;
+ function frame(){return document.getElementById("journey2")}
+ function place(){const f=frame();if(!st||!f||!st.open||f.closest("main[hidden]")){bar.hidden=true;return}
+  const r=f.getBoundingClientRect(),vh=innerHeight;const inView=r.top<vh-80&&r.bottom>120;
+  const ct=r.top+st.ctrlTop,cb=ct+st.ctrlH;const ctrlsVisible=ct>=70&&cb<=vh;
+  bar.hidden=!(inView&&!ctrlsVisible)}
+ addEventListener("message",e=>{const d=e.data||{};if(d.journey2State){st=d.journey2State;bar.querySelector('[data-go="prev"]').textContent=st.prev;bar.querySelector('[data-go="next"]').textContent=st.next;document.getElementById("pbar-count").textContent=st.open?(st.cur+1)+" of "+st.total:"";place()}});
+ bar.addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;const f=frame();if(f)f.contentWindow.postMessage({journey2Go:b.dataset.go},"*")});
+ addEventListener("scroll",place,{passive:true});addEventListener("resize",place)})();
 </script>
 </body></html>
