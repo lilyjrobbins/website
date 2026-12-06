@@ -482,6 +482,25 @@ h1{font-size:clamp(36px,5vw,64px);font-weight:500;line-height:1;letter-spacing:-
 .controls button.nav{border:2px solid var(--ink)!important;font-weight:500;min-height:48px}
 .controls button#next{background:var(--ink);color:#F6F1E7}
 .controls button.nav:active{transform:translateY(1px)}
+
+/* 7 Dec: Back and Next sit above the passport and never move; a counter instead of circles at every size */
+.stage > .controls{margin:0 0 14px!important;justify-content:space-between!important;flex-wrap:nowrap!important;gap:10px}
+.stage > .controls .tabs{display:none!important}
+.stage > .controls .count{display:inline-block!important}
+.stage > .controls button.nav{flex:0 0 auto;min-width:112px;max-width:none}
+body.shut .stage > .controls{display:none!important}
+.crest img{width:72%;height:auto;display:block;margin:0 auto}
+.crest{display:flex!important;align-items:center;justify-content:center;font-size:0!important}
+/* logos always on one line */
+.lstrip.still .ltrack{flex-wrap:nowrap!important}
+.lstrip .ltrack .lg{flex:0 1 auto;min-width:0}
+.lstrip .ltrack img{max-width:min(110px,100%)}
+/* Nick on the Framework page */
+.page.left{position:relative}
+.sb-face.fw{position:absolute;top:14%;right:7%;z-index:3;transform:rotate(6deg)}
+@media (max-width:760px){.sb-face.fw{top:-6px;right:14px}}
+.sb-face.fw{z-index:20!important}@media (max-width:760px){.page.left:has(.sb-face.fw){padding-top:30px!important}.sb-face.fw{top:4px!important;right:18px!important}}
+@media (max-width:420px){.stage > .controls button.nav{min-width:0!important;flex:1 1 0!important;padding:0 10px!important}.stage > .controls .count{min-width:50px!important}}
 </style>
 </head>
 <body>
@@ -490,6 +509,13 @@ h1{font-size:clamp(36px,5vw,64px);font-weight:500;line-height:1;letter-spacing:-
 <p class="sub">Open it and flip through.</p>
 
 <div class="stage">
+<div class="controls">
+  <button class="nav" type="button" id="prev">Back</button>
+  <div class="tabs" id="tabs" aria-label="Stamps"></div>
+  <span class="count" id="count" aria-live="polite"></span>
+  <button class="nav" type="button" id="next">Open</button>
+</div>
+
   <div class="closed" id="closed">
     <p class="note">This one isn't real. I have three, and the fourth will be Australian<svg viewBox="0 0 74 34" aria-hidden="true"><path d="M4 8 C 26 30, 48 30, 68 16" fill="none" stroke="#9B2D24" stroke-width="1.8" stroke-linecap="round"/><path d="M60 12 L69 15 L64 23" fill="none" stroke="#9B2D24" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></p>
     <div class="pstack">
@@ -498,7 +524,7 @@ h1{font-size:clamp(36px,5vw,64px);font-weight:500;line-height:1;letter-spacing:-
       <div class="pp ca" aria-hidden="true"><span class="pt">PASSPORT<br>PASSEPORT</span><svg class="leaf" viewBox="0 0 100 100"><path d="M50 6l7 14 9-4-3 22 13-15 3 8 11-2-4 13 5 3-21 17 2 8-20-3v24h-4V71l-20 3 2-8-21-17 5-3-4-13 11 2 3-8 13 15-3-22 9 4z" fill="none" stroke="#C9A85C" stroke-width="2"/></svg><span class="pt">CANADA</span></div>
       <button class="coverpage" type="button" id="cover" aria-label="Open the passport">
       <span class="t0">PASSPORT</span>
-      <span class="crest">L</span>
+      <span class="crest"><img src="img/lily-brand-mark-paper.svg" alt=""></span>
       <span class="t1">OF A MAKER</span>
       <span class="t2">Lily Robbins</span>
       <span class="open">Open it</span>
@@ -508,15 +534,9 @@ h1{font-size:clamp(36px,5vw,64px);font-weight:500;line-height:1;letter-spacing:-
   </div>
   <div class="spread" id="spread" aria-live="polite" hidden></div>
 </div>
-<div class="controls">
-  <button class="nav" type="button" id="prev">Back</button>
-  <div class="tabs" id="tabs" aria-label="Stamps"></div>
-  <span class="count" id="count" aria-live="polite"></span>
-  <button class="nav" type="button" id="next">Open</button>
-</div>
 
 <script>
-const L=n=>/^https?:/.test(n)?n:"img/logos/"+n+".png";
+const L=n=>/^https?:|\//.test(n)?n:"img/logos/"+n+".png";
 const S=[
 {data:true,h:"Passport of a maker"},
 {city:"Tel Aviv",country:"Israel",yr:"2013-14",h:"Radio and news",
@@ -540,7 +560,7 @@ const S=[
  items:[["Travel Coordinator, RUSH","Managing travel for a cast and crew of 100+, for Nine Network and Endemol Shine Australia."]],
  minis:["Amman","Dubai","Bangkok"],
  logos:[["rush","RUSH"],["nine-network","Nine Network"],["endemol-shine-australia","Endemol Shine Australia"]]},
-{city:"Melbourne",country:"Australia",yr:"2023",h:"An innovation course",scrap:1,
+{city:"Melbourne",country:"Australia",yr:"2023",h:"An innovation course",scrap:1,logos:[["img/journey/hex-logo.svg","Hex"]],
  vids:[["https://www.youtube.com/embed/5xOKu7cmloI","the course trailer","top:7%"]],
  ph:[["img/journey/hex-by-expert.jpg","the course, built expert by expert",1600/883,"left:6%;top:54%;width:88%;right:auto;bottom:auto"]],
  items:[["Content Designer, Hex","102 e-learning modules in two weeks for the innovation course, built in Notion."]],
@@ -550,9 +570,9 @@ const S=[
  vids:[["https://www.youtube.com/embed/Hg1hayP6ffQ","a Coax video I made","top:7%"]],
  ph:[],
  card:"<div class='coax' style='top:53%;transform:rotate(1.5deg)'><p class='cx-k'>Coax</p><p class='cx-h'>Your customer interactions = one Coax conversation</p><div class='cx-b in'>Hi, are you open this Saturday?</div><div class='cx-b out'>We are! Want me to book you in?</div><div class='cx-ch'><span>Phone</span><span>SMS</span><span>Email</span><span>WhatsApp</span><span>Instagram</span><span>Google Reviews</span></div></div>",
- logos:[["coax","Coax"],["https://excitation.com.au/dist/asset/ex-logo-8.png","Excitation"]],
+ logos:[["img/journey/coax-logo.png","Coax"]],
  items:[["SaaS sales, operations and marketing","For Coax, an Australian app that brings every customer message into one conversation."],["Spoke with over 500 business owners in two years",""],["Brought the company from $0 to $500k a month in recurring revenue",""]]},
-{city:"Melbourne",country:"Australia",yr:"2025",h:"Brand and community",
+{city:"Melbourne",country:"Australia",yr:"2025",h:"Brand and community",face:["img/journey/nick-avatar.jpg","Nick Parker"],logos:[["img/journey/framework-logo.png","Framework"]],
  vids:[["https://www.youtube.com/embed/JUBfVEE7l3M","Framework, on video","top:7%"]],
  ph:[["img/journey/fwk.jpg","the Framework landing page",4/5,"left:6%;top:50%;width:44%;right:auto;bottom:auto"],["img/journey/nick.jpg","Nick",4/5,"left:auto;right:6%;top:58%;width:34%;bottom:auto"]],
  items:[["Brand and community, Framework","Working with Nick Parker on Framework, his community for creatives and entrepreneurs: Breath. Brand. Business."],["Got Framework's Skool community up and running",""]]},
@@ -590,7 +610,7 @@ function show(i){if(i<0){close();return}if(i>=S.length){close();return}
  spread.classList.remove("turn","pop");void spread.offsetWidth;spread.classList.add(opening?"pop":"turn");sync();return}
  const two=s.ph.length>1;
  const wfor=r=>r>=1.5?84:r>=1.2?74:r>=0.95?62:52;
- const kk=SKK[s.city];spread.innerHTML=`<div class="page left">${(s.vids||[]).length>1?'<div class="vrow">':""}${(s.vids||[]).map(v=>{const id=v[0].split("/").pop();const th=id==="_F011PsroGo"?"hqdefault":"hq720";return `<figure class="vid"><a class="vf" ${v[3]?"":`data-yt="${id}"`} href="${v[3]||("https://www.youtube.com/watch?v="+id)}" target="_blank" rel="noopener noreferrer" aria-label="Play ${esc(v[1])} on YouTube"><img src="https://i.ytimg.com/vi/${id}/${th}.jpg" alt=""><span class="play" aria-hidden="true"></span></a><figcaption>${esc(v[1])}</figcaption></figure>`}).join("")}${(s.vids||[]).length>1?"</div>":""}${s.proof?`<div class="sue-scrap">
+ const kk=SKK[s.city];spread.innerHTML=`<div class="page left">${(s.vids||[]).length>1?'<div class="vrow">':""}${(s.vids||[]).map(v=>{const id=v[0].split("/").pop();const th=id==="_F011PsroGo"?"hqdefault":"hq720";return `<figure class="vid"><a class="vf" ${v[3]?"":`data-yt="${id}"`} href="${v[3]||("https://www.youtube.com/watch?v="+id)}" target="_blank" rel="noopener noreferrer" aria-label="Play ${esc(v[1])} on YouTube"><img src="https://i.ytimg.com/vi/${id}/${th}.jpg" alt=""><span class="play" aria-hidden="true"></span></a><figcaption>${esc(v[1])}</figcaption></figure>`}).join("")}${(s.vids||[]).length>1?"</div>":""}${s.face?`<figure class="sb-face fw"><img src="${s.face[0]}" alt="${esc(s.face[1])}"><figcaption>${esc(s.face[1].split(" ")[0])}</figcaption></figure>`:""}${s.proof?`<div class="sue-scrap">
  <div class="ytc">
   <div class="ytc-top"><img class="ytc-av" src="img/journey/sue-yt-avatar.jpg" alt="Sue Langley"><div><b>Sue Langley</b><span>@suelangleyofficial</span><span>115 subscribers &nbsp; 151 videos</span></div></div>
   <p class="ytc-d">Sue Langley shares science-based tools for emotional intelligence, wellbeing, and leadership.</p>
