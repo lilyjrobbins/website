@@ -701,6 +701,15 @@ nav::before{content:"";position:absolute;top:0;bottom:0;left:calc(50% - 50vw);ri
 
 /* 6 Dec About mobile spacing */
 @media (max-width:700px){[data-view="about"] section{padding-block:44px}[data-view="about"] .road-sec{padding-block:28px 8px}[data-view="about"] .about-follow.paddock{padding-top:40px;padding-bottom:280px}[data-view="about"] .about-band+section{padding-top:36px}}
+
+/* 6 Dec: keep "same cows" clear of the form on small screens */
+@media (max-width:700px){.pd-hand{bottom:120px!important;font-size:24px}.about-follow.paddock{padding-bottom:300px!important}}
+
+/* 6 Dec: calmer section rhythm on phones, Duo and tablets */
+@media (max-width:900px){main > section,main > div > section{padding-block:48px}}
+
+[data-view="about"] .about-band+section{padding-top:32px!important}
+@media (min-width:901px){[data-view="about"] section{padding-block:56px}}
 </style>
 
 <div class="wrap">
@@ -901,6 +910,7 @@ nav::before{content:"";position:absolute;top:0;bottom:0;left:calc(50% - 50vw);ri
       <h2 id="story">A writer first.</h2>
       <p class="writer-line">I'm the youngest of three in a family of scientists, and the one who chose <span class="hl">stories</span>.</p>
       <p class="writer-body">I was born in Toronto, grew up in Israel until I was seven, went back to Toronto, and made Australia home at 24. I studied film and worked in TV production, which meant working on someone else's dream. So I chose to write, and to make things of my own.</p>
+      <p class="writer-body">I can make almost anything, but what I want is to make things that teach. I do that by working with experts in their fields: bringing their passion projects to life, and finding how their knowledge reaches the right people.</p>
       <p class="writer-body">Now I make things every day, many alongside Sue Langley, and write down what I learn as I go.</p>
       </div>
       <figure class="print tape writer-photo" style="margin:0"><img src="img/writing-call.jpg" alt="Lily smiling on a video call, seen on the monitor above her laptop, with her studio light and camera" style="object-position:50% 0%"><figcaption>setting up Sue's studio</figcaption></figure>

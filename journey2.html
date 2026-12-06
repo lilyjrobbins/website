@@ -320,6 +320,92 @@ h1{font-size:clamp(36px,5vw,64px);font-weight:500;line-height:1;letter-spacing:-
  .note{font-size:19px!important}
  .coverpage .t2{font-size:24px!important}
 }
+
+/* 6 Dec: two videos side by side, Hex scrapbook, tight passport pile */
+.vrow{display:grid;grid-template-columns:1fr 1fr;gap:14px;width:100%}
+.vrow .vid{padding:5px 5px 7px!important}
+.vrow .vid figcaption{font-size:13.5px;padding-top:5px}
+.vrow .vid .play{transform:scale(.7)}
+.scrap{position:relative;width:100%;padding:22px 10px 18px}
+.sb-board{position:relative!important;width:100%!important;transform:rotate(1.2deg)!important;margin:0!important}
+.sb-board img{aspect-ratio:1600/560!important;object-fit:cover;object-position:top left!important;filter:none!important}
+.sb-face{position:absolute;margin:0;width:62px;text-align:center;z-index:3}
+.sb-face img{display:block;width:62px;height:62px;border-radius:50%;object-fit:cover;border:3px solid #FBF8F1;box-shadow:0 8px 16px -8px rgba(26,34,56,.55);filter:sepia(.1)}
+.sb-face figcaption{font-family:"Lily Hand",var(--serif);font-size:15px;line-height:1;margin-top:3px;color:var(--ink)}
+.sb-face.f1{top:0;left:0;transform:rotate(-6deg)}
+.sb-face.f2{top:-4px;right:2%;transform:rotate(5deg)}
+.sb-face.f3{bottom:4px;left:18%;transform:rotate(4deg)}
+.sb-face.f4{bottom:0;right:16%;transform:rotate(-4deg)}
+.sb-face::before{content:"";position:absolute;top:-6px;left:50%;width:34px;height:12px;margin-left:-17px;background:color-mix(in srgb,var(--highlight) 70%,transparent);transform:rotate(-4deg);z-index:2}
+@media (max-width:760px){.sb-face,.sb-face img{width:54px}.sb-face img{height:54px}.vrow{gap:10px}}
+/* the pile */
+.pp.ca{transform:translate(-7%,2%) rotate(-6deg)!important}
+.pp.il{transform:translate(6%,4%) rotate(5deg)!important}
+.pp.uk{transform:translate(-2%,-6%) rotate(-2deg)!important}
+.pstack:hover .pp.ca{transform:translate(-10%,2%) rotate(-8deg)!important}.pstack:hover .pp.il{transform:translate(9%,4%) rotate(7deg)!important}
+.pp .pt,.pp .leaf,.pp .menorah,.pp .crest2{opacity:.85}
+.closed{gap:40px!important}
+
+/* 6 Dec: Sue's page as a scrapbook */
+.sue-scrap{position:relative;width:100%;display:flex;flex-direction:column;align-items:center;gap:18px}
+.sb-yt{position:relative!important;width:88%!important;transform:rotate(-1.6deg)!important;margin:0!important}
+.sb-yt .vf{display:block;position:relative;aspect-ratio:16/9;background:#1A2238;overflow:hidden}
+.sb-yt .vf img{width:100%;height:100%;object-fit:cover;aspect-ratio:auto!important}
+.sb-yt .vf iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+.sb-face.sue{top:-14px;right:0;transform:rotate(7deg)}
+.cards2{display:grid;grid-template-columns:1fr 1fr;gap:14px;width:100%}
+.icard{position:relative;display:flex;flex-direction:column;padding:18px 14px 14px;color:var(--ink);text-decoration:none;box-shadow:0 1px 2px rgba(26,34,56,.1),0 12px 24px -14px rgba(26,34,56,.4);
+ background:#FFFEF8 repeating-linear-gradient(to bottom,transparent 0 21px,rgba(70,110,170,.16) 21px 22px);background-position:0 30px}
+.icard::before{content:"";position:absolute;top:-8px;left:50%;width:48px;height:15px;margin-left:-24px;background:color-mix(in srgb,var(--highlight) 72%,transparent);transform:rotate(-3deg)}
+.icard.yt{transform:rotate(-2deg)}.icard.li{transform:rotate(2.2deg);background:#FBF8F1 linear-gradient(rgba(26,34,56,.06) 1px,transparent 1px) 0 0/12px 12px,linear-gradient(90deg,rgba(26,34,56,.06) 1px,transparent 1px) 0 0/12px 12px}
+.icard .ik{font-family:var(--typed);font-size:10.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--redpen);margin-bottom:6px}
+.icard b{font-family:"Lily Hand",var(--serif);font-weight:400;font-size:34px;line-height:1}
+.icard b.sm{font-size:26px;margin-top:6px}
+.icard span{font-size:13px;color:var(--soft);line-height:1.3}
+.icard em{font-family:"Lily Hand",var(--serif);font-style:normal;font-size:15px;line-height:1.15;margin-top:10px;color:var(--ink)}
+.icard .go{margin-top:10px;font-size:13px;color:var(--redpen);text-decoration:underline;text-underline-offset:3px}
+.icard.yt:hover{transform:rotate(-1deg) translateY(-2px)}
+.icard svg{width:100%;height:auto;margin:2px 0}
+.lrow{display:flex;justify-content:space-between;align-items:flex-end}
+.lrow span{font-family:"Lily Hand",var(--serif);font-size:18px;color:var(--soft)}
+.lrow b{font-size:28px;color:var(--redpen);border:2px solid var(--redpen);border-radius:50%;padding:2px 8px;transform:rotate(-4deg)}
+.sb-cows{position:relative!important;width:56%!important;transform:rotate(3deg)!important;margin:0!important;align-self:flex-end}
+.sb-cows img{aspect-ratio:16/9!important;object-fit:cover}
+@media (max-width:760px){.icard{padding:16px 11px 12px}.icard b{font-size:29px}.icard b.sm{font-size:23px}.lrow b{font-size:22px;padding:1px 6px}.lrow span{font-size:15px}.icard em{font-size:14px}.sb-cows{width:62%!important}}
+
+/* 6 Dec: faces off the captions */
+.scrap{padding:22px 10px 8px}
+.sb-face.f3{bottom:52px;left:14%}.sb-face.f4{bottom:56px;right:12%}
+.sb-face.sue{top:-6px;right:3%}
+
+/* 6 Dec: a pile, all falling to one side */
+.pp.ca{transform:translate(-5%,3%) rotate(-4deg)!important}
+.pp.il{transform:translate(-10%,6%) rotate(-8deg)!important}
+.pp.uk{transform:translate(-15%,9%) rotate(-12deg)!important;justify-content:center;padding-top:0}
+.pstack:hover .pp.ca{transform:translate(-6%,3%) rotate(-5deg)!important}.pstack:hover .pp.il{transform:translate(-12%,6%) rotate(-9deg)!important}.pstack:hover .pp.uk{transform:translate(-18%,9%) rotate(-13deg)!important}
+.pp .pt,.pp .leaf,.pp .menorah,.pp .crest2{display:none!important}
+.pstack{margin-left:8%}
+.closed{gap:28px!important}
+
+/* 6 Dec: logos as one moving strip, like the home page */
+.lstrip{margin-top:24px;padding:14px 0;border-top:1px dotted #D8D1C2;border-bottom:1px dotted #D8D1C2;overflow:hidden;-webkit-mask-image:linear-gradient(90deg,transparent,#000 10%,#000 90%,transparent);mask-image:linear-gradient(90deg,transparent,#000 10%,#000 90%,transparent)}
+.lstrip.still{-webkit-mask-image:none;mask-image:none}
+.ltrack{display:flex;align-items:center;gap:18px;width:max-content;animation:lslide 28s linear infinite}
+.lstrip.still .ltrack{animation:none;width:auto;flex-wrap:wrap}
+.ltrack .dup{display:flex;align-items:center;gap:18px}
+.ltrack .lg{display:flex;align-items:center;height:26px;flex:none}
+.ltrack img{max-height:26px;max-width:110px;width:auto;height:auto;filter:grayscale(1);opacity:.8;mix-blend-mode:multiply}
+.ltrack .dot{width:5px;height:5px;border-radius:50%;background:var(--redpen);flex:none;opacity:.7}
+@keyframes lslide{to{transform:translateX(-50%)}}
+.lstrip:hover .ltrack{animation-play-state:paused}
+@media (prefers-reduced-motion:reduce){.ltrack{animation:none;flex-wrap:wrap;width:auto}.ltrack .dup{display:none}}
+
+/* 6 Dec: stamp says where and when, heading says what I did */
+.right .where{visibility:hidden;height:0;margin:0!important;padding:0!important}
+.right .ph2{margin-top:118px!important;max-width:none}
+.stamp.big{width:118px!important;height:118px!important}.stamp.big.rect{width:140px!important;height:92px!important}
+.stamp.big b{font-size:16px!important;letter-spacing:.06em}.stamp.big span{font-size:11px!important}
+@media (max-width:760px){.right .ph2{margin-top:84px!important}.stamp.big{width:96px!important;height:96px!important}.stamp.big.rect{width:116px!important;height:76px!important}.stamp.big b{font-size:13px!important}.stamp.big span{font-size:10px!important}}
 </style>
 </head>
 <body>
@@ -357,44 +443,44 @@ h1{font-size:clamp(36px,5vw,64px);font-weight:500;line-height:1;letter-spacing:-
 const L=n=>/^https?:/.test(n)?n:"img/logos/"+n+".png";
 const S=[
 {data:true,h:"Passport of a maker"},
-{city:"Tel Aviv",country:"Israel",yr:"2013-14",h:"Tel Aviv and Jerusalem",
+{city:"Tel Aviv",country:"Israel",yr:"2013-14",h:"Radio and news",
  vids:[["https://www.youtube.com/embed/N1tT5QRDIOk","TLV1 radio, Tel Aviv, Nov 2013","top:7%"],["https://www.youtube.com/embed/_F011PsroGo","IBA News, Jerusalem, Feb 2014","top:50%;transform:rotate(1.4deg)"]],
  ph:[],
  items:[["Intern, TLV1 radio, Tel Aviv","Tel Aviv's English-language radio station, Sep-Dec 2013."],["Volunteer, IBA English News, Jerusalem","The English news desk of Israel's public broadcaster, 2014."]],
  extra:"My gap year, back in the country I grew up in until I was seven.",
  logos:[["iba-english-news","IBA English News"],["tlv1","TLV1"]]},
-{city:"Toronto",country:"Canada",yr:"2017-20",rect:1,h:"Toronto, in TV",
+{city:"Toronto",country:"Canada",yr:"2017-20",rect:1,h:"TV art department",
  vids:[["https://www.youtube.com/embed/7rYs9kHv4CY","the finale, my last season","top:7%"]],
  ph:[["img/journey/race.jpg","on The Amazing Race Canada",4/3,"left:5%;top:50%;width:52%;right:auto;bottom:auto"],["img/journey/toronto-tile.jpg","Toronto",4/5,"left:auto;right:6%;top:56%;width:34%;bottom:auto"]],
  items:[["Art Department Coordinator, The Amazing Race Canada",""],["Also on MasterChef Canada, Blown Away, and CBC's Canada Day 150 and Coroner",""]],
  logos:[["amazing-race-canada","The Amazing Race Canada"],["insight-productions","Insight Productions"],["masterchef-canada","MasterChef Canada"],["proper-television","Proper Television"],["blown-away","Blown Away"],["marblemedia","marblemedia"],["netflix","Netflix"],["cbc","CBC"],["coroner","Coroner"]]},
-{city:"Ryerson",country:"Toronto",yr:"Film",h:"Keep Your Condolences",
+{city:"Toronto",country:"Canada",yr:"2014-18",h:"My own short film",
  ph:[["img/journey/kyc-poster.jpg","my own film",1,"left:6%;top:52%;width:40%;right:auto;bottom:auto"],["img/journey/kyc-monitor.jpg","on set",4/3,"left:auto;right:6%;top:58%;width:44%;bottom:auto"]],
  items:[["Writer and producer, a short film","I raised $15K and led a 30-person crew to make it."]],
  vids:[["https://www.youtube.com/embed/QcdAAucLOAg","Keep Your Condolences, the film","top:7%"]]},
-{city:"Sydney",country:"Australia",yr:"2023",rect:1,h:"Sydney",
+{city:"Sydney",country:"Australia",yr:"2023",rect:1,h:"Travel for a TV show",
  vids:[["https://www.youtube.com/embed/w3IVXHV_Tzs","the RUSH trailer","top:7%"]],
  ph:[["img/journey/dubai.jpg","Dubai, for work",3/4,"left:50%;top:50%;width:40%;right:auto;bottom:auto"],["img/journey/sydney-late.jpg","Sydney, working late",4/3,"left:6%;top:56%;width:40%;right:auto;bottom:auto;transform:rotate(-4deg)"]],
  items:[["Travel Coordinator, RUSH","Managing travel for a cast and crew of 100+, for Nine Network and Endemol Shine Australia."]],
  minis:["Amman","Dubai","Bangkok"],
  logos:[["rush","RUSH"],["nine-network","Nine Network"],["endemol-shine-australia","Endemol Shine Australia"]]},
-{city:"Melbourne",country:"Australia",yr:"2023",h:"Hex",
+{city:"Melbourne",country:"Australia",yr:"2023",h:"An innovation course",scrap:1,
  vids:[["https://www.youtube.com/embed/5xOKu7cmloI","the course trailer","top:7%"]],
  ph:[["img/journey/hex-by-expert.jpg","the course, built expert by expert",1600/883,"left:6%;top:54%;width:88%;right:auto;bottom:auto"]],
  items:[["Content Designer, Hex","102 e-learning modules in two weeks for the innovation course, built in Notion."]],
  people:[["img/journey/lead-dom.jpg","Dom Pym","Co-founder, Up"],["img/journey/lead-judy.jpg","Judy Anderson-Firth","CEO, Euphemia"],["img/journey/lead-will.jpg","Will Richardson","Managing Partner, Giant Leap"],["img/journey/lead-jodie.jpg","Jodie Imam","Co-founder and Co-CEO, Tractor Ventures"]],
  plabel:"Ten industry leaders I interviewed, including"},
-{city:"Melbourne",country:"Australia",yr:"2023-25",rect:1,h:"Coax, at Excitation",
+{city:"Melbourne",country:"Australia",yr:"2023-25",rect:1,h:"Sales and marketing",
  vids:[["https://www.youtube.com/embed/Hg1hayP6ffQ","a Coax video I made","top:7%"]],
  ph:[],
  card:"<div class='coax' style='top:53%;transform:rotate(1.5deg)'><p class='cx-k'>Coax</p><p class='cx-h'>Your customer interactions = one Coax conversation</p><div class='cx-b in'>Hi, are you open this Saturday?</div><div class='cx-b out'>We are! Want me to book you in?</div><div class='cx-ch'><span>Phone</span><span>SMS</span><span>Email</span><span>WhatsApp</span><span>Instagram</span><span>Google Reviews</span></div></div>",
  logos:[["coax","Coax"],["https://excitation.com.au/dist/asset/ex-logo-8.png","Excitation"]],
  items:[["SaaS sales, operations and marketing","For Coax, an Australian app that brings every customer message into one conversation."],["Spoke with over 500 business owners in two years",""],["Brought the company from $0 to $500k a month in recurring revenue",""]]},
-{city:"Melbourne",country:"Australia",yr:"2025",h:"Framework, with Nick Parker",
+{city:"Melbourne",country:"Australia",yr:"2025",h:"Brand and community",
  vids:[["https://www.youtube.com/embed/JUBfVEE7l3M","Framework, on video","top:7%"]],
  ph:[["img/journey/fwk.jpg","the Framework landing page",4/5,"left:6%;top:50%;width:44%;right:auto;bottom:auto"],["img/journey/nick.jpg","Nick",4/5,"left:auto;right:6%;top:58%;width:34%;bottom:auto"]],
  items:[["Brand and community, Framework","Working with Nick Parker on Framework, his community for creatives and entrepreneurs: Breath. Brand. Business."],["Got Framework's Skool community up and running",""]]},
-{city:"Byron Bay",country:"Australia",yr:"Now",rect:1,h:"Byron Bay",
+{city:"Byron Bay",country:"Australia",yr:"Now",rect:1,h:"Sue Langley's brand",
  vids:[],proof:1,
  ph:[["img/journey/sue-delivering.jpg","Sue Langley, delivering",16/9,"left:5%;top:52%;width:52%;right:auto;bottom:auto"],["img/journey/byron-office2.jpg","my old office, and the cows",16/9,"left:auto;right:5%;top:64%;width:42%;bottom:auto"]],
  items:[["Brand Growth Strategist, Langley Group","Working with Sue Langley since November 2024."],["Run Sue Langley's YouTube channel","Every video, from the shoot to the upload."]],
@@ -427,18 +513,15 @@ function show(i){if(i<0){close();return}if(i>=S.length){close();return}
  spread.classList.remove("turn","pop");void spread.offsetWidth;spread.classList.add(opening?"pop":"turn");sync();return}
  const two=s.ph.length>1;
  const wfor=r=>r>=1.5?84:r>=1.2?74:r>=0.95?62:52;
- const kk=SKK[s.city];spread.innerHTML=`<div class="page left">${(s.vids||[]).map(v=>{const id=v[0].split("/").pop();const th=id==="_F011PsroGo"?"hqdefault":"hq720";return `<figure class="vid"><a class="vf" ${v[3]?"":`data-yt="${id}"`} href="${v[3]||("https://www.youtube.com/watch?v="+id)}" target="_blank" rel="noopener noreferrer" aria-label="Play ${esc(v[1])} on YouTube"><img src="https://i.ytimg.com/vi/${id}/${th}.jpg" alt=""><span class="play" aria-hidden="true"></span></a><figcaption>${esc(v[1])}</figcaption></figure>`}).join("")}${s.proof?`<div class="chan">
- <div class="ch-banner"><span>Positive psychology, at work</span></div>
- <div class="ch-row"><img class="ch-av" src="img/journey/sue-avatar.jpg" alt="Sue Langley"><div><b>Sue Langley</b><span>@suelangleyofficial</span><span>100+ subscribers, ~25,000 views</span></div></div>
- <a class="ch-go" href="https://www.youtube.com/@suelangleyofficial" target="_blank" rel="noopener noreferrer">Visit the channel</a>
- <p class="ch-k">Latest, every week</p>
- <figure class="vid ch-vid"><a class="vf" data-yt="SYL438brULc" href="https://www.youtube.com/watch?v=SYL438brULc" target="_blank" rel="noopener noreferrer" aria-label="Play Sue's latest video on YouTube"><img src="https://i.ytimg.com/vi/SYL438brULc/hq720.jpg" alt=""><span class="play" aria-hidden="true"></span></a></figure>
- <p class="ch-note">Shot in a studio I built in an empty room for under A$1,000</p>
-</div>
-<div class="reach"><p class="ch-k">Sue's LinkedIn reach in Oct</p>
- <div class="bar"><span class="bl">2025</span><span class="bt"><i style="width:7.4%"></i></span><b>3,078</b></div>
- <div class="bar now"><span class="bl">2026</span><span class="bt"><i style="width:100%"></i></span><b>41,875</b></div>
- <p class="ch-note">People who saw her teaching</p></div>`:""}${[].map(p=>`<figure class="print solo${p[2]<1?" tall":""}"><img src="${p[0]}" alt="" style="aspect-ratio:${p[2]}"><figcaption>${esc(p[1])}</figcaption></figure>`).join("")}<span class="pno">${i*2+1}</span></div>
+ const kk=SKK[s.city];spread.innerHTML=`<div class="page left">${(s.vids||[]).length>1?'<div class="vrow">':""}${(s.vids||[]).map(v=>{const id=v[0].split("/").pop();const th=id==="_F011PsroGo"?"hqdefault":"hq720";return `<figure class="vid"><a class="vf" ${v[3]?"":`data-yt="${id}"`} href="${v[3]||("https://www.youtube.com/watch?v="+id)}" target="_blank" rel="noopener noreferrer" aria-label="Play ${esc(v[1])} on YouTube"><img src="https://i.ytimg.com/vi/${id}/${th}.jpg" alt=""><span class="play" aria-hidden="true"></span></a><figcaption>${esc(v[1])}</figcaption></figure>`}).join("")}${(s.vids||[]).length>1?"</div>":""}${s.proof?`<div class="sue-scrap">
+ <figure class="print sb-yt"><a class="vf" data-yt="SYL438brULc" href="https://www.youtube.com/watch?v=SYL438brULc" target="_blank" rel="noopener noreferrer" aria-label="Play Sue's latest video on YouTube"><img src="https://i.ytimg.com/vi/SYL438brULc/hq720.jpg" alt=""><span class="play" aria-hidden="true"></span></a><figcaption>Sue's latest, out every week</figcaption></figure>
+ <figure class="sb-face sue"><img src="img/journey/sue-avatar.jpg" alt="Sue Langley"><figcaption>Sue</figcaption></figure>
+ <div class="cards2">
+  <a class="icard yt" href="https://www.youtube.com/@suelangleyofficial" target="_blank" rel="noopener noreferrer"><span class="ik">YouTube</span><b>~25,000</b><span>views</span><b class="sm">100+</b><span>subscribers</span><em>from an empty room and under A$1,000 of kit</em><span class="go">see the channel</span></a>
+  <div class="icard li"><span class="ik">LinkedIn, Oct</span><svg viewBox="0 0 140 70" aria-hidden="true"><path d="M6 62 C 40 60, 64 56, 84 44 S 118 14, 132 8" fill="none" stroke="#9B2D24" stroke-width="2.4" stroke-linecap="round"/><path d="M124 6 L133 7 L129 15" fill="none" stroke="#9B2D24" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/><circle cx="6" cy="62" r="3" fill="#1A2238"/></svg><div class="lrow"><span>3,078</span><b>41,875</b></div><em>people who saw Sue's teaching, a year apart</em></div>
+ </div>
+ <figure class="print sb-cows"><img src="img/journey/byron-office2.jpg" alt="My old office window and the cows"><figcaption>my old office, and the cows</figcaption></figure>
+</div>`:""}${s.scrap?`<div class="scrap"><figure class="print sb-board"><img src="img/journey/hex-board.jpg" alt="The Hex course board in Notion, one column per expert"><figcaption>the course, built expert by expert</figcaption></figure><figure class="sb-face f1"><img src="img/journey/lead-judy.jpg" alt="Judy Anderson-Firth"><figcaption>Judy</figcaption></figure><figure class="sb-face f2"><img src="img/journey/lead-will.jpg" alt="Will Richardson"><figcaption>Will</figcaption></figure><figure class="sb-face f3"><img src="img/journey/lead-dom.jpg" alt="Dom Pym"><figcaption>Dom</figcaption></figure><figure class="sb-face f4"><img src="img/journey/lead-jodie.jpg" alt="Jodie Imam"><figcaption>Jodie</figcaption></figure></div>`:""}${[].map(p=>`<figure class="print solo${p[2]<1?" tall":""}"><img src="${p[0]}" alt="" style="aspect-ratio:${p[2]}"><figcaption>${esc(p[1])}</figcaption></figure>`).join("")}<span class="pno">${i*2+1}</span></div>
  <div class="page right"><div class="stamp big ${s.rect?"rect":""}"><div><b style="font-size:${s.city.length>8?14:17}px">${esc(s.city)}</b><span>${esc(s.country)}</span><span>${esc(s.yr)}</span></div></div><p class="where">${esc(s.yr)}</p><h2 class="ph2">${esc(s.h)}</h2>
  <ul class="items">${s.items.map(it=>`<li><b>${esc(it[0])}</b>${it[1]?`<span>${esc(it[1])}</span>`:""}</li>`).join("")}</ul>
  ${s.svids?`<div class="svids">${s.svids.map(v=>`<figure><div class="sv"><iframe src="${v[0]}" title="${esc(v[1])}" allow="encrypted-media; picture-in-picture; fullscreen" allowfullscreen loading="lazy"></iframe></div><figcaption>${esc(v[1])}</figcaption></figure>`).join("")}</div>`:""}
@@ -447,7 +530,7 @@ function show(i){if(i<0){close();return}if(i>=S.length){close();return}
  
  ${s.watch?`<a class="watch" href="${s.watch}" target="_blank" rel="noopener noreferrer">Watch the film</a>`:""}
  ${s.trailer?`<a class="watch" href="${s.trailer}" target="_blank" rel="noopener noreferrer">Watch the trailer</a>`:""}
- ${s.logos?`<div class="logos ${s.logos.length>3?"many":"few"}" style="grid-template-columns:repeat(${Math.min(3,s.logos.length)},minmax(0,1fr))">${s.logos.map(l=>`<span class="lg"><img src="${L(l[0])}" alt="${esc(l[1])}"></span>`).join("")}</div>`:""}
+ ${s.logos?(()=>{const row=s.logos.map(l=>`<span class="lg"><img src="${L(l[0])}" alt="${esc(l[1])}"></span>`).join('<i class="dot" aria-hidden="true"></i>');return s.logos.length>3?`<div class="lstrip" aria-label="Worked with"><div class="ltrack">${row}<i class="dot" aria-hidden="true"></i><span aria-hidden="true" class="dup">${row}<i class="dot"></i></span></div></div>`:`<div class="lstrip still"><div class="ltrack">${row}</div></div>`})():""}
  <span class="pno">${i*2+2}</span></div>`;
  const c=opening?"pop":"turn";spread.classList.remove("turn","pop");void spread.offsetWidth;spread.classList.add(c);sync()}
 function sync(){[...tabs.children].forEach((b,k)=>b.setAttribute("aria-current",k===cur?"true":"false"));$("count").textContent=cur<0?"":(cur+1)+" of "+S.length;document.body.classList.toggle("shut",cur<0);
