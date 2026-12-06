@@ -606,7 +606,7 @@ main[data-view=about] .pair{max-width:620px}.things .people{padding-top:8px}
 /* Board as a clear kanban, 14 Nov */
 #nboard{background-image:none}
 #nboard .pill::before{content:none}
-.kanban{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;align-items:start}
+.kanban{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;align-items:start}
 .kcol{background:#F7F4EE;border-radius:8px;padding:12px 10px 12px;display:grid;gap:10px;align-content:start;min-height:100%}
 .kcol .nb-colhead{padding:2px 4px 4px}
 .kcol .bc{padding:13px 14px 14px}
@@ -635,7 +635,10 @@ nav::before{content:"";position:absolute;top:0;bottom:0;left:calc(50% - 50vw);ri
 .band-words .slug.typed{margin:0 0 clamp(18px,2.4vw,30px)}
 .band-words .slug.typed::before{transform:rotate(-.8deg)}
 /* 6 Dec: hero through line, Sue's channel, tracker panel */
-.hero.desk{padding-bottom:32px}
+.hero.desk{padding-bottom:0}
+.hero-next{margin-top:24px}
+.logo-band{padding-top:0}
+@media (max-width:860px){.hero.desk .prints{margin-bottom:40px}}
 #where-i-work{padding-top:40px}
 #where-i-work .where{margin-top:0;align-items:center}
 @media (max-width:560px){#where-i-work .where .print{margin-top:12px!important;justify-self:start;order:2}}
@@ -671,15 +674,15 @@ nav::before{content:"";position:absolute;top:0;bottom:0;left:calc(50% - 50vw);ri
     <a class="name" href="#home">Lily Robbins</a>
     <a class="l" href="#about">About</a>
     <!-- Notes tab saved for a future design: <a class="l" href="#writing">Notes</a> -->
-    <a class="l navbtn" href="#subscribe">Read it first</a>
+    <a class="l navbtn" href="#subscribe">Subscribe</a>
   </nav>
 
   <main data-view="home">
   <header class="hero grid desk">
     <div>
       <p class="slug typed">Int. Byron Bay - <span class="struck">Someday</span><span class="today">Today</span></p>
-      <h1>I'm Lily, and I make<br><span class="word-stop"><span id="word" class="hl">stories</span>.</span><span class="quiet">I write down what I learn as I make things.</span></h1>
-      <p class="hero-next">Right now I make most of them alongside <a href="#where-i-work">Sue Langley</a>.<br><a class="go" href="#where-i-work">See what I'm making now <span aria-hidden="true">&darr;</span></a></p>
+      <h1>I make<br><span class="word-stop"><span id="word" class="hl">stories</span>.</span><span class="quiet">I write down what I learn as I make things.</span></h1>
+      <p class="hero-next"><a class="go" href="#subscribe">Subscribe</a></p>
     </div>
     <div class="prints" aria-hidden="true">
       <figure class="print tape p1" style="margin:0"><img src="img/hero-lily.jpg" alt=""></figure>
@@ -766,16 +769,14 @@ nav::before{content:"";position:absolute;top:0;bottom:0;left:calc(50% - 50vw);ri
           <span class="nb-tabs" role="tablist" aria-label="View"><button type="button" role="tab" class="on" aria-selected="true" data-view="board">Board</button><button type="button" role="tab" aria-selected="false" data-view="cal">Calendar</button></span>
         </div>
         <div class="nb-view nb-board" style="margin-top:20px">
-          <div class="kanban"><div class="kcol k-made"><div class="nb-colhead"><span class="pill made">Made</span><span class="nb-count">4</span></div><div class="bc"><p class="bc-t">A retreat in Tuscany, launched and filled.</p><p class="bc-p">54 applications for 20 places.</p></div><div class="bc" id="card-studio"><p class="bc-t">A YouTube studio, built from an empty room.</p><p class="bc-p">Under A$1,000, and a channel with 100+ subscribers and ~25,000 views, and counting.</p></div><div class="bc"><p class="bc-t">An expert, seen 3.5 times as often on LinkedIn.</p><p class="bc-p">41,875 people saw her teaching in Oct, up from 3,078 a year earlier.</p></div><div class="bc"><p class="bc-t">A new brand website, for much more than a keynote speaker.</p><p class="bc-p">Rebuilt in a day and a half, with four speaking enquiries since the relaunch.</p></div></div><div class="kcol k-mk"><div class="nb-colhead"><span class="pill mk">Making</span><span class="nb-count">3</span></div><div class="bc"><p class="bc-t">Email content for all of 2027</p></div><div class="bc"><p class="bc-t">A long-form YouTube video every week</p></div><div class="bc"><p class="bc-t">A redesigned website, for Sue's main business</p></div></div><div class="kcol k-launching"><div class="nb-colhead"><span class="pill launching">Launching</span><span class="nb-count">1</span></div><div class="bc"><p class="bc-t">Rewiring Wellbeing</p></div></div><div class="kcol k-next"><div class="nb-colhead"><span class="pill next">Next</span><span class="nb-count">2</span></div><div class="bc"><p class="bc-t">My own newsletter</p></div><div class="bc"><p class="bc-t">A novel</p></div></div></div>
+          <div class="kanban"><div class="kcol k-made"><div class="nb-colhead"><span class="pill made">Made</span><span class="nb-count">3</span></div><div class="bc" id="card-studio"><p class="bc-t">A YouTube studio, built from an empty room.</p><p class="bc-p">Under A$1,000, and a channel with 100+ subscribers and ~25,000 views, and counting.</p></div><div class="bc"><p class="bc-t">An expert, seen 3.5 times as often on LinkedIn.</p><p class="bc-p">41,875 people saw her teaching in Oct, up from 3,078 a year earlier.</p></div><div class="bc"><p class="bc-t">A retreat in Tuscany, launched and filled.</p><p class="bc-p">54 applications for 20 places.</p></div></div><div class="kcol k-mk"><div class="nb-colhead"><span class="pill mk">Making</span><span class="nb-count">3</span></div><div class="bc"><p class="bc-t">A long-form YouTube video every week</p></div><div class="bc"><p class="bc-t">A redesigned website for Langley Group</p></div><div class="bc"><p class="bc-t">Sue Langley's content, systemised: monthly, quarterly and yearly, on LinkedIn and email</p></div></div><div class="kcol k-launching"><div class="nb-colhead"><span class="pill launching">Launching</span><span class="nb-count">3</span></div><div class="bc"><p class="bc-t">An advanced course in wellbeing, with Sue</p></div><div class="bc"><p class="bc-t">My own website and newsletter</p></div><div class="bc"><p class="bc-t">My literary novel</p></div></div></div>
         </div>
         <div class="nb-view nb-cal" hidden style="margin-top:18px">
           <div class="cal-head"><span>November 2026</span></div>
           <div class="cal-grid" id="calgrid"></div>
           <div class="cal-later">
-            <p><span class="pill launching">Launching</span> Rewiring Wellbeing</p>
-            <p><span class="pill mk">Making</span> Email content for all of 2027</p>
-            <p><span class="pill mk">Making</span> A redesigned website, for Sue's main business</p>
-            <p><span class="pill next">Next</span> My own newsletter, and a novel</p>
+            <p><span class="pill mk">Making</span> A redesigned website for Langley Group, and Sue's content systemised</p>
+            <p><span class="pill launching">Launching</span> An advanced course in wellbeing, my own website and newsletter, and my literary novel</p>
           </div>
         </div>
       </div>
