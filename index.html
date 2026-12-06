@@ -87,7 +87,7 @@ nav a.navbtn:hover,nav a.navbtn[aria-current="page"]{color:var(--paper);text-dec
 
 /* hero */
 .hero{padding-block:56px 80px;border-top:0;position:relative;isolation:isolate}
-.hero-photo{position:absolute;top:0;right:0;width:46%;height:100%;z-index:-1;background:url(img/hero-lily.jpg) center 25%/cover no-repeat;opacity:.9;filter:sepia(.3) saturate(1.1) hue-rotate(-8deg) brightness(1.04);
+.hero-photo{position:absolute;top:0;right:0;width:46%;height:100%;z-index:-1;background:url(/img/hero-lily.jpg) center 25%/cover no-repeat;opacity:.9;filter:sepia(.3) saturate(1.1) hue-rotate(-8deg) brightness(1.04);
   -webkit-mask-image:linear-gradient(to left,#000 35%,transparent 100%),linear-gradient(to top,transparent 0,#000 30%);-webkit-mask-composite:source-in;
   mask-image:linear-gradient(to left,#000 35%,transparent 100%),linear-gradient(to top,transparent 0,#000 30%);mask-composite:intersect}
 @media (max-width:860px){.hero-photo{width:100%;opacity:.22}}
@@ -95,7 +95,7 @@ nav a.navbtn:hover,nav a.navbtn[aria-current="page"]{color:var(--paper);text-dec
 .slug{margin-bottom:28px}
 .struck{position:relative;color:var(--soft)}
 .struck::after{content:"";position:absolute;left:-4px;right:-4px;top:52%;height:3px;background:var(--redpen);transform:rotate(-4deg)}
-@font-face{font-family:"Lily Hand";src:url(fonts/lily-hand.ttf) format("truetype");font-display:swap;size-adjust:165%}
+@font-face{font-family:"Lily Hand";src:url(/fonts/lily-hand.ttf) format("truetype");font-display:swap;size-adjust:165%}
 .today{font-family:"Lily Hand",var(--serif);font-style:normal;font-size:22px;letter-spacing:-.03em;color:var(--redpen);margin-left:12px;vertical-align:-2px}
 .hl{background:linear-gradient(transparent 12%,var(--highlight) 12%,var(--highlight) 88%,transparent 88%);color:var(--hl-ink);padding:0 .12em;
   box-decoration-break:clone;-webkit-box-decoration-break:clone;display:inline-block;min-width:3ch;transition:opacity .25s}
@@ -188,7 +188,7 @@ footer{padding-block:32px;border-top:1px solid var(--rule);display:flex;flex-wra
 .voices{align-items:end}
 .close.sunset{position:relative;isolation:isolate;width:100vw;margin-left:calc(50% - 50vw);padding:clamp(120px,16vw,220px) max(16px,calc(50vw - 560px));border-top:0;
   background:transparent;}
-.close.sunset::before{content:"";position:absolute;inset:0;z-index:-2;background:url(img/wip-pages.jpg) center 30%/cover no-repeat;opacity:.42;filter:sepia(.25) saturate(.9) contrast(.9) blur(.4px);-webkit-mask-image:linear-gradient(to bottom,transparent 0,rgba(0,0,0,.35) 18%,#000 42%,#000 60%,rgba(0,0,0,.35) 82%,transparent 100%);mask-image:linear-gradient(to bottom,transparent 0,rgba(0,0,0,.35) 18%,#000 42%,#000 60%,rgba(0,0,0,.35) 82%,transparent 100%)}
+.close.sunset::before{content:"";position:absolute;inset:0;z-index:-2;background:url(/img/wip-pages.jpg) center 30%/cover no-repeat;opacity:.42;filter:sepia(.25) saturate(.9) contrast(.9) blur(.4px);-webkit-mask-image:linear-gradient(to bottom,transparent 0,rgba(0,0,0,.35) 18%,#000 42%,#000 60%,rgba(0,0,0,.35) 82%,transparent 100%);mask-image:linear-gradient(to bottom,transparent 0,rgba(0,0,0,.35) 18%,#000 42%,#000 60%,rgba(0,0,0,.35) 82%,transparent 100%)}
 .close.sunset::after{content:"";position:absolute;inset:0;z-index:-1;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='300' height='300'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.7' numOctaves='4' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .45 0 0 0 0 .38 0 0 0 0 .28 0 0 0 .22 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E"),linear-gradient(to right,color-mix(in srgb,var(--paper) 55%,transparent),transparent 65%);mix-blend-mode:multiply;-webkit-mask-image:linear-gradient(to bottom,transparent 0,#000 30%,#000 70%,transparent 100%);mask-image:linear-gradient(to bottom,transparent 0,#000 30%,#000 70%,transparent 100%)}
 .close.sunset{padding-block:clamp(104px,11vw,148px)}
 .close.sunset .note{display:none}
@@ -353,7 +353,7 @@ main[data-view=about] .pair{max-width:620px}.things .people{padding-top:8px}
 .prints .p2 img{filter:sepia(.25) saturate(.9) brightness(1.03) contrast(.95)}
 @media (max-width:860px){.hero.desk{grid-template-columns:minmax(0,1fr)}.prints{min-height:0;display:grid;grid-template-columns:1.2fr 1fr;gap:14px;margin-top:8px}.prints .p1,.prints .p2{position:static;width:auto}.prints{grid-template-columns:1fr 2.2fr;align-items:start}.prints .p2{order:-1;margin-top:10px}.prints .p1{order:1}}
 .opp .someday{position:relative;isolation:isolate;overflow:hidden}
-.opp .someday::before{content:"";position:absolute;inset:0;z-index:-1;background:url(img/34-handwriting.jpg) center/cover;opacity:.28;filter:sepia(.5)}
+.opp .someday::before{content:"";position:absolute;inset:0;z-index:-1;background:url(/img/34-handwriting.jpg) center/cover;opacity:.28;filter:sepia(.5)}
 .opp{display:grid;grid-template-columns:minmax(0,.75fr) minmax(0,1.25fr);align-items:center;margin-top:48px;position:relative}
 .opp .someday{background:#EFE9DC;color:#5E6475;padding:28px 28px 32px;transform:rotate(-2.5deg) translateX(24px);box-shadow:0 1px 2px rgba(26,34,56,.08);opacity:.85;z-index:1;--soft:#7A7F8C}
 .opp .someday h3{font-size:20px}
@@ -495,7 +495,7 @@ main[data-view=about] .pair{max-width:620px}.things .people{padding-top:8px}
 .ahead-line{font-size:clamp(28px,3.6vw,44px);font-style:italic;font-weight:300;line-height:1.2;max-width:26ch;margin-top:8px}
 .ahead .cta-row{margin-top:28px}
 .ahead{position:relative;isolation:isolate;width:100vw;margin-left:calc(50% - 50vw);margin-top:96px;padding:clamp(110px,13vw,190px) max(16px,calc(50vw - 560px));border-top:0}
-.ahead::before{content:"";position:absolute;inset:0;z-index:-1;background:url(img/sunset-wide.jpg) center 40%/cover no-repeat;opacity:.38;filter:sepia(.2) saturate(1.05);-webkit-mask-image:linear-gradient(to bottom,transparent,#000 25%,#000 75%,transparent);mask-image:linear-gradient(to bottom,transparent,#000 25%,#000 75%,transparent)}
+.ahead::before{content:"";position:absolute;inset:0;z-index:-1;background:url(/img/sunset-wide.jpg) center 40%/cover no-repeat;opacity:.38;filter:sepia(.2) saturate(1.05);-webkit-mask-image:linear-gradient(to bottom,transparent,#000 25%,#000 75%,transparent);mask-image:linear-gradient(to bottom,transparent,#000 25%,#000 75%,transparent)}
 .ahead .script{font-family:"Lily Hand",var(--serif);font-size:32px;line-height:1;color:var(--redpen);text-transform:none;letter-spacing:0}
 .ahead-line{font-size:clamp(40px,6.2vw,88px);line-height:1.04;max-width:18ch;margin-top:14px;color:var(--ink)}
 .ahead .cta-row{margin-top:40px}
@@ -612,7 +612,7 @@ main[data-view=about] .pair{max-width:620px}.things .people{padding-top:8px}
 
 /* About ending over the paddock, 14 Nov v2 */
 .about-follow.paddock{position:relative;isolation:isolate;width:100vw;max-width:none;margin:8px 0 0 calc(50% - 50vw);padding:clamp(64px,7vw,96px) max(20px,calc(50vw - 560px)) clamp(150px,16vw,220px);border-top:0;text-align:left;min-height:min(62vw,620px);display:flex;align-items:flex-start}
-.about-follow.paddock::before{content:"";position:absolute;inset:0;z-index:-2;background:url(img/paddock.jpg) center 58%/cover no-repeat;opacity:.9;filter:sepia(.12) saturate(1.05) contrast(1.02);-webkit-mask-image:linear-gradient(to bottom,transparent 0,#000 26%,#000 86%,transparent 100%);mask-image:linear-gradient(to bottom,transparent 0,#000 26%,#000 86%,transparent 100%)}
+.about-follow.paddock::before{content:"";position:absolute;inset:0;z-index:-2;background:url(/img/paddock.jpg) center 58%/cover no-repeat;opacity:.9;filter:sepia(.12) saturate(1.05) contrast(1.02);-webkit-mask-image:linear-gradient(to bottom,transparent 0,#000 26%,#000 86%,transparent 100%);mask-image:linear-gradient(to bottom,transparent 0,#000 26%,#000 86%,transparent 100%)}
 .about-follow.paddock::after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(100deg,color-mix(in srgb,var(--paper) 86%,transparent) 0,color-mix(in srgb,var(--paper) 55%,transparent) 38%,transparent 62%);-webkit-mask-image:linear-gradient(to bottom,transparent 0,#000 26%,#000 86%,transparent 100%);mask-image:linear-gradient(to bottom,transparent 0,#000 26%,#000 86%,transparent 100%)}
 .pd-inner{max-width:500px}
 .about-follow.paddock h2{font-size:clamp(48px,6.4vw,84px);line-height:1;margin-top:6px;letter-spacing:-.01em}
@@ -643,7 +643,7 @@ main[data-view=about] .pair{max-width:620px}.things .people{padding-top:8px}
 
 /* 15 Nov 2026, Lily's call: scene headings in capitals on a slip of paper the exact page colour, with fibres and a soft shadow; other typed labels in normal case; nav carries the page's own paper with no line so it runs into the hero */
 .slug.typed{display:inline-block;width:fit-content;justify-self:start;align-self:start;position:relative;isolation:isolate;padding:6px 12px 5px;font-size:17px;letter-spacing:.06em;text-transform:uppercase;color:var(--ink)}
-.slug.typed::before{content:"";position:absolute;inset:0;z-index:-1;transform:translate(3px,3px) rotate(-.8deg);background-color:var(--paper);opacity:1;background-size:600px 600px;background-image:url(img/paper-grain.jpg);box-shadow:0 1px 1px rgba(26,34,56,.10),0 4px 10px rgba(26,34,56,.10)}
+.slug.typed::before{content:"";position:absolute;inset:0;z-index:-1;transform:translate(3px,3px) rotate(-.8deg);background-color:var(--paper);opacity:1;background-size:600px 600px;background-image:url(/img/paper-grain.jpg);box-shadow:0 1px 1px rgba(26,34,56,.10),0 4px 10px rgba(26,34,56,.10)}
 .slug.typed .today{text-transform:none}
 .script,.xn-part,.lx-top,.lx-box span{text-transform:none!important;letter-spacing:0!important;font-size:15px!important;color:var(--ink)!important}
 p.script:first-child{font-size:16px!important}
@@ -710,12 +710,24 @@ nav::before{content:"";position:absolute;top:0;bottom:0;left:calc(50% - 50vw);ri
 
 [data-view="about"] .about-band+section{padding-top:32px!important}
 @media (min-width:901px){[data-view="about"] section{padding-block:56px}}
+
+/* 6 Dec: first name and email share one line on phones, button underneath */
+@media (max-width:560px){
+ .hero-form:has(.fname){display:grid!important;grid-template-columns:1fr 1fr;gap:10px}
+ .hero-form:has(.fname) .kit-label,.hero-form:has(.fname) button{grid-column:1/-1}
+ .hero-form:has(.fname) input{width:100%;min-width:0;flex:none!important}
+ .hero-form:has(.fname) button{width:100%}
+}
+/* "same cows" arrow points up at the cows */
+@media (max-width:700px){.pd-hand{display:flex;flex-direction:column-reverse;align-items:flex-start}.pd-hand::after{transform:scaleY(-1) rotate(18deg);margin:0 0 4px 10px}}
+html{scroll-padding-top:84px}
+@media (max-width:700px){.pd-hand{bottom:165px!important}}
 </style>
 
 <div class="wrap">
   <nav aria-label="Main">
-    <a class="name" href="#home">Lily Robbins</a>
-    <a class="l" href="#about">About</a>
+    <a class="name" href="/">Lily Robbins</a>
+    <a class="l" href="/about">About</a>
     <!-- Notes tab saved for a future design: <a class="l" href="#writing">Notes</a> -->
     <a class="l navbtn" href="#subscribe">Subscribe</a>
   </nav>
@@ -725,11 +737,11 @@ nav::before{content:"";position:absolute;top:0;bottom:0;left:calc(50% - 50vw);ri
     <div>
       <p class="slug typed">Int. Byron Bay - <span class="struck">Someday</span><span class="today">Today</span></p>
       <h1>I make<br><span class="word-stop"><span id="word" class="hl">stories</span>.</span><span class="quiet">I write down what I learn as I make things.</span></h1>
-      <div class="hero-next"><div class="hero-btns"><a class="go" href="#subscribe">Subscribe</a><a class="go ghost" href="#about">About me</a></div><p class="hero-note">A short letter on what I'm making and learning. Join me as it takes shape.</p></div>
+      <div class="hero-next"><div class="hero-btns"><a class="go" href="#subscribe">Subscribe</a><a class="go ghost" href="/about">About me</a></div><p class="hero-note">A short letter on what I'm making and learning. Join me as it takes shape.</p></div>
     </div>
     <div class="prints" aria-hidden="true">
-      <figure class="print tape p1" style="margin:0"><img src="img/hero-lily.jpg" alt=""></figure>
-      <figure class="print p2" style="margin:0"><img src="img/46-cows.jpg" alt=""></figure>
+      <figure class="print tape p1" style="margin:0"><img src="/img/hero-lily.jpg" alt=""></figure>
+      <figure class="print p2" style="margin:0"><img src="/img/46-cows.jpg" alt=""></figure>
     </div>
     
   </header>
@@ -739,8 +751,8 @@ nav::before{content:"";position:absolute;top:0;bottom:0;left:calc(50% - 50vw);ri
     <p class="band-line">Ten years of making, from Tel Aviv, London, Toronto and Sydney.</p>
     <div class="credits" role="region" aria-label="TV shows and networks I've worked on. Tap to pause." title="Tap to pause" style="margin-top:14px">
       <div class="credits-track">
-        <div class="cg"><span class="lpair"><img class="lg" src="img/logos/iba-english-news.png" alt="IBA English News" style="height:40px"></span><i class="gsep" aria-hidden="true"></i><span class="lpair"><img class="lg" src="img/logos/tlv1.png" alt="TLV1" style="height:28px"></span><i class="gsep" aria-hidden="true"></i><span class="lpair"><img class="lg" src="img/logos/ctvc.png" alt="CTVC" style="height:26px"></span><i class="gsep" aria-hidden="true"></i><span class="lpair"><img class="lg" src="img/logos/cbc.png" alt="CBC" style="height:30px"><img class="lg" src="img/logos/coroner.png" alt="Coroner" style="height:34px"></span><i class="gsep" aria-hidden="true"></i><span class="lpair"><img class="lg" src="img/logos/bell-media.png" alt="Bell Media" style="height:30px"><img class="lg" src="img/logos/amazing-race-canada.png" alt="The Amazing Race Canada" style="height:58px"><img class="lg" src="img/logos/insight-productions.png" alt="Insight Productions" style="height:44px"></span><i class="gsep" aria-hidden="true"></i><span class="lpair"><img class="lg" src="img/logos/ctv.png" alt="CTV" style="height:28px"><img class="lg" src="img/logos/masterchef-canada.png" alt="MasterChef Canada" style="height:40px"><img class="lg" src="img/logos/proper-television.png" alt="Proper Television" style="height:34px"></span><i class="gsep" aria-hidden="true"></i><span class="lpair"><img class="lg nfx" src="img/logos/netflix.png" alt="Netflix" style="height:30px"><img class="lg" src="img/logos/blown-away.png" alt="Blown Away" style="height:44px"><img class="lg" src="img/logos/marblemedia.png" alt="marblemedia" style="height:30px"></span><i class="gsep" aria-hidden="true"></i><span class="lpair"><img class="lg" src="img/logos/nine-network.png" alt="Nine Network" style="height:30px"><img class="lg" src="img/logos/rush.png" alt="RUSH" style="height:32px"><img class="lg" src="img/logos/endemol-shine-australia.png" alt="Endemol Shine Australia" style="height:40px"></span><i class="gsep" aria-hidden="true"></i></div>
-        <div class="cg" aria-hidden="true"><span class="lpair"><img class="lg" src="img/logos/iba-english-news.png" alt="" style="height:40px"></span><i class="gsep" aria-hidden="true"></i><span class="lpair"><img class="lg" src="img/logos/tlv1.png" alt="" style="height:28px"></span><i class="gsep" aria-hidden="true"></i><span class="lpair"><img class="lg" src="img/logos/ctvc.png" alt="" style="height:26px"></span><i class="gsep" aria-hidden="true"></i><span class="lpair"><img class="lg" src="img/logos/cbc.png" alt="" style="height:30px"><img class="lg" src="img/logos/coroner.png" alt="" style="height:34px"></span><i class="gsep" aria-hidden="true"></i><span class="lpair"><img class="lg" src="img/logos/bell-media.png" alt="" style="height:30px"><img class="lg" src="img/logos/amazing-race-canada.png" alt="" style="height:58px"><img class="lg" src="img/logos/insight-productions.png" alt="" style="height:44px"></span><i class="gsep" aria-hidden="true"></i><span class="lpair"><img class="lg" src="img/logos/ctv.png" alt="" style="height:28px"><img class="lg" src="img/logos/masterchef-canada.png" alt="" style="height:40px"><img class="lg" src="img/logos/proper-television.png" alt="" style="height:34px"></span><i class="gsep" aria-hidden="true"></i><span class="lpair"><img class="lg nfx" src="img/logos/netflix.png" alt="" style="height:30px"><img class="lg" src="img/logos/blown-away.png" alt="" style="height:44px"><img class="lg" src="img/logos/marblemedia.png" alt="" style="height:30px"></span><i class="gsep" aria-hidden="true"></i><span class="lpair"><img class="lg" src="img/logos/nine-network.png" alt="" style="height:30px"><img class="lg" src="img/logos/rush.png" alt="" style="height:32px"><img class="lg" src="img/logos/endemol-shine-australia.png" alt="" style="height:40px"></span><i class="gsep" aria-hidden="true"></i></div>
+        <div class="cg"><span class="lpair"><img class="lg" src="/img/logos/iba-english-news.png" alt="IBA English News" style="height:40px"></span><i class="gsep" aria-hidden="true"></i><span class="lpair"><img class="lg" src="/img/logos/tlv1.png" alt="TLV1" style="height:28px"></span><i class="gsep" aria-hidden="true"></i><span class="lpair"><img class="lg" src="/img/logos/ctvc.png" alt="CTVC" style="height:26px"></span><i class="gsep" aria-hidden="true"></i><span class="lpair"><img class="lg" src="/img/logos/cbc.png" alt="CBC" style="height:30px"><img class="lg" src="/img/logos/coroner.png" alt="Coroner" style="height:34px"></span><i class="gsep" aria-hidden="true"></i><span class="lpair"><img class="lg" src="/img/logos/bell-media.png" alt="Bell Media" style="height:30px"><img class="lg" src="/img/logos/amazing-race-canada.png" alt="The Amazing Race Canada" style="height:58px"><img class="lg" src="/img/logos/insight-productions.png" alt="Insight Productions" style="height:44px"></span><i class="gsep" aria-hidden="true"></i><span class="lpair"><img class="lg" src="/img/logos/ctv.png" alt="CTV" style="height:28px"><img class="lg" src="/img/logos/masterchef-canada.png" alt="MasterChef Canada" style="height:40px"><img class="lg" src="/img/logos/proper-television.png" alt="Proper Television" style="height:34px"></span><i class="gsep" aria-hidden="true"></i><span class="lpair"><img class="lg nfx" src="/img/logos/netflix.png" alt="Netflix" style="height:30px"><img class="lg" src="/img/logos/blown-away.png" alt="Blown Away" style="height:44px"><img class="lg" src="/img/logos/marblemedia.png" alt="marblemedia" style="height:30px"></span><i class="gsep" aria-hidden="true"></i><span class="lpair"><img class="lg" src="/img/logos/nine-network.png" alt="Nine Network" style="height:30px"><img class="lg" src="/img/logos/rush.png" alt="RUSH" style="height:32px"><img class="lg" src="/img/logos/endemol-shine-australia.png" alt="Endemol Shine Australia" style="height:40px"></span><i class="gsep" aria-hidden="true"></i></div>
+        <div class="cg" aria-hidden="true"><span class="lpair"><img class="lg" src="/img/logos/iba-english-news.png" alt="" style="height:40px"></span><i class="gsep" aria-hidden="true"></i><span class="lpair"><img class="lg" src="/img/logos/tlv1.png" alt="" style="height:28px"></span><i class="gsep" aria-hidden="true"></i><span class="lpair"><img class="lg" src="/img/logos/ctvc.png" alt="" style="height:26px"></span><i class="gsep" aria-hidden="true"></i><span class="lpair"><img class="lg" src="/img/logos/cbc.png" alt="" style="height:30px"><img class="lg" src="/img/logos/coroner.png" alt="" style="height:34px"></span><i class="gsep" aria-hidden="true"></i><span class="lpair"><img class="lg" src="/img/logos/bell-media.png" alt="" style="height:30px"><img class="lg" src="/img/logos/amazing-race-canada.png" alt="" style="height:58px"><img class="lg" src="/img/logos/insight-productions.png" alt="" style="height:44px"></span><i class="gsep" aria-hidden="true"></i><span class="lpair"><img class="lg" src="/img/logos/ctv.png" alt="" style="height:28px"><img class="lg" src="/img/logos/masterchef-canada.png" alt="" style="height:40px"><img class="lg" src="/img/logos/proper-television.png" alt="" style="height:34px"></span><i class="gsep" aria-hidden="true"></i><span class="lpair"><img class="lg nfx" src="/img/logos/netflix.png" alt="" style="height:30px"><img class="lg" src="/img/logos/blown-away.png" alt="" style="height:44px"><img class="lg" src="/img/logos/marblemedia.png" alt="" style="height:30px"></span><i class="gsep" aria-hidden="true"></i><span class="lpair"><img class="lg" src="/img/logos/nine-network.png" alt="" style="height:30px"><img class="lg" src="/img/logos/rush.png" alt="" style="height:32px"><img class="lg" src="/img/logos/endemol-shine-australia.png" alt="" style="height:40px"></span><i class="gsep" aria-hidden="true"></i></div>
       </div>
     </div>
   </section>
@@ -775,7 +787,7 @@ nav::before{content:"";position:absolute;top:0;bottom:0;left:calc(50% - 50vw);ri
   <section aria-labelledby="latest" style="padding-top:0">
     <p class="script" id="latest">The latest note</p>
     <a class="nfeat" href="#writing" style="margin-top:20px">
-      <span class="nfeat-cover" style="background-image:url(img/01-lamplit.jpg)"></span>
+      <span class="nfeat-cover" style="background-image:url(/img/01-lamplit.jpg)"></span>
       <span class="nfeat-body">
         <span class="nprops"><span class="chip">How it was made</span><span>With Sue Langley</span><span>Coming soon</span><span>4 min read</span></span>
         <span class="nfeat-title">54 applications for 20 places: how a retreat went from a wish to full in one quarter</span>
@@ -788,7 +800,7 @@ nav::before{content:"";position:absolute;top:0;bottom:0;left:calc(50% - 50vw);ri
 
   <section aria-label="Where I work" class="spread-wrap" id="where-i-work" style="padding-bottom:0">
     <div class="where">
-      <figure class="print tape" style="margin:0"><img src="img/sue-green.jpg" alt="Sue Langley reading her handwritten notes" style="object-position:58% 40%"></figure>
+      <figure class="print tape" style="margin:0"><img src="/img/sue-green.jpg" alt="Sue Langley reading her handwritten notes" style="object-position:58% 40%"></figure>
       <div>
         <p class="script">Where I work</p>
         <h2 style="font-size:clamp(28px,3.6vw,42px)">Alongside Sue Langley.</h2>
@@ -856,7 +868,7 @@ nav::before{content:"";position:absolute;top:0;bottom:0;left:calc(50% - 50vw);ri
           </form>
           <p class="sent" hidden role="status">Nearly there. Check your email to confirm your subscription.</p>
         </div>
-        <figure class="print tape inside-photo" style="margin:0"><img src="img/03-laptop.jpg" alt="Lily writing on her laptop at an outdoor table, surfboards behind her"><figcaption>the letters started next to a paddock of cows</figcaption></figure>
+        <figure class="print tape inside-photo" style="margin:0"><img src="/img/03-laptop.jpg" alt="Lily writing on her laptop at an outdoor table, surfboards behind her"><figcaption>the letters started next to a paddock of cows</figcaption></figure>
       </div>
     </div>
   </section>
@@ -889,9 +901,9 @@ nav::before{content:"";position:absolute;top:0;bottom:0;left:calc(50% - 50vw);ri
   <main data-view="about" hidden>
   <header class="about-band" aria-labelledby="about-name">
     <div class="band-panels" aria-hidden="false">
-      <div class="bp bp1"><img src="img/toronto.jpg" alt="Toronto from above in winter"></div>
-      <div class="bp bp2"><video src="img/door.mp4" poster="img/door-poster.jpg" autoplay muted loop playsinline aria-label="The blue door at Lily's auntie's house"></video></div>
-      <div class="bp bp3"><img src="img/byron-surf.jpg" alt="Lily carrying a surfboard on a beach in Byron Bay"></div>
+      <div class="bp bp1"><img src="/img/toronto.jpg" alt="Toronto from above in winter"></div>
+      <div class="bp bp2"><video src="/img/door.mp4" poster="img/door-poster.jpg" autoplay muted loop playsinline aria-label="The blue door at Lily's auntie's house"></video></div>
+      <div class="bp bp3"><img src="/img/byron-surf.jpg" alt="Lily carrying a surfboard on a beach in Byron Bay"></div>
     </div>
     <div class="band-fade" aria-hidden="true"></div>
     <p class="band-label">my auntie's blue door</p>
@@ -913,7 +925,7 @@ nav::before{content:"";position:absolute;top:0;bottom:0;left:calc(50% - 50vw);ri
       <p class="writer-body">I can make almost anything, but what I want is to make things that teach. I do that by working with experts in their fields: bringing their passion projects to life, and finding how their knowledge reaches the right people.</p>
       <p class="writer-body">Now I make things every day, many alongside Sue Langley, and write down what I learn as I go.</p>
       </div>
-      <figure class="print tape writer-photo" style="margin:0"><img src="img/writing-call.jpg" alt="Lily smiling on a video call, seen on the monitor above her laptop, with her studio light and camera" style="object-position:50% 0%"><figcaption>setting up Sue's studio</figcaption></figure>
+      <figure class="print tape writer-photo" style="margin:0"><img src="/img/writing-call.jpg" alt="Lily smiling on a video call, seen on the monitor above her laptop, with her studio light and camera" style="object-position:50% 0%"><figcaption>setting up Sue's studio</figcaption></figure>
       </div>
       
       <template id="what-i-write-about-for-later"><p class="script" style="margin-top:64px">What I write about</p>
@@ -933,7 +945,7 @@ nav::before{content:"";position:absolute;top:0;bottom:0;left:calc(50% - 50vw);ri
     <div class="prose"><p>Here are a few things Sue and I have made together, shared with her blessing.</p><blockquote class="big-quote" style="margin-top:24px"><span class="todo">[Sue's words about making things with Lily]</span></blockquote></div>
     <section aria-label="Stories" class="people">
     <article class="person" id="story-sue">
-      <figure class="print portrait tape" style="margin:0"><img src="img/sue-green.jpg" alt="Sue Langley reading her handwritten notes" style="object-position:58% 40%"></figure>
+      <figure class="print portrait tape" style="margin:0"><img src="/img/sue-green.jpg" alt="Sue Langley reading her handwritten notes" style="object-position:58% 40%"></figure>
       <div>
         <p class="script">Keynote speaker and wellbeing expert</p>
         <h2>Sue Langley</h2>
@@ -944,49 +956,49 @@ nav::before{content:"";position:absolute;top:0;bottom:0;left:calc(50% - 50vw);ri
         <p class="video"><span class="todo">[Sue's video case study]</span></p>
         <p class="script" style="margin-top:36px">What we made together</p>
         <ul class="made-list">
-<li class="made"><img class="thumb" src="img/09-sunset-warm.jpg" alt="Sunset over still water"><div><p class="script">A retreat</p><h3>From a wish to a week in Tuscany.</h3>
+<li class="made"><img class="thumb" src="/img/09-sunset-warm.jpg" alt="Sunset over still water"><div><p class="script">A retreat</p><h3>From a wish to a week in Tuscany.</h3>
         <div class="beats row">
           <p><span>The dream</span><span style="display:inline;font-style:normal;color:var(--redpen)">[What Sue said she wanted from a retreat, in her words]</span></p>
           <p><span>What got made</span>An application-only week in Tuscany, live in one quarter.</p>
           <p><span>What it meant</span>54 applications for 20 places.</p>
         </div></div>
     </li>
-<li class="made"><img class="thumb" src="img/03-laptop.jpg" alt="Working on a laptop outside"><div><p class="script">A course</p><h3>A course in six weeks.</h3>
+<li class="made"><img class="thumb" src="/img/03-laptop.jpg" alt="Working on a laptop outside"><div><p class="script">A course</p><h3>A course in six weeks.</h3>
         <div class="beats row">
           <p><span>The dream</span><span style="display:inline;font-style:normal;color:var(--redpen)">[Why Sue wanted to teach it live, in her words]</span></p>
           <p><span>What got made</span>A four-part live course, from idea to first session in six weeks.</p>
           <p><span>What it meant</span>55 seats filled, and nearly half the fan list clicked through.</p>
         </div></div>
     </li>
-<li class="made"><img class="thumb archive" src="img/34-handwriting.jpg" alt="Faded ink handwriting on brown paper"><div><p class="script">A brand</p><h3>One quarter, a whole brand.</h3>
+<li class="made"><img class="thumb archive" src="/img/34-handwriting.jpg" alt="Faded ink handwriting on brown paper"><div><p class="script">A brand</p><h3>One quarter, a whole brand.</h3>
         <div class="beats row">
           <p><span>The dream</span><span style="display:inline;font-style:normal;color:var(--redpen)">[What Sue wanted her brand to feel like, in her words]</span></p>
           <p><span>What got made</span>A content system, a visual identity and event pages, where there had been none.</p>
           <p><span>What it meant</span>All three live within one quarter.</p>
         </div></div>
     </li>
-<li class="made"><img class="thumb" src="img/hero-lily.jpg" alt="Lily laughing at her desk"><div><p class="script">A video</p><h3>The expert who can't do scripts.</h3>
+<li class="made"><img class="thumb" src="/img/hero-lily.jpg" alt="Lily laughing at her desk"><div><p class="script">A video</p><h3>The expert who can't do scripts.</h3>
         <div class="beats row">
           <p><span>The dream</span>Video that felt like her.</p>
           <p><span>What got made</span>We dropped the script and let her speak freely.</p>
           <p><span>What it meant</span>Her best video yet. <span style="display:inline;color:var(--redpen)">[Add the number]</span></p>
         </div></div>
     </li>
-<li class="made"><img class="thumb" src="img/19-books.jpg" alt="Secondhand bookshop"><div><p class="script">An audience</p><h3>An audience that trusts her.</h3>
+<li class="made"><img class="thumb" src="/img/19-books.jpg" alt="Secondhand bookshop"><div><p class="script">An audience</p><h3>An audience that trusts her.</h3>
         <div class="beats row">
           <p><span>The dream</span><span style="display:inline;font-style:normal;color:var(--redpen)">[What Sue wanted to be known for, in her words]</span></p>
           <p><span>What got made</span>A weekly voice on LinkedIn, in her words.</p>
           <p><span>What it meant</span>7,430 to 48,421 monthly impressions in a year.</p>
         </div></div>
     </li>
-<li class="made"><img class="thumb archive" src="img/33-signature.jpg" alt="Old ink signature on yellowed paper"><div><p class="script">Coming</p><h3>A book on the table.</h3>
+<li class="made"><img class="thumb archive" src="/img/33-signature.jpg" alt="Old ink signature on yellowed paper"><div><p class="script">Coming</p><h3>A book on the table.</h3>
         <div class="beats row"><p><span>Coming soon</span>The proposals, once they're public.</p></div></div>
     </li>
         </ul>
       </div>
     </article>
     <article class="person" id="story-shahreen">
-      <figure class="print portrait" style="margin:0"><img src="img/shahreen.jpg" alt="Shahreen at home in a white t-shirt" style="object-position:50% 30%"></figure>
+      <figure class="print portrait" style="margin:0"><img src="/img/shahreen.jpg" alt="Shahreen at home in a white t-shirt" style="object-position:50% 30%"></figure>
       <div>
         <p class="script"><span class="todo">[Shahreen's role]</span></p>
         <h2>Shahreen</h2>
@@ -999,7 +1011,7 @@ nav::before{content:"";position:absolute;top:0;bottom:0;left:calc(50% - 50vw);ri
       </div>
     </article>
     <article class="person" id="story-nick">
-      <figure class="print portrait tape" style="margin:0"><img src="img/nick.jpg" alt="Nick at his desk above the city, grinning" style="object-position:60% 30%"></figure>
+      <figure class="print portrait tape" style="margin:0"><img src="/img/nick.jpg" alt="Nick at his desk above the city, grinning" style="object-position:60% 30%"></figure>
       <div>
         <p class="script"><span class="todo">[Nick's role]</span></p>
         <h2>Nick</h2>
@@ -1016,8 +1028,8 @@ nav::before{content:"";position:absolute;top:0;bottom:0;left:calc(50% - 50vw);ri
   </section>
   </template>
 
-  <section aria-label="Where I've been" class="road-sec">
-    <iframe id="journey2" src="journey2.html?v=1796544737" title="Where I've been: a maker's passport" style="width:100%;height:900px;border:0;display:block;background:transparent;color-scheme:light only" loading="lazy"></iframe>
+  <section aria-label="Where I've been" class="road-sec" id="passport">
+    <iframe id="journey2" src="/journey2.html?v=1796544737" title="Where I've been: a maker's passport" style="width:100%;height:900px;border:0;display:block;background:transparent;color-scheme:light only" loading="lazy"></iframe>
 
   </section>
   <section class="about-follow paddock" id="about-subscribe" aria-labelledby="about-follow-h">
@@ -1053,7 +1065,7 @@ nav::before{content:"";position:absolute;top:0;bottom:0;left:calc(50% - 50vw);ri
   
   <section aria-label="Notes" class="notes">
     <a class="nfeat" href="#note-stress">
-      <span class="nfeat-cover" style="background-image:url(img/01-lamplit.jpg)"></span>
+      <span class="nfeat-cover" style="background-image:url(/img/01-lamplit.jpg)"></span>
       <span class="nfeat-body">
         <span class="nprops"><span class="chip">How it was made</span><span>With Sue Langley</span><span>Coming soon</span><span>4 min read</span><span class="chip draft-chip">Draft</span></span>
         <span class="nfeat-title">54 applications for 20 places: how a retreat went from a wish to full in one quarter</span>
@@ -1081,7 +1093,7 @@ nav::before{content:"";position:absolute;top:0;bottom:0;left:calc(50% - 50vw);ri
 
   <main data-view="note-stress" hidden>
   <article class="npage">
-    <div class="npage-cover" style="background-image:url(img/01-lamplit.jpg)"></div>
+    <div class="npage-cover" style="background-image:url(/img/01-lamplit.jpg)"></div>
     <div class="npage-inner">
       <a class="back" href="#writing">Back to notes</a>
       <h1>Stress, as an experiment</h1>
@@ -1100,7 +1112,7 @@ nav::before{content:"";position:absolute;top:0;bottom:0;left:calc(50% - 50vw);ri
   </main>
   <main data-view="work" hidden>
   <header class="page-hero grid hero">
-    <div class="hero-photo" aria-hidden="true" style="background-image:url(img/01-lamplit.jpg);background-position:center"></div>
+    <div class="hero-photo" aria-hidden="true" style="background-image:url(/img/01-lamplit.jpg);background-position:center"></div>
     <div>
       <p class="script slug">Work with me</p>
       <h1>Tell me what you've been meaning to make.</h1>
@@ -1150,10 +1162,16 @@ if(f.hasAttribute("data-kit")){const b=f.querySelector("button");if(!f.reportVal
 fetch(f.action,{method:"POST",body:new FormData(f),mode:"no-cors"}).then(()=>{f.hidden=true;if(m){m.classList.add("ok");m.innerHTML='<span class="ok-tick" aria-hidden="true">&#10003;</span><span><strong>Almost there. Please check your inbox.</strong>I\'ve just sent you an email. Click the button in it to confirm, and you\'re on the list. If it isn\'t there in a few minutes, check your spam or promotions folder.</span>';m.hidden=false;m.focus&&m.setAttribute("tabindex","-1");m.focus()}}).catch(()=>{b.disabled=false;b.textContent="Try again";if(m){m.textContent="That didn't go through. Please try again.";m.hidden=false}});return}
 if(m)m.hidden=false}));
 const views=["home","about","writing","note-stress"];
-function route(){const h=location.hash.slice(1);if(h==="board"&&document.getElementById("nboard")){document.querySelectorAll("main[data-view]").forEach(m=>m.hidden=m.dataset.view!=="home");requestAnimationFrame(()=>{document.getElementById("nboard").scrollIntoView({block:"center"});const c=document.getElementById("card-studio");if(c){c.classList.remove("flash");void c.offsetWidth;c.classList.add("flash")}});return}if(h==="subscribe"){document.querySelectorAll("main[data-view]").forEach(m=>m.hidden=m.dataset.view!=="home");requestAnimationFrame(()=>document.getElementById("subscribe").scrollIntoView());return}const story=(h.startsWith("story-")||h==="stories")?document.getElementById(h==="stories"?"things-made-real":h):null;const v=story?"about":(views.includes(h)?h:"home");
+function route(){let h=location.hash.slice(1);const onAbout=/^\/about(\.html|\/)?$/.test(location.pathname);
+  if(!onAbout&&(h==="about"||h==="story"||h==="passport"||h.startsWith("story-")||h==="stories")){location.replace("/about"+(h==="about"?"":"#"+h));return}
+  if(h==="letters")h="about-subscribe";
+  let v=onAbout?"about":(views.includes(h)&&h!=="about"?h:"home");if(v==="home"&&h==="home")h="";
   document.querySelectorAll("main[data-view]").forEach(m=>m.hidden=m.dataset.view!==v);
-  document.querySelectorAll("nav a.l").forEach(a=>a.setAttribute("aria-current",a.getAttribute("href")==="#"+(v==="note-stress"?"writing":v)?"page":"false"));
-  if(story){requestAnimationFrame(()=>story.scrollIntoView())}else{window.scrollTo(0,0)}}
+  document.querySelectorAll("nav a.l").forEach(a=>{const href=a.getAttribute("href");a.setAttribute("aria-current",(href==="/about"&&v==="about")||(href==="#"+v)?"page":"false")});
+  if(h==="subscribe"&&v==="about")h="about-subscribe";
+  if(h==="board")h="nboard";
+  const t=h&&document.getElementById(h);
+  if(t&&!t.closest("main[hidden]")){requestAnimationFrame(()=>{t.scrollIntoView({block:h==="nboard"?"center":"start"});if(h==="nboard"){const c=document.getElementById("card-studio");if(c){c.classList.remove("flash");void c.offsetWidth;c.classList.add("flash")}}})}else if(!h){window.scrollTo(0,0)}}
 window.addEventListener("hashchange",route);route();
 const PL={toronto:[279.5,78.7],israel:[596.6,110.9],la:[171.6,105.4],london:[499.6,56.9],melbourne:[902.7,305],sydney:[920,294.1],byron:[926.7,279.6]};
 try{const STOPS=[
