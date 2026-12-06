@@ -1,0 +1,1194 @@
+<!doctype html><html><head><meta charset=utf8><meta name="color-scheme" content="light only"><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light only;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}
+/* expert notes, 14 Nov 2026: Caleb, Chris and Alex on every section, off by default */
+.xnotes{margin:8px 0 40px}
+.xnotes[hidden]{display:none}
+.xn-part{font-family:var(--typed,var(--serif));font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--soft);margin:0 0 10px}
+.xn-row{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:14px}
+.xn{display:none;background:#FBF8F1;border:1px solid var(--rule);border-radius:10px;padding:14px 16px;font-family:var(--serif);font-size:15px;line-height:1.5;color:var(--ink);box-shadow:0 1px 2px rgba(26,34,56,.06),0 6px 16px rgba(26,34,56,.05)}
+.xn.on{display:block}
+.xn b{display:block;font-weight:500;color:var(--redpen);margin-bottom:4px}
+.xn p{margin:0}
+.xn-try{margin-top:8px!important;padding-top:8px;border-top:1px dotted var(--rule)}
+.xn-try span{display:block;font-size:12px;letter-spacing:.06em;text-transform:uppercase;color:var(--soft)}
+.xn cite{display:block;font-style:normal;color:var(--soft);font-size:12px;margin-top:8px}
+.xbar{position:fixed;right:16px;bottom:16px;z-index:50;display:flex;flex-wrap:wrap;gap:6px;align-items:center;background:#FBF8F1;border:1px solid var(--rule);border-radius:999px;padding:6px 8px 6px 14px;box-shadow:0 6px 18px rgba(26,34,56,.12);font-family:var(--serif);font-size:14px;color:var(--soft)}
+.xbar button{font:inherit;color:var(--ink);background:none;border:1px solid var(--rule);border-radius:999px;min-height:36px;padding:0 12px;cursor:pointer}
+.xbar button[aria-pressed=true]{background:var(--ink);color:var(--paper);border-color:var(--ink)}
+@media (max-width:520px){.xbar{left:12px;right:12px;bottom:12px;justify-content:center}}
+@media print{.xbar{display:none}}
+</style></head><body>
+<title>Lily Robbins site, 6 Dec draft</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,300;0,6..72,500;0,6..72,700;0,6..72,800;1,6..72,300;1,6..72,400&family=Special+Elite&display=swap">
+<style>
+/* Look, version one (13 Nov 2026): fresh writing paper, blue-black ink, one warm book serif set like a good letter. Lily's own hand is the one accent. Special Elite only for the typed slug line. Highlighter for today; sealing-wax red for small marks only. Photos warmed to lamplight and late sun. */
+:root{
+  --paper:#FAF7F0; --ink:#1A2238; --soft:#5E6475; --rule:#E6E0D3;
+  --highlight:#F3E25A; --redpen:#9B2D24; --hl-ink:#1A2238;
+  --serif:"Newsreader", Georgia, "Times New Roman", serif;
+  --typed:"Special Elite","Courier New",monospace;
+}
+
+*{box-sizing:border-box}
+body{background-color:var(--paper);background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='240'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .1 0 0 0 0 .13 0 0 0 0 .22 0 0 0 .045 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");color:var(--ink);font-family:var(--serif);font-size:19px;line-height:1.6;font-optical-sizing:auto;
+  padding-left:max(clamp(16px,4vw,40px),env(safe-area-inset-left,0px));padding-right:max(clamp(16px,4vw,40px),env(safe-area-inset-right,0px))}
+.wrap{max-width:1120px;margin:0 auto}
+.grid{display:grid;grid-template-columns:minmax(0,1fr);gap:56px;align-items:start}
+.hero > div:not(.hero-photo){max-width:680px}
+@media (max-width:860px){.grid{grid-template-columns:minmax(0,1fr);gap:16px}}
+a{color:inherit}
+.script{font-family:var(--typed);font-style:normal;font-size:15px;letter-spacing:.04em;text-transform:uppercase;line-height:1.4;color:var(--soft)}
+.script .today,.typed .today{text-transform:none}
+p.script:first-child{font-size:17px;color:var(--ink);margin-bottom:12px}
+.typed{font-family:var(--typed);font-style:normal;font-size:17px;letter-spacing:.04em;text-transform:uppercase;color:var(--ink)}
+h1,h2{font-weight:500;line-height:1.06;letter-spacing:-.012em;text-wrap:balance;margin:0}
+h1{font-size:clamp(44px,8.4vw,108px)}
+h2{font-size:clamp(32px,4.6vw,56px)}
+p{margin:0;max-width:62ch}
+section{padding-block:72px}
+
+/* nav */
+nav{display:flex;flex-wrap:wrap;gap:12px 28px;align-items:center;padding-block:14px;position:sticky;top:0;z-index:20;background:color-mix(in srgb,var(--paper) 92%,transparent);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);box-shadow:0 0 0 100vmax color-mix(in srgb,var(--paper) 92%,transparent),0 1px 0 100vmax var(--rule);clip-path:inset(0 -100vmax -1px)}
+nav .name{font-weight:600;font-size:20px;margin-right:auto;text-decoration:none}
+nav a.l{font-family:var(--serif);font-size:16px;text-decoration:none;color:var(--soft)}
+nav a.l[aria-current="page"]{color:var(--ink);text-decoration:underline;text-decoration-color:var(--redpen);text-decoration-thickness:2px;text-underline-offset:5px}
+nav a.l:hover,nav a.l:focus-visible{color:var(--ink);text-decoration:underline}
+.btn{display:inline-block;font-family:var(--serif);font-weight:500;font-size:19px;
+  background:var(--ink);color:var(--paper);padding:11px 22px;border-radius:999px;text-decoration:none;border:2px solid var(--ink);cursor:pointer;transition:transform .15s,box-shadow .15s;box-shadow:0 2px 0 color-mix(in srgb,var(--ink) 25%,transparent)}
+.btn:hover{transform:translateY(-2px);box-shadow:0 5px 0 color-mix(in srgb,var(--ink) 18%,transparent)}
+.btn:active{transform:translateY(1px);box-shadow:none}
+.btn.ghost{background:transparent;color:var(--ink)}
+nav a.navghost{border:2px solid var(--ink);border-radius:999px;padding:0 20px;min-height:44px;display:inline-flex;align-items:center;color:var(--ink);text-decoration:none}
+nav a.navghost:hover,nav a.navghost[aria-current="page"]{text-decoration:none;background:color-mix(in srgb,var(--highlight) 60%,transparent)}
+nav a.navbtn{background:var(--ink);color:var(--paper);border-radius:999px;padding:0 22px;min-height:44px;display:inline-flex;align-items:center;text-decoration:none}
+nav a.navbtn:active{transform:translateY(1px)}
+nav a.navbtn:hover,nav a.navbtn[aria-current="page"]{color:var(--paper);text-decoration:none}
+.big-quote{font-size:clamp(30px,4vw,46px);font-weight:300;font-style:italic;line-height:1.2;max-width:24ch;margin-top:8px}
+.voices{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:28px;margin-top:40px}
+@media (max-width:620px){.voices{grid-template-columns:minmax(0,1fr)}}
+.voices p{font-size:20px;font-style:italic}
+.voices span{display:block;font-family:var(--serif);font-size:15px;color:var(--soft);font-style:normal;margin-top:8px}
+.btn:focus-visible,button:focus-visible,a:focus-visible{outline:3px solid var(--redpen);outline-offset:3px}
+
+/* hero */
+.hero{padding-block:56px 80px;border-top:0;position:relative;isolation:isolate}
+.hero-photo{position:absolute;top:0;right:0;width:46%;height:100%;z-index:-1;background:url(img/hero-lily.jpg) center 25%/cover no-repeat;opacity:.9;filter:sepia(.3) saturate(1.1) hue-rotate(-8deg) brightness(1.04);
+  -webkit-mask-image:linear-gradient(to left,#000 35%,transparent 100%),linear-gradient(to top,transparent 0,#000 30%);-webkit-mask-composite:source-in;
+  mask-image:linear-gradient(to left,#000 35%,transparent 100%),linear-gradient(to top,transparent 0,#000 30%);mask-composite:intersect}
+@media (max-width:860px){.hero-photo{width:100%;opacity:.22}}
+.hero .note{background:color-mix(in srgb,var(--paper) 88%,transparent);padding:10px 14px}
+.slug{margin-bottom:28px}
+.struck{position:relative;color:var(--soft)}
+.struck::after{content:"";position:absolute;left:-4px;right:-4px;top:52%;height:3px;background:var(--redpen);transform:rotate(-4deg)}
+@font-face{font-family:"Lily Hand";src:url(fonts/lily-hand.ttf) format("truetype");font-display:swap;size-adjust:165%}
+.today{font-family:"Lily Hand",var(--serif);font-style:normal;font-size:22px;letter-spacing:-.03em;color:var(--redpen);margin-left:12px;vertical-align:-2px}
+.hl{background:linear-gradient(transparent 12%,var(--highlight) 12%,var(--highlight) 88%,transparent 88%);color:var(--hl-ink);padding:0 .12em;
+  box-decoration-break:clone;-webkit-box-decoration-break:clone;display:inline-block;min-width:3ch;transition:opacity .25s}
+
+#word{white-space:nowrap}
+.hero h1 .quiet{font-weight:300;font-style:italic;display:block;margin-top:.15em}
+.who{margin-top:40px;font-size:24px;line-height:1.4}
+.who strong{font-weight:600}
+.band-line{margin-top:6px;font-size:17px;color:var(--soft);font-style:italic}
+.who-by{margin-top:12px;font-size:18px;line-height:1.5;color:var(--soft);max-width:60ch}
+.cta-row{display:flex;flex-wrap:wrap;gap:16px 24px;align-items:center;margin-top:36px}
+
+/* chris notes */
+.note{font-family:var(--serif);font-size:15px;line-height:1.5;color:var(--soft);border-left:2px solid var(--redpen);padding-left:14px}
+.note b{display:block;margin-bottom:4px;color:var(--ink);font-weight:600}
+.note cite{display:block;font-style:normal;color:var(--soft);margin-top:6px;font-size:12px}
+.note{display:none!important}
+.toggle{font-family:var(--serif);font-size:15px;background:none;border:1px solid var(--rule);border-radius:999px;color:var(--soft);padding:0 16px;min-height:44px;cursor:pointer}
+.toggle:active{background:var(--rule)}
+
+/* opposites */
+
+
+
+@media (max-width:560px){.opp{grid-template-columns:minmax(0,1fr)}.opp div+div{border-left:0;border-top:1px solid var(--rule)}}
+.opp h3{font-family:var(--serif);font-size:21px;font-weight:600;margin:0 0 14px}
+.opp .someday h3{color:var(--soft);text-decoration:line-through;text-decoration-color:var(--redpen);text-decoration-thickness:2px}
+.opp ul{list-style:none;margin:0;padding:0;display:grid;gap:10px}
+.opp .someday li{color:var(--soft)}
+
+/* lists */
+.points{list-style:none;margin:36px 0 0;padding:0;display:grid;gap:26px}
+.points li{display:grid;gap:4px}
+.points strong{font-size:23px;font-weight:600}
+.days{list-style:none;margin:36px 0 0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:28px;counter-reset:d}
+@media (max-width:760px){.days{grid-template-columns:minmax(0,1fr)}}
+.days li{border-top:2px solid var(--ink);padding-top:14px}
+.days .script{display:block;margin-bottom:8px;color:var(--ink)}
+.days strong{display:block;font-size:24px;font-weight:600;margin-bottom:6px}
+.proof{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:32px;margin-top:40px;margin-bottom:12px}
+@media (max-width:760px){.proof{grid-template-columns:minmax(0,1fr)}}
+.num{font-size:clamp(40px,5vw,64px);font-weight:400;line-height:1;font-variant-numeric:lining-nums tabular-nums;letter-spacing:-.01em}
+.proof p{margin-top:8px;color:var(--soft);font-size:17px}
+.quote{margin-top:44px;font-size:26px;font-style:italic;font-weight:300;max-width:40ch}
+.quote .script{display:block;font-style:normal;margin-top:10px}
+
+/* close */
+.close h2{font-size:clamp(40px,7vw,92px)}
+form{display:flex;flex-wrap:wrap;gap:12px;margin-top:20px}
+input{font:inherit;font-size:17px;padding:13px 14px;border:1px solid var(--ink);border-radius:10px;background:color-mix(in srgb,var(--paper) 70%,#fff 30%);color:var(--ink);min-width:0;flex:1 1 240px}
+footer{padding-block:32px;border-top:1px solid var(--rule);display:flex;flex-wrap:wrap;gap:12px;justify-content:space-between}
+.sent{font-family:var(--serif);font-style:italic;font-size:14px;color:var(--soft)}
+
+.photo{border:1.5px dashed var(--soft);aspect-ratio:4/3;max-width:100%;display:flex;align-items:flex-end;padding:16px;font-family:var(--serif);font-style:italic;font-size:15px;color:var(--soft);background:repeating-linear-gradient(135deg,transparent 0 14px,color-mix(in srgb,var(--rule) 45%,transparent) 14px 15px)}
+.photo.tall{aspect-ratio:4/5}
+.ph{display:block;width:100%;max-width:100%;aspect-ratio:4/3;object-fit:cover;border-radius:4px;filter:sepia(.22) saturate(1.08) hue-rotate(-6deg) brightness(1.02) contrast(.96)}
+.ph.archive{filter:sepia(.35) contrast(.92) brightness(1.03)}
+.ph.tall{aspect-ratio:4/5}
+.ph.wide{aspect-ratio:16/7}
+.photo.wide{aspect-ratio:16/7}
+.photo-band{padding-block:0 72px}
+@media (max-width:620px){.photo.wide{aspect-ratio:4/3}}
+.pair{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px;margin-top:36px}
+@media (max-width:620px){.pair{grid-template-columns:minmax(0,1fr)}}
+.prose{display:grid;gap:18px;margin-top:28px}
+.phrase{font-size:clamp(26px,3.4vw,38px);font-style:italic;font-weight:300;margin-top:28px;max-width:30ch}
+.draft{font-family:var(--serif);font-size:14px;color:var(--redpen);display:block;margin-bottom:6px;font-style:normal}
+.plain{margin:24px 0 0;padding-left:1.2em;display:grid;gap:8px}
+.story{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:32px;align-items:start;padding-block:40px;border-top:1px solid var(--rule)}
+.story:first-of-type{border-top:0}
+@media (max-width:760px){.story{grid-template-columns:minmax(0,1fr)}}
+.story h3{font-size:30px;line-height:1.12;margin:6px 0 16px;font-weight:500;text-wrap:balance}
+.beats{display:grid;gap:12px}
+.beats p span{font-family:var(--serif);font-style:italic;font-size:15px;color:var(--soft);display:block}
+.articles{list-style:none;margin:32px 0 0;padding:0;border-top:1px solid var(--rule)}
+.articles li{display:flex;flex-wrap:wrap;gap:6px 20px;justify-content:space-between;align-items:baseline;padding-block:22px;border-bottom:1px solid var(--rule)}
+.articles strong{font-size:24px;font-weight:600;min-width:0;flex:1 1 320px}
+.enquiry{display:grid;gap:18px;margin-top:32px;max-width:640px}
+.enquiry label{display:grid;gap:6px}
+.enquiry textarea{font:inherit;font-size:17px;padding:13px 14px;border:1px solid var(--ink);border-radius:10px;background:color-mix(in srgb,var(--paper) 70%,#fff 30%);color:var(--ink);min-height:96px;resize:vertical}
+.page-hero{padding-block:56px 40px;border-top:0}
+@media (prefers-reduced-motion:reduce){.hl{transition:none}}
+/* Visual vocabulary, 13 Nov 2026: warm light, letters and connection, the family archive, water and horizon, things being made. Photos sit like prints on a writing desk. */
+.hero.desk h1{font-size:clamp(42px,7.4vw,96px);line-height:.98}
+.hero.desk h1 .quiet{font-size:.46em;line-height:1.15;margin-top:.5em}
+.voices{align-items:end}
+.close.sunset{position:relative;isolation:isolate;width:100vw;margin-left:calc(50% - 50vw);padding:clamp(120px,16vw,220px) max(16px,calc(50vw - 560px));border-top:0;
+  background:transparent;}
+.close.sunset::before{content:"";position:absolute;inset:0;z-index:-2;background:url(img/wip-pages.jpg) center 30%/cover no-repeat;opacity:.42;filter:sepia(.25) saturate(.9) contrast(.9) blur(.4px);-webkit-mask-image:linear-gradient(to bottom,transparent 0,rgba(0,0,0,.35) 18%,#000 42%,#000 60%,rgba(0,0,0,.35) 82%,transparent 100%);mask-image:linear-gradient(to bottom,transparent 0,rgba(0,0,0,.35) 18%,#000 42%,#000 60%,rgba(0,0,0,.35) 82%,transparent 100%)}
+.close.sunset::after{content:"";position:absolute;inset:0;z-index:-1;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='300' height='300'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.7' numOctaves='4' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .45 0 0 0 0 .38 0 0 0 0 .28 0 0 0 .22 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E"),linear-gradient(to right,color-mix(in srgb,var(--paper) 55%,transparent),transparent 65%);mix-blend-mode:multiply;-webkit-mask-image:linear-gradient(to bottom,transparent 0,#000 30%,#000 70%,transparent 100%);mask-image:linear-gradient(to bottom,transparent 0,#000 30%,#000 70%,transparent 100%)}
+.close.sunset{padding-block:clamp(104px,11vw,148px)}
+.close.sunset .note{display:none}
+@media (max-width:620px){.close.sunset{background-position:30% 42%}}
+.more{display:inline-flex;align-items:center;min-height:44px;margin-top:10px;font-family:var(--serif);font-size:17px;color:var(--ink);text-decoration:underline;text-decoration-color:var(--highlight);text-decoration-thickness:3px;text-underline-offset:6px}
+.more::after{content:"\2192";display:inline-block;margin-left:8px;text-decoration:none;transition:transform .15s}
+.more:hover::after{transform:translateX(3px)}.more:active{opacity:.7}
+.voices span + .more{display:flex;width:max-content}
+.people{border-top:0;padding-top:16px}
+.person{display:grid;grid-template-columns:240px minmax(0,1fr);gap:48px;align-items:start;padding-block:56px;border-top:1px solid var(--rule);scroll-margin-top:24px}
+.person:first-child{border-top:0}
+.person .portrait{transform:rotate(-1.5deg)}.person:nth-child(2) .portrait{transform:rotate(1.5deg)}
+.person .portrait img{aspect-ratio:4/5}
+.person h2{font-size:clamp(32px,4vw,48px);margin:4px 0 20px}
+.arc{display:grid;gap:14px;max-width:62ch}
+.arc span:first-child{display:block;font-style:italic;font-size:15px;color:var(--soft)}
+.todo{color:var(--redpen)}
+.video{margin-top:20px;border:1.5px dashed var(--rule);padding:18px 20px;max-width:62ch;font-style:italic}
+.made-list{list-style:none;margin:16px 0 0;padding:0;display:grid}
+.made{display:grid;grid-template-columns:120px minmax(0,1fr);gap:22px;align-items:start;padding-block:22px;border-top:1px solid var(--rule)}
+.made .thumb{width:120px;aspect-ratio:1/1;object-fit:cover;border-radius:3px;filter:sepia(.22) saturate(1.08) hue-rotate(-6deg) brightness(1.02) contrast(.96)}
+.made .thumb.archive{filter:sepia(.4) contrast(.9)}
+.made h3{font-size:22px;line-height:1.2;margin:2px 0 10px;font-weight:500}
+.beats.row{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;font-size:16px}
+.beats.row p{margin:0}
+@media (max-width:760px){.person{grid-template-columns:minmax(0,1fr);gap:24px}.person .portrait{max-width:220px}.beats.row{grid-template-columns:minmax(0,1fr);gap:8px}.made{grid-template-columns:72px minmax(0,1fr);gap:14px}.made .thumb{width:72px}}
+.sample-note{margin-top:14px;color:var(--soft);font-style:italic;font-size:18px}
+.nboard{margin-top:32px;background:#FFFEFB;color:#1A2238;border:1px solid #E6E0D3;border-radius:10px;padding:22px 22px 26px;box-shadow:0 18px 40px -24px rgba(26,34,56,.28);--soft:#5E6475}
+.nb-top{display:flex;flex-wrap:wrap;align-items:center;gap:12px 20px;padding-bottom:14px;border-bottom:1px solid #EFEAE0}
+.nb-title{font-size:24px;font-weight:500;margin-right:auto}
+.nb-tabs{display:flex;gap:4px;font-size:15px;color:#5E6475}
+.nb-tabs span{padding:4px 10px;border-radius:6px}.nb-tabs .on{background:#F3EFE6;color:#1A2238}
+.nb-progress{display:flex;align-items:center;gap:14px;margin:16px 0 20px;font-size:15px;color:#5E6475}
+.nb-bar{flex:1;height:6px;border-radius:99px;background:#EFEAE0;overflow:hidden}.nb-bar i{display:block;height:100%;background:#1A2238;border-radius:99px}
+.nb-cols{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.nb-col{background:#F8F5EE;border-radius:8px;padding:16px 14px 14px;display:grid;gap:10px;align-content:start}
+.nb-days{font-size:14px;color:#5E6475}
+.nb-col h3{margin:0;font-size:22px;font-weight:500}
+.nb-desc{font-size:15px;line-height:1.5;color:#5E6475;margin-bottom:4px}
+.nb-card{background:#FFFEFB;border:1px solid #E6E0D3;border-radius:6px;padding:12px 12px 10px;display:grid;gap:8px;transition:transform .15s,box-shadow .15s}
+.nb-card:hover{transform:translateY(-2px);box-shadow:0 6px 14px -8px rgba(26,34,56,.3)}
+.nb-card p{font-size:16px;line-height:1.35}
+.pill{justify-self:start;font-size:13px;padding:2px 9px;border-radius:99px;line-height:1.5}
+.pill{font-size:13px;padding:2px 8px;border-radius:4px;line-height:1.5;display:inline-flex;align-items:center;gap:6px}
+.pill::before{content:"";width:7px;height:7px;border-radius:50%;background:currentColor;opacity:.75}
+.pill.done{background:#DBEDDB;color:#1C3829}.pill.doing{background:#FDECC8;color:#402C1B}.pill.next{background:#FFE2DD;color:#5D1715}
+
+
+@media (max-width:860px){.nb-cols{grid-template-columns:minmax(0,1fr)}.nboard{padding:16px}}
+.cap{margin-top:14px;font-size:17px;font-style:italic;color:var(--soft)}
+.close.sunset .cap{color:var(--ink)}
+.things{border-top:0}
+main[data-view=about] .pair{max-width:620px}.things .people{padding-top:8px}
+.chapter{padding-block:80px 48px}
+.feature{display:grid;grid-template-columns:minmax(0,.72fr) minmax(0,1.28fr);align-items:center;margin-top:44px}
+.feat-photo{transform:rotate(-2deg);z-index:2;margin-right:-56px!important}
+.feat-photo img{aspect-ratio:4/5}
+.feat-card{background:#FBF8F1;color:#1A2238;padding:48px 48px 40px 96px;box-shadow:0 1px 2px rgba(26,34,56,.08),0 24px 48px -24px rgba(26,34,56,.28);--ink:#1A2238;--soft:#5E6475;--paper:#FAF7F0;--hl-ink:#1A2238}
+.feat-card .big-quote{margin:10px 0 0;max-width:22ch}
+.feat-name{margin-top:14px;font-size:16px;color:#5E6475}
+.feat-card .proof{grid-template-columns:repeat(3,minmax(0,1fr));gap:24px;margin:32px 0 8px;padding-top:24px;border-top:1px solid #E6E0D3}
+.feat-card .num{font-size:clamp(36px,3.6vw,52px)}
+.feat-card .proof p{font-size:15px;line-height:1.45}
+.voices2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px;margin-top:40px}
+.voices2 .v{display:grid;grid-template-columns:112px minmax(0,1fr);gap:20px;align-items:start;padding:20px;border-top:1px solid var(--rule)}
+.voices2 img{width:112px;height:112px;object-fit:cover;border-radius:4px;border:5px solid #FBF8F1;box-shadow:0 8px 18px -10px rgba(26,34,56,.35);filter:sepia(.2) saturate(1.05)}
+.voices2 p{font-size:21px;font-style:italic;line-height:1.35}
+.voices2 span{display:block;margin-top:8px;font-size:15px;color:var(--soft)}
+@media (max-width:860px){.feature{grid-template-columns:minmax(0,1fr)}.feat-photo{margin:0 auto -48px!important;max-width:260px}.feat-card{padding:72px 24px 28px}.feat-card .proof{grid-template-columns:minmax(0,1fr);gap:14px}.voices2{grid-template-columns:minmax(0,1fr)}.voices2 .v{grid-template-columns:84px minmax(0,1fr);padding:16px 0}.voices2 img{width:84px;height:84px}}
+.notes{border-top:0;padding-top:8px;display:grid;gap:28px}
+.chip{display:inline-block;font-size:13px;line-height:1.5;padding:1px 9px;border-radius:5px;background:#EFEAE0;color:#1A2238}
+.draft-chip{background:color-mix(in srgb,#F3E25A 55%,transparent)}
+.nprops{display:flex;flex-wrap:wrap;gap:8px 14px;align-items:center;font-size:15px;color:var(--soft)}
+.nfeat{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);background:#FFFEFB;color:#1A2238;border:1px solid #E6E0D3;border-radius:10px;overflow:hidden;text-decoration:none;box-shadow:0 18px 40px -26px rgba(26,34,56,.35);transition:transform .15s,box-shadow .15s;--soft:#5E6475}
+.nfeat:hover{transform:translateY(-2px);box-shadow:0 22px 44px -24px rgba(26,34,56,.4)}.nfeat:active{transform:translateY(0)}
+.nfeat-cover{background:center/cover no-repeat;min-height:300px;filter:sepia(.2) saturate(1.05)}
+.nfeat-body{display:grid;gap:14px;align-content:center;padding:36px 36px}
+.nfeat-title{font-size:clamp(30px,3.4vw,44px);line-height:1.08;font-weight:500}
+.nfeat-lede{font-size:19px;line-height:1.55;color:#3A4156}
+.callout{display:flex;gap:16px;align-items:flex-start;background:#F6F1E6;color:#1A2238;border-radius:8px;padding:20px 22px;--ink:#1A2238;--soft:#5E6475}
+.callout svg{flex:none;margin-top:4px;color:#9B2D24}.callout > div{flex:1}
+.callout .kit{margin-top:0}.callout input{background:#FFFEFB}
+.kit-label{flex-basis:100%;font-size:17px;font-weight:500}
+.callout-line{margin-bottom:6px;font-size:18px}
+.ndb{background:#FFFEFB;color:#1A2238;border:1px solid #E6E0D3;border-radius:10px;padding:18px 20px 8px;--soft:#5E6475}
+.ndb-head{display:flex;justify-content:space-between;align-items:center;padding-bottom:12px;border-bottom:1px solid #EFEAE0;font-size:20px}
+.nrows{list-style:none;margin:0;padding:0}
+.nrow{display:grid;grid-template-columns:minmax(0,1fr) auto auto;gap:16px;align-items:center;padding:14px 4px;border-bottom:1px solid #F1ECE2}
+.nrow:last-child{border-bottom:0}.nrow:hover{background:#FAF7F0}
+.nrow-title{font-size:19px}.nrow-date{font-size:14px;color:#5E6475;min-width:96px;text-align:right}
+@media (max-width:760px){.nfeat{grid-template-columns:minmax(0,1fr)}.nfeat-cover{min-height:200px}.nfeat-body{padding:24px}.nrow{grid-template-columns:minmax(0,1fr) auto}.nrow-date{display:none}}
+.npage{max-width:780px;margin:0 auto;padding-bottom:72px}
+.npage-cover{height:clamp(160px,24vw,260px);background:center/cover no-repeat;border-radius:10px;filter:sepia(.2) saturate(1.05)}
+.npage-inner{padding:28px 8px 0}
+.back{display:inline-flex;min-height:44px;align-items:center;color:var(--soft);font-size:16px}
+.npage h1{font-size:clamp(40px,5vw,60px);margin:6px 0 14px}
+.nbody{display:grid;gap:20px;margin:32px 0 40px;font-size:20px;line-height:1.7}
+.nbody p{max-width:65ch}
+.dotted,.opp .today-card,.nboard,.nl-card,.callout{background-image:radial-gradient(circle,#D8D1C2 1.1px,transparent 1.4px);background-size:20px 20px;background-position:10px 10px}
+.nb-col{background:color-mix(in srgb,#F8F5EE 82%,transparent)}
+.nb-key{display:flex;gap:16px;font-family:"Lily Hand",var(--serif);font-size:21px;color:#5E6475}
+.writes{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:22px;margin-top:40px;max-width:900px}
+.writes .print:nth-child(1){transform:rotate(-2deg)}.writes .print:nth-child(2){transform:rotate(1.5deg) translateY(18px)}.writes .print:nth-child(3){transform:rotate(-1deg)}
+.writes .print img{aspect-ratio:3/4}
+@media (max-width:620px){.writes{grid-template-columns:repeat(2,minmax(0,1fr))}.writes .print:nth-child(3){display:none}}
+.about-hero{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,.7fr);gap:48px;align-items:center}
+.about-face{transform:rotate(2deg);max-width:340px;justify-self:end}.about-face img{aspect-ratio:4/5}
+.spread-wrap{border-top:0}
+.spread{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));background:#FFFEFB;color:#1A2238;border-radius:6px;box-shadow:0 1px 2px rgba(26,34,56,.1),0 26px 50px -26px rgba(26,34,56,.35);position:relative;background-image:radial-gradient(circle,#D8D1C2 1.1px,transparent 1.4px);background-size:20px 20px;background-position:10px 10px;--ink:#1A2238;--soft:#5E6475}
+.spread::after{content:"";position:absolute;top:0;bottom:0;left:50%;width:40px;transform:translateX(-50%);background:linear-gradient(to right,transparent,rgba(26,34,56,.07) 48%,rgba(26,34,56,.12) 50%,rgba(26,34,56,.07) 52%,transparent);pointer-events:none}
+.spread .page{padding:48px 52px}
+.spread .prose p{font-size:20px}
+.bujo{list-style:none;margin:18px 0 0;padding:0;display:grid;gap:16px}
+.bujo li{display:flex;gap:14px;font-size:19px;line-height:1.45}
+.bujo li::before{content:"\2022";font-family:"Lily Hand",var(--serif);color:#9B2D24;font-size:26px;line-height:1;flex:none;margin-top:-2px}
+.spread-wrap .writes{margin:44px auto 0}
+.close-pages{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:28px;align-items:stretch}
+.jpage{background:#FFFEFB;color:#1A2238;border-radius:6px;padding:40px 44px;box-shadow:0 18px 40px -26px rgba(26,34,56,.3);background-image:radial-gradient(circle,#D8D1C2 1.1px,transparent 1.4px);background-size:20px 20px;background-position:10px 10px;--ink:#1A2238;--soft:#5E6475;--paper:#FAF7F0}
+.jpage .btn{background:#1A2238;color:#FAF7F0;border-color:#1A2238}
+.jpage.how{transform:rotate(-.6deg)}
+.index{list-style:none;margin:16px 0 0;padding:0;display:grid;gap:12px}
+.index li{display:flex;align-items:baseline;gap:10px;font-size:18px}
+.index li i{flex:1;border-bottom:2px dotted #CFC7B6;transform:translateY(-4px)}
+.index li span:last-child{color:#5E6475;font-size:16px}
+.heading-to{font-size:clamp(24px,2.6vw,32px)!important;margin-top:10px!important}
+@media (max-width:860px){.about-hero{grid-template-columns:minmax(0,1fr)}.about-face{justify-self:start;max-width:240px}.spread{grid-template-columns:minmax(0,1fr)}.spread::after{display:none}.spread .page{padding:32px 24px}.spread .page.right{border-top:1px dashed #D8D1C2}.close-pages{grid-template-columns:minmax(0,1fr)}.jpage{padding:28px 24px}}
+.about-top h1{font-size:clamp(64px,9vw,128px);margin:4px 0 36px}
+.journey{display:grid;grid-template-columns:1fr .72fr 1fr;gap:14px;align-items:end}
+.journey figure{margin:0}
+.journey img{display:block;width:100%;height:clamp(240px,34vw,440px);object-fit:cover;border-radius:4px;filter:sepia(.2) saturate(1.05)}
+.journey .via img{height:clamp(190px,27vw,350px);opacity:.78;filter:sepia(.4) saturate(.8)}
+.journey figcaption{margin-top:12px;font-size:clamp(20px,2.2vw,28px);font-style:italic}
+.journey .via figcaption{font-size:clamp(16px,1.6vw,20px);color:var(--soft)}
+@media (max-width:620px){.journey{gap:8px}.journey img{height:200px}.journey .via img{height:160px}}
+.about-band{position:relative;width:100vw;margin-left:calc(50% - 50vw);height:clamp(600px,62.5vw,900px);overflow:hidden;border-top:0;padding:0}
+.band-panels{position:absolute;inset:0;display:flex;justify-content:center;-webkit-mask-image:linear-gradient(to bottom,#000 40%,rgba(0,0,0,.55) 62%,transparent 96%);mask-image:linear-gradient(to bottom,#000 40%,rgba(0,0,0,.55) 62%,transparent 96%)}
+.bp{flex:none;height:100%;clip-path:polygon(6.25vw 0,100% 0,calc(100% - 6.25vw) 100%,0 100%)}
+.bp+.bp{margin-left:-6.25vw}
+.bp1{width:45.76vw}.bp2{width:28.82vw}.bp3{width:50.42vw}
+.bp img,.bp video{display:block;width:100%;height:100%;object-fit:cover}
+.bp1 img{object-position:40% 50%;filter:sepia(.12) saturate(1.05)}.bp2 video{object-position:50% 45%}.bp3 img{object-position:50% 40%}
+.band-fade{display:none;position:absolute;left:0;right:0;bottom:0;height:50%;background:linear-gradient(to bottom,color-mix(in srgb,var(--paper) 0%,transparent),color-mix(in srgb,var(--paper) 88%,transparent) 62%,var(--paper))}
+.band-label{position:absolute;left:38.6vw;top:13%;margin:0;padding:10px 18px 12px;background:#FBF8F1;box-shadow:0 10px 22px -10px rgba(26,34,56,.45);font-family:"Lily Hand",var(--serif);font-size:clamp(20px,2.4vw,34px);line-height:1;color:#9B2D24;transform:rotate(-4deg)}
+.band-words{position:absolute;left:max(clamp(16px,4vw,40px),calc(50vw - 560px));right:max(clamp(16px,4vw,40px),calc(50vw - 560px));bottom:clamp(28px,4.4vw,64px);display:grid;gap:14px}
+.band-words .slug{margin:0}
+.band-words h1{font-size:clamp(76px,12.5vw,180px);line-height:.9;font-weight:400;letter-spacing:-.02em;margin:0}
+.band-sub{font-size:clamp(20px,2.1vw,30px);font-style:italic}
+@media (max-width:620px){.bp{clip-path:polygon(26px 0,100% 0,calc(100% - 26px) 100%,0 100%)}.bp+.bp{margin-left:-26px}.bp1{width:44vw}.bp2{width:32vw}.bp3{width:50vw}.band-label{left:30vw;top:8%}}
+.print,.letter,.nl-card{--ink:#1A2238;--soft:#5E6475;--paper:#FAF7F0;--rule:#E6E0D3;--hl-ink:#1A2238}
+.print{background:#FBF8F1;padding:10px 10px 12px;box-shadow:0 1px 2px rgba(26,34,56,.10),0 14px 30px -12px rgba(26,34,56,.28);position:relative}
+.print img{display:block;width:100%;height:100%;object-fit:cover;filter:sepia(.22) saturate(1.08) hue-rotate(-6deg) brightness(1.02) contrast(.96)}
+.print.archive img{filter:sepia(.4) contrast(.9) brightness(1.04)}
+.print figcaption{font-family:"Lily Hand",var(--serif);color:var(--ink);font-size:20px;line-height:1;padding-top:8px}
+.tape::before{content:"";position:absolute;top:-12px;left:50%;width:84px;height:24px;transform:translateX(-50%) rotate(-3deg);background:color-mix(in srgb,var(--highlight) 55%,transparent);mix-blend-mode:multiply}
+.hero.desk{grid-template-columns:minmax(0,1.2fr) minmax(0,.8fr);gap:40px;align-items:start}
+.hero.desk > div{max-width:none}
+.prints{position:relative;min-height:680px;margin-top:8px}
+.prints .p1{position:absolute;right:-2%;top:96px;width:90%;aspect-ratio:4/5;transform:rotate(1.6deg);z-index:1}
+.prints .p2{position:absolute;left:-4%;top:0;width:40%;aspect-ratio:9/7;transform:rotate(-6deg);z-index:3;padding:7px 7px 9px}
+.prints .p2 img{filter:sepia(.25) saturate(.9) brightness(1.03) contrast(.95)}
+@media (max-width:860px){.hero.desk{grid-template-columns:minmax(0,1fr)}.prints{min-height:0;display:grid;grid-template-columns:1.2fr 1fr;gap:14px;margin-top:8px}.prints .p1,.prints .p2{position:static;width:auto}.prints{grid-template-columns:1fr 2.2fr;align-items:start}.prints .p2{order:-1;margin-top:10px}.prints .p1{order:1}}
+.opp .someday{position:relative;isolation:isolate;overflow:hidden}
+.opp .someday::before{content:"";position:absolute;inset:0;z-index:-1;background:url(img/34-handwriting.jpg) center/cover;opacity:.28;filter:sepia(.5)}
+.opp{display:grid;grid-template-columns:minmax(0,.75fr) minmax(0,1.25fr);align-items:center;margin-top:48px;position:relative}
+.opp .someday{background:#EFE9DC;color:#5E6475;padding:28px 28px 32px;transform:rotate(-2.5deg) translateX(24px);box-shadow:0 1px 2px rgba(26,34,56,.08);opacity:.85;z-index:1;--soft:#7A7F8C}
+.opp .someday h3{font-size:20px}
+.opp .someday li{text-decoration:line-through;text-decoration-color:color-mix(in srgb,#9B2D24 55%,transparent);text-decoration-thickness:1.5px;font-size:17px}
+.opp .today-card{position:relative;z-index:2;background:#FBF8F1;color:#1A2238;padding:44px 48px 40px;box-shadow:0 1px 2px rgba(26,34,56,.10),0 24px 48px -20px rgba(26,34,56,.32);--ink:#1A2238;--paper:#FAF7F0;--hl-ink:#1A2238}
+.opp .today-card h3{font-size:clamp(30px,3.2vw,40px);font-weight:500;margin:0 0 22px}
+.opp .today-card ul{gap:16px}
+.opp .today-card li{font-size:21px;display:flex;gap:14px;align-items:baseline}
+.opp .today-card li::before{content:"\2713";font-family:"Lily Hand",var(--serif);color:#9B2D24;font-size:22px;flex:none}
+.opp .today-card .btn{background:#1A2238;color:#FAF7F0;border-color:#1A2238}
+.opp .today-card .cta-row{margin-top:32px}
+@media (max-width:760px){.opp{grid-template-columns:minmax(0,1fr)}.opp .someday{transform:rotate(-2deg);margin:0 18px -14px}.opp .today-card{padding:32px 24px}}
+.letters{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,.75fr);gap:48px;align-items:start}
+@media (max-width:760px){.letters{grid-template-columns:minmax(0,1fr)}}
+.letter{background:#FBF8F1;color:#1A2238;padding:40px 40px 28px;box-shadow:0 1px 2px rgba(26,34,56,.08),0 18px 36px -18px rgba(26,34,56,.25);background-image:repeating-linear-gradient(transparent 0 37px,#E6E0D3 37px 38px);background-position:0 30px}
+.letter .script{color:#5E6475}
+.letter .sig{display:block;width:60%;max-width:260px;margin-top:20px;mix-blend-mode:multiply;opacity:.75;filter:sepia(.3)}
+.letters .print{transform:rotate(1.8deg);aspect-ratio:auto}
+.letters .print img{aspect-ratio:1/1}
+.making{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,.62fr);gap:48px;align-items:end;margin-bottom:8px}
+.making .print{transform:rotate(-1.6deg)}
+.making .print img{aspect-ratio:16/10}
+@media (max-width:760px){.making{grid-template-columns:minmax(0,1fr);gap:28px}}
+.voices .print{max-width:300px;transform:rotate(-1.5deg)}.voices > div:nth-child(2) .print{transform:rotate(1.8deg)}.voices .print img{aspect-ratio:4/3}
+.bleed{width:100vw;max-width:none;margin-left:calc(50% - 50vw);height:clamp(260px,42vw,520px);object-fit:cover;filter:sepia(.15) saturate(1.05)}
+.close.free{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,.55fr);gap:48px;align-items:center}
+.close.free .print{transform:rotate(2.4deg)}
+.close.free .print img{aspect-ratio:3/4}
+@media (max-width:760px){.close.free{grid-template-columns:minmax(0,1fr)}.close.free .print{max-width:300px}}
+.nl-card{background:#FBF8F1;color:#1A2238;padding:36px;box-shadow:0 18px 36px -18px rgba(26,34,56,.25);border-top:3px solid var(--highlight)}
+.nl-card .script,.nl-card p{color:#5E6475}.nl-card h2{color:#1A2238}
+.nl-card input{color:#1A2238;border-color:#1A2238}
+.nl-card .btn{background:#1A2238;color:#FAF7F0;border-color:#1A2238}
+.hero-form{margin-top:36px;max-width:560px}
+.hero .more{margin-top:14px}
+.flip-stack{position:relative;aspect-ratio:1/1}
+.flip-stack img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;animation:flip 16s infinite}
+.flip-stack img:nth-child(2){animation-delay:4s}.flip-stack img:nth-child(3){animation-delay:8s}.flip-stack img:nth-child(4){animation-delay:12s}
+@keyframes flip{0%{opacity:0}4%{opacity:1}25%{opacity:1}29%{opacity:0}100%{opacity:0}}
+@media (prefers-reduced-motion:reduce){.flip-stack img{animation:none}.flip-stack img:first-child{opacity:1}}
+.bujo strong{font-weight:600}
+.inside{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr);gap:56px;align-items:center}
+.inside-photo{transform:rotate(-1.2deg)}.inside-photo img{aspect-ratio:3/2;object-position:40% 40%}
+.inside h2{font-size:clamp(34px,4.4vw,56px);margin-top:6px}
+.inside-lede{margin-top:16px;color:var(--soft);font-size:18px}
+.inside-list{list-style:none;margin:28px 0 0;padding:0;border-top:1px solid var(--rule)}
+.inside-list li{display:grid;gap:2px;padding:14px 0;border-bottom:1px solid var(--rule)}
+.inside-list strong{font-size:20px;font-weight:600}
+.inside-list span{font-size:16px;color:var(--soft);line-height:1.45}
+@media (max-width:860px){.inside{grid-template-columns:minmax(0,1fr);gap:28px}}
+.inside2-head{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,.7fr);gap:48px;align-items:end}
+.inside2 h2{font-size:clamp(34px,4.4vw,56px);margin-top:6px}
+.inside2 .inside-photo{max-width:340px;justify-self:end}
+.parts{list-style:none;margin:44px 0 0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));column-gap:40px;border-top:2px solid var(--ink)}
+.parts li{padding:26px 0 0;display:grid;gap:8px;align-content:start}
+.parts .pn{font-family:"Lily Hand",var(--serif);color:var(--redpen);font-size:44px;line-height:1}
+.parts strong{font-size:24px;line-height:1.2;font-weight:500}
+.parts .pd{font-size:17px;line-height:1.5;color:var(--soft)}
+.parts .pw{font-size:14px;letter-spacing:.04em;text-transform:uppercase;color:var(--soft);margin-top:6px}
+@media (max-width:860px){.inside2-head{grid-template-columns:minmax(0,1fr)}.inside2 .inside-photo{justify-self:start}.parts{grid-template-columns:minmax(0,1fr)}.parts li{padding:22px 0;border-bottom:1px solid var(--rule)}}
+
+.reply-note{font-family:"Lily Hand",var(--serif);font-size:24px;line-height:1.25;color:var(--ink);margin-top:18px;max-width:34ch;transform:rotate(-1deg)}
+.writer{max-width:1120px}
+.writer-grid{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,.7fr);gap:56px;align-items:center}
+.writer-photo{transform:rotate(2deg);max-width:340px;justify-self:end}
+.writer-photo img{aspect-ratio:2/3;object-fit:cover;width:100%}
+.writer-photo figcaption{font-family:"Lily Hand",var(--serif);font-size:22px;color:var(--ink);margin-top:8px;text-align:center}
+@media (max-width:760px){.writer-grid{grid-template-columns:minmax(0,1fr);gap:28px}.writer-photo{justify-self:start;max-width:260px}}
+
+.writer h2{font-size:clamp(52px,7.5vw,104px);line-height:.98;margin-top:8px}
+.writer-line{font-size:clamp(26px,3.2vw,40px);font-style:italic;font-weight:300;line-height:1.2;max-width:24ch;margin-top:28px}
+.writer-body{margin-top:18px;color:var(--soft);font-size:19px;max-width:56ch}
+.writer-belief{margin-top:22px;font-size:clamp(22px,2.4vw,28px);font-style:italic;line-height:1.3;max-width:30ch;color:var(--ink)}
+.topics{list-style:none;margin:20px 0 0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));column-gap:32px;border-top:2px solid var(--ink)}
+.topics li{padding:22px 0;border-bottom:1px solid var(--rule);display:grid;gap:4px;align-content:start;font-size:16px;line-height:1.45;color:var(--soft)}
+.topics .tn{font-family:"Lily Hand",var(--serif);color:var(--redpen);font-size:30px;line-height:1}
+.topics strong{font-size:21px;line-height:1.25;color:var(--ink);font-weight:500}
+@media (max-width:860px){.topics{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:520px){.topics{grid-template-columns:minmax(0,1fr)}}
+.road-sec{padding-block:80px}
+.map-hint{margin-top:10px;color:var(--soft);font-size:16px}
+.map-wrap{position:relative;margin-top:28px}
+.map-wrap img{display:block;width:100%;height:auto;opacity:.7}
+.map-lines{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;overflow:visible}
+.map-lines path{fill:none;stroke:var(--soft);stroke-width:1.5;stroke-dasharray:4 6;opacity:.45;vector-effect:non-scaling-stroke;transition:stroke .3s,opacity .3s}
+.map-lines path.on{stroke:var(--redpen);opacity:1;stroke-dasharray:none;stroke-width:2.2}
+.pin{position:absolute;transform:translate(-50%,-50%);width:44px;height:44px;border:0;background:none;padding:0;cursor:pointer;display:grid;place-items:center}
+.pin-dot{width:14px;height:14px;border-radius:50%;background:var(--paper);border:2.5px solid var(--ink);transition:transform .15s,background .15s}
+.pin:hover .pin-dot{transform:scale(1.25)}
+.pin[aria-current="true"] .pin-dot{background:var(--highlight);transform:scale(1.45)}
+.pin-label{position:absolute;left:36px;top:50%;transform:translateY(-50%);font-size:15px;white-space:nowrap;color:var(--soft)}
+.pin.left .pin-label{left:auto;right:36px}
+.pin[aria-current="true"] .pin-label{color:var(--ink);font-weight:600}
+@media (max-width:700px){.pin-label{display:none}.pin[aria-current="true"] .pin-label{display:block}}
+.stop{margin-top:28px;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:24px;align-items:start;border-top:1px solid var(--rule);padding-top:28px}
+.stop-count{font-size:14px;color:var(--soft)}
+.stop-place{font-size:clamp(30px,3.6vw,44px);font-weight:500;line-height:1.1;margin:4px 0 2px}
+.stop-years{color:var(--soft);font-size:17px}
+.stop-items{list-style:none;margin:20px 0 0;padding:0;display:grid;gap:14px;max-width:60ch}
+.stop-items li{font-size:19px;line-height:1.4}
+.stop-fact{margin-top:22px;font-family:"Lily Hand",var(--serif);font-size:24px;line-height:1.25;color:var(--redpen);max-width:36ch;transform:rotate(-1deg)}
+.stop-fact:empty{display:none}
+.stop{grid-template-columns:minmax(0,1fr) minmax(0,.85fr)}
+.stop-photos{display:flex;gap:16px;margin-bottom:20px}
+.stop-photos:empty{display:none}
+.stop-photos figure{margin:0;flex:1 1 0;max-width:230px}
+.stop-photos figure:nth-child(1){transform:rotate(-1.6deg)}.stop-photos figure:nth-child(2){transform:rotate(1.8deg) translateY(10px)}
+.stop-photos img{aspect-ratio:4/5}
+.stop-photos figcaption{font-size:18px}
+.stop-side .stop-nav{justify-content:flex-start}
+.pin.up .pin-label{left:50%;top:auto;bottom:32px;transform:translateX(-50%)}
+.stop-nav{display:flex;gap:10px}
+.stop-nav button{min-width:44px;min-height:44px;border-radius:999px;border:2px solid var(--ink);background:transparent;color:var(--ink);font:inherit;font-size:16px;padding:0 18px;cursor:pointer}
+.stop-nav button.next{background:var(--ink);color:var(--paper)}
+.stop-nav button:active{transform:translateY(1px)}
+.stop-nav button:disabled{opacity:.35;cursor:default}
+.stop-dots{display:flex;gap:8px;margin-top:14px}
+.stop-dots i{width:8px;height:8px;border-radius:50%;background:var(--rule)}.stop-dots i.on{background:var(--ink)}
+@media (max-width:700px){.stop{grid-template-columns:minmax(0,1fr)}}
+.credits{overflow:hidden;margin-top:32px;padding-block:20px;border-block:1px solid var(--rule);cursor:pointer;-webkit-mask-image:linear-gradient(to right,transparent,#000 8%,#000 92%,transparent);mask-image:linear-gradient(to right,transparent,#000 8%,#000 92%,transparent)}
+.credits-track{display:flex;width:max-content;animation:roll 48s linear infinite}
+.credits:hover .credits-track,.credits.paused .credits-track{animation-play-state:paused}
+.cg{display:flex;gap:56px;padding-right:56px;align-items:baseline}
+.cg span{font-size:clamp(22px,2.4vw,30px);font-weight:500;letter-spacing:-.01em;white-space:nowrap}
+.cg span:nth-child(even){font-style:italic;font-weight:300;color:var(--soft)}
+@keyframes roll{to{transform:translateX(-50%)}}
+.logo-band{padding-top:8px;padding-bottom:8px}.logo-band .credits{cursor:grab;touch-action:pan-y;user-select:none;-webkit-user-select:none}.logo-band .credits.dragging{cursor:grabbing}.logo-band .credits-track{animation:none!important;will-change:transform}.logo-band .lg{pointer-events:none;-webkit-user-drag:none}.logo-band .lglink{display:block;border-radius:4px;-webkit-user-drag:none}.logo-band .lglink:hover .lg,.logo-band .lglink:focus-visible .lg{opacity:1}.logo-band .lglink:focus-visible{outline:2px solid var(--redpen);outline-offset:6px}.logo-band .lglink .lg{transition:opacity .2s}.logo-band .credits:not(.dragging) .lglink{cursor:pointer}.logo-band .cg{align-items:center}.logo-band .cg span{font-family:var(--serif);font-style:normal!important;font-weight:600!important;color:var(--ink)!important;font-size:24px!important}.logo-band .lg{height:40px;width:auto;display:block;opacity:.9}.logo-band .cg{gap:44px;padding-right:44px}.logo-band .gsep{display:block;width:5px;height:5px;border-radius:50%;background:var(--redpen);opacity:.7;margin:0 10px}.logo-band .credits{padding-block:22px}.logo-band .lpair{display:flex;align-items:center;gap:28px;margin:0}.logo-band .nfx{transform:translateY(-3px)}.logo-band .pbar{display:block;width:1.5px;height:34px;background:var(--ink);opacity:.35}
+@media (prefers-reduced-motion:reduce){.credits-track{animation:none;width:auto}.cg{flex-wrap:wrap;gap:10px 32px;padding-right:0}.cg[aria-hidden]{display:none}.credits{-webkit-mask-image:none;mask-image:none;cursor:default}}
+.road-sec h2{font-size:clamp(40px,6vw,76px);margin-top:6px}
+.road{display:grid;grid-template-columns:minmax(0,.7fr) minmax(0,1fr) minmax(0,1fr);gap:48px;margin-top:44px}
+.leg h3{font-family:"Lily Hand",var(--serif);font-weight:400;font-size:32px;line-height:1;color:var(--redpen);margin:0 0 18px}
+.leg ol{list-style:none;margin:0;padding:0 0 0 24px;border-left:2px solid var(--rule);display:grid;gap:24px}
+.leg li{position:relative;font-size:19px;line-height:1.4}
+.leg li::before{content:"";position:absolute;left:-33px;top:.3em;width:12px;height:12px;border-radius:50%;background:var(--paper);border:2px solid var(--ink)}
+.leg li.now::before{background:var(--highlight)}
+.when{display:block;font-size:14px;color:var(--soft);margin-bottom:2px}
+.what{display:block;font-size:16px;font-style:italic;color:var(--soft);margin-top:2px}
+.ahead{margin-top:72px;padding-top:40px;border-top:1px solid var(--rule)}
+.ahead-line{font-size:clamp(28px,3.6vw,44px);font-style:italic;font-weight:300;line-height:1.2;max-width:26ch;margin-top:8px}
+.ahead .cta-row{margin-top:28px}
+.ahead{position:relative;isolation:isolate;width:100vw;margin-left:calc(50% - 50vw);margin-top:96px;padding:clamp(110px,13vw,190px) max(16px,calc(50vw - 560px));border-top:0}
+.ahead::before{content:"";position:absolute;inset:0;z-index:-1;background:url(img/sunset-wide.jpg) center 40%/cover no-repeat;opacity:.38;filter:sepia(.2) saturate(1.05);-webkit-mask-image:linear-gradient(to bottom,transparent,#000 25%,#000 75%,transparent);mask-image:linear-gradient(to bottom,transparent,#000 25%,#000 75%,transparent)}
+.ahead .script{font-family:"Lily Hand",var(--serif);font-size:32px;line-height:1;color:var(--redpen);text-transform:none;letter-spacing:0}
+.ahead-line{font-size:clamp(40px,6.2vw,88px);line-height:1.04;max-width:18ch;margin-top:14px;color:var(--ink)}
+.ahead .cta-row{margin-top:40px}
+@media (max-width:760px){.road{grid-template-columns:minmax(0,1fr);gap:36px}}
+.where{display:grid;grid-template-columns:minmax(0,.6fr) minmax(0,1.4fr);gap:48px;align-items:center;margin-top:64px}
+.where .print{transform:rotate(-1.8deg)}.where .print img{aspect-ratio:4/5}
+@media (max-width:760px){.where{grid-template-columns:minmax(0,1fr);gap:24px}.where .print{max-width:240px}}
+
+
+
+.word-stop{white-space:nowrap}
+
+/* letter anatomy, 14 Nov 2026 */
+.letterx{margin:52px 0 0;position:relative}
+.lx-sheet{--ink:#1A2238;--soft:#5E6475;background:#FBF8F1;color:var(--ink);border-radius:3px;padding:30px clamp(20px,4vw,52px) 34px clamp(20px,23%,250px);box-shadow:0 1px 2px rgba(26,34,56,.10),0 26px 50px -24px rgba(26,34,56,.34);transform:rotate(-.5deg);position:relative;background-image:radial-gradient(circle,rgba(26,34,56,.11) 1px,transparent 1.5px);background-size:22px 22px;background-position:11px 11px}
+
+.lx-top{display:flex;justify-content:space-between;gap:16px;font-family:var(--typed);font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--soft);padding-bottom:14px;border-bottom:1px solid #E6E0D3}
+.lx-subject{font-size:clamp(24px,2.6vw,34px);line-height:1.15;margin:18px 0 6px;max-width:30ch}
+.lx-part{position:relative;padding-top:22px}
+.lx-note{position:absolute;right:calc(100% + 26px);top:20px;width:clamp(130px,17vw,200px);margin:0;text-align:right;font-family:"Lily Hand",var(--serif);color:var(--redpen,#9B2D24);font-size:21px;line-height:1.05;transform:rotate(-2deg)}
+.lx-note b{display:grid;place-items:center;width:30px;height:30px;border:1.6px solid currentColor;border-radius:50%;font-weight:400;margin:0 0 6px auto;font-size:20px}
+.lx-note small{display:block;font-size:16px;opacity:.72;margin-top:6px}
+.lx-note::after{content:"";position:absolute;right:-24px;top:50px;width:18px;height:1.6px;background:currentColor;transform:rotate(8deg)}
+.lx-copy p{margin:0}
+.lx-copy > p:first-child{font-size:19px;line-height:1.6}
+.lx-ghost{height:7px;border-radius:4px;background:rgba(26,34,56,.09);margin-top:16px!important;width:96%}
+.lx-ghost.short{width:72%}
+.lx-made .lx-copy{border-left:4px solid var(--highlight,#F3E25A);padding-left:16px}
+.lx-box{background:color-mix(in srgb,var(--highlight,#F3E25A) 38%,#FBF8F1);border-radius:4px;padding:14px 16px;font-size:18px!important;line-height:1.5}
+.lx-box span{display:block;font-family:var(--typed);font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:var(--soft);margin-bottom:4px}
+.lx-ps{font-style:italic;color:var(--soft);font-size:17px!important}
+.lx-sign{font-family:"Lily Hand",var(--serif);font-size:30px;margin-top:6px!important}
+.lx-cap{font-family:"Lily Hand",var(--serif);font-size:clamp(17px,2vw,22px);color:var(--soft);text-align:right;margin-top:16px}
+@media (max-width:760px){.lx-sheet{padding:24px 20px 28px;transform:none}.lx-note{position:static;width:auto;text-align:left;transform:rotate(-1deg);margin:0 0 10px}.lx-note::after{display:none}.lx-note{display:grid;grid-template-columns:auto 1fr;column-gap:10px;align-items:center}.lx-note b{margin:0;grid-row:span 2}.lx-note small{margin-top:2px}.lx-cap{text-align:left}.lx-top{flex-direction:column;gap:4px}}
+
+/* What I write about as dotted cards, 14 Nov 2026 */
+.writer .topics{border-top:0;column-gap:22px;row-gap:26px;margin-top:26px}
+.writer .topics li{position:relative;background:#FBF8F1;background-image:radial-gradient(circle,rgba(26,34,56,.11) 1px,transparent 1.5px);background-size:18px 18px;background-position:9px 9px;border:0;border-radius:3px;padding:30px 18px 22px;box-shadow:0 1px 2px rgba(26,34,56,.10),0 18px 34px -20px rgba(26,34,56,.34);color:#5E6475}
+.writer .topics li strong{color:#1A2238}
+.writer .topics li::before{content:"";position:absolute;top:-10px;left:50%;width:74px;height:20px;margin-left:-37px;background:color-mix(in srgb,var(--highlight,#F3E25A) 75%,transparent);opacity:.85;transform:rotate(-3deg)}
+.writer .topics li:nth-child(1){transform:rotate(-1.6deg)}
+.writer .topics li:nth-child(2){transform:rotate(1.1deg)}
+.writer .topics li:nth-child(3){transform:rotate(-.6deg)}
+.writer .topics li:nth-child(2)::before{transform:rotate(4deg)}
+.writer .topics .tn{display:block;font-family:"Lily Hand",var(--serif);font-size:56px;line-height:.8;margin:0 0 12px -2px;color:#9B2D24}
+@media (max-width:520px){.writer .topics li{max-width:340px}.writer .topics li:nth-child(2){transform:rotate(1.1deg);margin-left:auto}}
+/* react pass, 14 Nov 2026: photo placement at every width */
+@media (max-width:860px){.hero.desk > .prints{max-width:500px}}
+@media (min-width:701px) and (max-width:860px){.hero.desk.grid{grid-template-columns:minmax(0,1.25fr) minmax(0,.75fr);gap:28px}.hero.desk > .prints{max-width:none;display:block;min-height:500px;margin-top:8px}.hero.desk .prints .p1,.hero.desk .prints .p2{position:absolute;margin:0}.hero.desk .prints .p1{right:0;top:84px;width:94%}.hero.desk .prints .p2{left:-6%;top:0;width:46%}.hero.desk .who{font-size:21px}}
+@media (min-width:861px) and (max-width:1100px){.prints .p1{right:0;width:94%}.prints{min-height:600px}}
+@media (min-width:621px) and (max-width:860px){.inside2-head{grid-template-columns:minmax(0,1.25fr) minmax(0,.75fr);gap:32px;align-items:end}.inside2 .inside-photo{justify-self:end;max-width:280px}}
+@media (max-width:620px){.inside2 .inside-photo{max-width:320px}}
+@media (min-width:521px) and (max-width:860px){.topics{grid-template-columns:repeat(3,minmax(0,1fr));column-gap:20px}}
+@media (min-width:561px) and (max-width:760px){.where{grid-template-columns:minmax(0,.55fr) minmax(0,1.45fr);gap:28px;align-items:center}.where .print{max-width:none}}
+@media (max-width:560px){.where .print{order:2;justify-self:end;width:min(52%,200px);transform:rotate(2deg);margin-top:-118px!important}}
+@media (max-width:420px){nav{gap:10px 14px}nav .name{font-size:17px}nav a.l{font-size:15px}nav a.navbtn{padding:0 14px;font-size:15px}}
+@media (max-width:359px){nav a.l:not(.navbtn){display:none}}
+
+.proto-label{margin:72px 0 0;padding-top:24px;border-top:1px dashed var(--rule);font-size:13px;letter-spacing:.08em;text-transform:uppercase;color:var(--soft)}
+.about-follow{max-width:640px;margin:56px auto 24px;text-align:center;padding-top:40px;border-top:1px solid var(--rule)}
+.about-follow h2{font-size:clamp(30px,3.6vw,44px);margin-top:6px}
+.about-follow .af-line{color:var(--soft);margin-top:10px}
+.about-follow .hero-form{margin:24px auto 0;justify-content:center}
+/* where I'm heading as a closing letter card, 14 Nov 2026 */
+.ahead{width:auto;max-width:760px;margin:96px auto 24px;padding:44px 44px 40px;background:#FBF8F1;background-image:radial-gradient(circle,rgba(26,34,56,.11) 1px,transparent 1.5px);background-size:20px 20px;background-position:10px 10px;box-shadow:0 1px 2px rgba(26,34,56,.10),0 18px 36px -18px rgba(26,34,56,.25);transform:rotate(-.6deg);border-radius:3px}
+.ahead::before{display:none}
+.ahead-line{font-size:clamp(28px,3.4vw,40px);line-height:1.2;max-width:24ch;margin-top:12px}
+.ahead .cta-row{margin-top:28px}
+@media (max-width:620px){.ahead{margin:64px 0 16px;padding:32px 24px;transform:none}}
+
+
+/* what I'm making now board, 14 Nov 2026 */
+.nb-tabs button{font:inherit;font-size:15px;color:#5E6475;background:none;border:0;padding:4px 10px;border-radius:6px;cursor:pointer;min-height:32px}
+.nb-tabs button.on{background:#F3EFE6;color:#1A2238}
+.nb-cols4{display:grid;grid-template-columns:minmax(0,1.5fr) repeat(3,minmax(0,1fr));gap:14px;align-items:start}
+.nb-colhead{display:flex;align-items:center;gap:8px;margin-bottom:2px}
+.nb-count{font-size:14px;color:#8A8F9C}
+.nb-card .nc-t{font-size:16px;line-height:1.35;color:#1A2238;margin:0}
+.nb-card .nc-p{font-size:14px;line-height:1.45;color:#5E6475;margin:0}
+.pill.made{background:#DBEDDB;color:#1C3829}.pill.mk{background:#D3E5EF;color:#183347}.pill.launching{background:#FADEC9;color:#49290E}.pill.next{background:#E3E2E0;color:#32302C}
+.nb-card.nb-feature{gap:10px;padding:10px 10px 12px}
+.ba{display:grid;grid-template-columns:1fr 1fr;gap:6px}
+.ba figure{margin:0;position:relative;aspect-ratio:1/1;border-radius:4px;overflow:hidden}
+.ba img{width:100%;height:100%;object-fit:cover;object-position:50% 30%;display:block;filter:sepia(.18) saturate(1.05)}
+.ba span{position:absolute;left:6px;bottom:6px;font-size:12px;background:rgba(255,254,251,.92);color:#1A2238;padding:1px 7px;border-radius:4px}
+.ba-before{border:1.5px dashed #D8D1C2;display:grid;place-items:center;background:#F8F5EE}
+.ba-before em{font-family:"Lily Hand",var(--serif);font-style:normal;font-size:20px;color:#8A8F9C}
+.cal-head{font-size:17px;font-weight:500;margin-bottom:10px}
+.cal-grid{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));border-top:1px solid #EFEAE0;border-left:1px solid #EFEAE0}
+.cal-grid div{min-height:72px;border-right:1px solid #EFEAE0;border-bottom:1px solid #EFEAE0;padding:5px 6px;font-size:12.5px;color:#8A8F9C;background:#FFFEFB}
+.cal-grid .dow{min-height:0;font-size:12px;color:#5E6475;background:#F8F5EE}
+.cal-grid .ev{display:block;margin-top:4px;font-size:12px;line-height:1.3;background:#D3E5EF;color:#183347;border-radius:4px;padding:2px 5px}
+.cal-grid .blank{background:#F8F5EE}
+.cal-later{display:grid;gap:8px;margin-top:16px}
+.cal-later p{margin:0;display:flex;align-items:center;gap:10px;font-size:15px;color:#1A2238}
+@media (max-width:980px){.nb-cols4{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:620px){.nb-cols4{grid-template-columns:minmax(0,1fr)}.cal-grid div{min-height:52px}.cal-grid .ev{font-size:0;padding:0;height:6px}}
+
+/* board redesign: no photos, one tag per column, 14 Nov */
+.bwrap{display:grid;grid-template-columns:minmax(0,1.75fr) minmax(0,1fr);gap:22px;align-items:start}
+.bmade-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-top:12px}
+.bside{display:grid;gap:22px}
+.bgrp{display:grid;gap:10px}
+.bgrp .nb-colhead{margin-bottom:2px}
+.bc{background:#FFFEFB;border:1px solid #E6E0D3;border-radius:6px;padding:14px 16px 15px;transition:transform .15s,box-shadow .15s}
+.bc:hover{transform:translateY(-2px);box-shadow:0 8px 18px -10px rgba(26,34,56,.3)}
+.bc-t{margin:0;font-size:17px;line-height:1.3;color:#1A2238}
+.bc-p{margin:6px 0 0;font-size:14px;line-height:1.45;color:#5E6475}
+.bc.lead{grid-column:1/-1;padding:20px 22px 21px}
+.bc.lead .bc-t{font-size:clamp(22px,2.3vw,27px);line-height:1.2}
+.bc.lead .bc-p{font-size:15.5px;margin-top:8px}
+@media (max-width:860px){.bwrap{grid-template-columns:minmax(0,1fr)}}
+@media (max-width:560px){.bmade-grid{grid-template-columns:minmax(0,1fr)}}
+
+/* About ending over the paddock, 14 Nov v2 */
+.about-follow.paddock{position:relative;isolation:isolate;width:100vw;max-width:none;margin:8px 0 0 calc(50% - 50vw);padding:clamp(64px,7vw,96px) max(20px,calc(50vw - 560px)) clamp(150px,16vw,220px);border-top:0;text-align:left;min-height:min(62vw,620px);display:flex;align-items:flex-start}
+.about-follow.paddock::before{content:"";position:absolute;inset:0;z-index:-2;background:url(img/paddock.jpg) center 58%/cover no-repeat;opacity:.9;filter:sepia(.12) saturate(1.05) contrast(1.02);-webkit-mask-image:linear-gradient(to bottom,transparent 0,#000 26%,#000 86%,transparent 100%);mask-image:linear-gradient(to bottom,transparent 0,#000 26%,#000 86%,transparent 100%)}
+.about-follow.paddock::after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(100deg,color-mix(in srgb,var(--paper) 86%,transparent) 0,color-mix(in srgb,var(--paper) 55%,transparent) 38%,transparent 62%);-webkit-mask-image:linear-gradient(to bottom,transparent 0,#000 26%,#000 86%,transparent 100%);mask-image:linear-gradient(to bottom,transparent 0,#000 26%,#000 86%,transparent 100%)}
+.pd-inner{max-width:500px}
+.about-follow.paddock h2{font-size:clamp(48px,6.4vw,84px);line-height:1;margin-top:6px;letter-spacing:-.01em}
+.about-follow.paddock .af-line{color:var(--ink);margin-top:14px;font-size:20px;line-height:1.45;max-width:420px}
+.about-follow.paddock .hero-form{margin:24px 0 0;justify-content:flex-start}
+.pd-hand{position:absolute;right:max(24px,calc(50vw - 400px));top:36%;margin:0;font-family:"Lily Hand",cursive;font-size:clamp(26px,2.6vw,34px);color:var(--redpen);transform:rotate(-4deg);text-shadow:0 1px 10px color-mix(in srgb,var(--paper) 80%,transparent)}
+.pd-hand::after{content:"";display:block;width:34px;height:46px;margin:6px 0 0 6px;border-left:2px solid currentColor;border-bottom:2px solid currentColor;border-radius:0 0 0 34px;transform:rotate(18deg);opacity:.75}
+@media (max-width:700px){.about-follow.paddock{min-height:0;padding-bottom:320px}.pd-hand{top:auto;bottom:250px!important;right:24px!important}.about-follow.paddock::after{background:linear-gradient(to bottom,color-mix(in srgb,var(--paper) 80%,transparent) 0,color-mix(in srgb,var(--paper) 40%,transparent) 55%,transparent 75%)}.pd-hand{bottom:40px;right:20px}}
+
+/* Board as a clear kanban, 14 Nov */
+#nboard{background-image:none}
+#nboard .pill::before{content:none}
+.kanban{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;align-items:start}
+.kcol{background:#F7F4EE;border-radius:8px;padding:12px 10px 12px;display:grid;gap:10px;align-content:start;min-height:100%}
+.kcol .nb-colhead{padding:2px 4px 4px}
+.kcol .bc{padding:13px 14px 14px}
+.kcol .bc-t{font-size:16.5px}
+.kcol .bc-p{font-size:14px}
+@media (max-width:960px){.kanban{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:560px){.kanban{grid-template-columns:minmax(0,1fr)}}
+
+/* Studio caption links to the board, 14 Nov */
+.cap-link{color:inherit;text-decoration:none}
+.cap-link span{text-decoration:underline;text-decoration-color:var(--highlight);text-decoration-thickness:3px;text-underline-offset:4px}
+.cap-link:hover span{color:var(--redpen)}
+.bc.flash{animation:cardflash 1.8s ease}
+@keyframes cardflash{0%,40%{box-shadow:0 0 0 3px var(--highlight)}100%{box-shadow:0 0 0 0 transparent}}
+
+/* 15 Nov 2026, Lily's call: scene headings in capitals on a slip of paper the exact page colour, with fibres and a soft shadow; other typed labels in normal case; nav carries the page's own paper with no line so it runs into the hero */
+.slug.typed{display:inline-block;width:fit-content;justify-self:start;align-self:start;position:relative;isolation:isolate;padding:6px 12px 5px;font-size:17px;letter-spacing:.06em;text-transform:uppercase;color:var(--ink)}
+.slug.typed::before{content:"";position:absolute;inset:0;z-index:-1;transform:translate(3px,3px) rotate(-.8deg);background-color:var(--paper);opacity:1;background-size:600px 600px;background-image:url(img/paper-grain.jpg);box-shadow:0 1px 1px rgba(26,34,56,.10),0 4px 10px rgba(26,34,56,.10)}
+.slug.typed .today{text-transform:none}
+.script,.xn-part,.lx-top,.lx-box span{text-transform:none!important;letter-spacing:0!important;font-size:15px!important;color:var(--ink)!important}
+p.script:first-child{font-size:16px!important}
+nav{background:transparent;-webkit-backdrop-filter:none;backdrop-filter:none;box-shadow:none;clip-path:none;isolation:isolate}
+html,body{overflow-x:clip}
+nav::before{content:"";position:absolute;top:0;bottom:0;left:calc(50% - 50vw);right:calc(50% - 50vw);z-index:-1;background-color:var(--paper);background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='240'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .1 0 0 0 0 .13 0 0 0 0 .22 0 0 0 .045 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}
+/* 15 Nov 2026: About page scene heading centred on its slip, with room before the big name */
+.band-words .slug.typed{margin:0 0 clamp(18px,2.4vw,30px)}
+.band-words .slug.typed::before{transform:rotate(-.8deg)}
+/* 6 Dec: hero through line, Sue's channel, tracker panel */
+.hero.desk{padding-bottom:32px}
+#where-i-work{padding-top:40px}
+#where-i-work .where{margin-top:0;align-items:center}
+.hero-next{margin-top:28px;font-size:19px;max-width:30ch;line-height:1.45}
+.hero-next a{color:inherit;text-decoration:underline;text-decoration-color:var(--highlight);text-decoration-thickness:3px;text-underline-offset:5px}
+.hero-next .go{display:inline-flex;align-items:center;gap:8px;margin-top:18px;min-height:44px;padding:0 22px;border-radius:999px;background:var(--ink);color:var(--paper);text-decoration:none;font-size:17px}
+.sue-links{display:flex;flex-wrap:wrap;gap:12px;margin-top:20px}
+.sue-links a{display:inline-flex;align-items:center;min-height:44px;padding:0 20px;border:2px solid var(--ink);border-radius:999px;color:var(--ink);text-decoration:none;font-size:16px}
+.sue-links a:hover{background:color-mix(in srgb,var(--highlight) 60%,transparent)}
+.sue-vid{display:block;position:relative;margin-top:24px;max-width:520px;border-radius:6px;overflow:hidden;box-shadow:0 18px 40px -22px rgba(26,34,56,.45)}
+.sue-vid img{display:block;width:100%;aspect-ratio:16/9;object-fit:cover}
+.sue-vid .play{position:absolute;inset:0;margin:auto;width:68px;height:48px;border-radius:12px;background:rgba(26,34,56,.82)}
+.sue-vid .play::after{content:"";position:absolute;left:28px;top:14px;border-style:solid;border-width:10px 0 10px 16px;border-color:transparent transparent transparent #FAF7F0}
+.sue-vid-cap{font-size:14px;color:var(--soft);margin-top:8px}
+.tracker{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);border-radius:10px;overflow:hidden;background:#FBF8F1;box-shadow:0 18px 40px -26px rgba(26,34,56,.35)}
+.tracker-words{padding:56px 48px;display:flex;flex-direction:column;justify-content:center;gap:18px}
+.tracker-words .slug-red{font-family:var(--typed,'Special Elite',monospace);font-size:14px;letter-spacing:1.5px;color:var(--redpen,#9B2D24);margin:0}
+.tracker-words h2{margin:0;font-size:clamp(34px,4.4vw,54px);line-height:1.08}
+.tracker-words h2 span{background:var(--highlight,#F3E25A);padding:0 6px}
+.tracker-words p.lede{margin:0;font-style:italic;font-size:20px;line-height:1.45}
+.tracker-panel{background:#1A2238;display:flex;align-items:center;justify-content:center;padding:48px 32px}
+.tracker-card{width:min(380px,100%);transform:rotate(2deg);background-color:#FBF8F1;background-image:radial-gradient(#D6D2CB 1.2px,transparent 1.2px);background-size:20px 20px;border-radius:6px;box-shadow:0 4px 10px rgba(0,0,0,.22),0 24px 48px rgba(0,0,0,.32);padding:32px;display:flex;flex-direction:column;gap:16px;color:#1A2238}
+.tracker-card .wk{margin:0;font-size:24px;font-weight:500}
+.tracker-card .lab{margin:0;font-size:14px;color:#5E6475}
+.tracker-card .hand{margin:2px 0 0;font-family:'Lily Hand',cursive;font-size:26px;line-height:1.2}
+.tracker-card .rule{height:1px;background:#E6E0D3}
+.tracker-card ul{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:8px;font-size:17px}
+@media (max-width:820px){.tracker{grid-template-columns:minmax(0,1fr)}.tracker-words{padding:36px 24px}}
+</style>
+
+<div class="wrap">
+  <nav aria-label="Main">
+    <a class="name" href="#home">Lily Robbins</a>
+    <a class="l" href="#about">About</a>
+    <!-- Notes tab saved for a future design: <a class="l" href="#writing">Notes</a> -->
+    <a class="l navbtn" href="#subscribe">Read it first</a>
+  </nav>
+
+  <main data-view="home">
+  <header class="hero grid desk">
+    <div>
+      <p class="slug typed">Int. Byron Bay - <span class="struck">Someday</span><span class="today">Today</span></p>
+      <h1>I'm Lily, and I make<br><span class="word-stop"><span id="word" class="hl">stories</span>.</span><span class="quiet">I write down what I learn as I make things.</span></h1>
+      <p class="hero-next">Right now I make most of them alongside <a href="#where-i-work">Sue Langley</a>.<br><a class="go" href="#where-i-work">See what I'm making now <span aria-hidden="true">&darr;</span></a></p>
+    </div>
+    <div class="prints" aria-hidden="true">
+      <figure class="print tape p1" style="margin:0"><img src="img/hero-lily.jpg" alt=""></figure>
+      <figure class="print p2" style="margin:0"><img src="img/46-cows.jpg" alt=""></figure>
+    </div>
+    
+  </header>
+  
+  <section class="logo-band" aria-labelledby="previously">
+    <p class="script" id="previously">Previously</p>
+    <p class="band-line">Ten years of making, from Tel Aviv, London, Toronto and Sydney.</p>
+    <div class="credits" role="region" aria-label="TV shows and networks I've worked on. Tap to pause." title="Tap to pause" style="margin-top:14px">
+      <div class="credits-track">
+        <div class="cg"><span class="lpair"><img class="lg" src="img/logos/iba-english-news.png" alt="IBA English News" style="height:40px"></span><i class="gsep" aria-hidden="true"></i><span class="lpair"><img class="lg" src="img/logos/tlv1.png" alt="TLV1" style="height:28px"></span><i class="gsep" aria-hidden="true"></i><span class="lpair"><img class="lg" src="img/logos/ctvc.png" alt="CTVC" style="height:26px"></span><i class="gsep" aria-hidden="true"></i><span class="lpair"><img class="lg" src="img/logos/cbc.png" alt="CBC" style="height:30px"><img class="lg" src="img/logos/coroner.png" alt="Coroner" style="height:34px"></span><i class="gsep" aria-hidden="true"></i><span class="lpair"><img class="lg" src="img/logos/bell-media.png" alt="Bell Media" style="height:30px"><img class="lg" src="img/logos/amazing-race-canada.png" alt="The Amazing Race Canada" style="height:58px"><img class="lg" src="img/logos/insight-productions.png" alt="Insight Productions" style="height:44px"></span><i class="gsep" aria-hidden="true"></i><span class="lpair"><img class="lg" src="img/logos/ctv.png" alt="CTV" style="height:28px"><img class="lg" src="img/logos/masterchef-canada.png" alt="MasterChef Canada" style="height:40px"><img class="lg" src="img/logos/proper-television.png" alt="Proper Television" style="height:34px"></span><i class="gsep" aria-hidden="true"></i><span class="lpair"><img class="lg nfx" src="img/logos/netflix.png" alt="Netflix" style="height:30px"><img class="lg" src="img/logos/blown-away.png" alt="Blown Away" style="height:44px"><img class="lg" src="img/logos/marblemedia.png" alt="marblemedia" style="height:30px"></span><i class="gsep" aria-hidden="true"></i><span class="lpair"><img class="lg" src="img/logos/nine-network.png" alt="Nine Network" style="height:30px"><img class="lg" src="img/logos/rush.png" alt="RUSH" style="height:32px"><img class="lg" src="img/logos/endemol-shine-australia.png" alt="Endemol Shine Australia" style="height:40px"></span><i class="gsep" aria-hidden="true"></i></div>
+        <div class="cg" aria-hidden="true"><span class="lpair"><img class="lg" src="img/logos/iba-english-news.png" alt="" style="height:40px"></span><i class="gsep" aria-hidden="true"></i><span class="lpair"><img class="lg" src="img/logos/tlv1.png" alt="" style="height:28px"></span><i class="gsep" aria-hidden="true"></i><span class="lpair"><img class="lg" src="img/logos/ctvc.png" alt="" style="height:26px"></span><i class="gsep" aria-hidden="true"></i><span class="lpair"><img class="lg" src="img/logos/cbc.png" alt="" style="height:30px"><img class="lg" src="img/logos/coroner.png" alt="" style="height:34px"></span><i class="gsep" aria-hidden="true"></i><span class="lpair"><img class="lg" src="img/logos/bell-media.png" alt="" style="height:30px"><img class="lg" src="img/logos/amazing-race-canada.png" alt="" style="height:58px"><img class="lg" src="img/logos/insight-productions.png" alt="" style="height:44px"></span><i class="gsep" aria-hidden="true"></i><span class="lpair"><img class="lg" src="img/logos/ctv.png" alt="" style="height:28px"><img class="lg" src="img/logos/masterchef-canada.png" alt="" style="height:40px"><img class="lg" src="img/logos/proper-television.png" alt="" style="height:34px"></span><i class="gsep" aria-hidden="true"></i><span class="lpair"><img class="lg nfx" src="img/logos/netflix.png" alt="" style="height:30px"><img class="lg" src="img/logos/blown-away.png" alt="" style="height:44px"><img class="lg" src="img/logos/marblemedia.png" alt="" style="height:30px"></span><i class="gsep" aria-hidden="true"></i><span class="lpair"><img class="lg" src="img/logos/nine-network.png" alt="" style="height:30px"><img class="lg" src="img/logos/rush.png" alt="" style="height:32px"><img class="lg" src="img/logos/endemol-shine-australia.png" alt="" style="height:40px"></span><i class="gsep" aria-hidden="true"></i></div>
+      </div>
+    </div>
+  </section>
+
+
+  
+  <template id="letter-mockup-for-later"><figure class="letterx" aria-label="What a Notes letter looks like">
+        <div class="lx-sheet">
+          <div class="lx-top"><span>Notes, from Lily Robbins</span><span>Five minutes to read</span></div>
+          <p class="lx-subject">54 applications for 20 places: how a retreat went from a wish to full in one quarter</p>
+          <div class="lx-part lx-made">
+            <p class="lx-note"><b>1</b> How it was made<small>most of every letter</small></p>
+            <div class="lx-copy">
+              <p>One real project with an expert, told from the inside: the problem, what we made, in what order, and what changed.</p>
+              <p class="lx-ghost" aria-hidden="true"></p><p class="lx-ghost short" aria-hidden="true"></p><p class="lx-ghost" aria-hidden="true"></p>
+            </div>
+          </div>
+          <div class="lx-part lx-step">
+            <p class="lx-note"><b>2</b> A step for you<small>every letter</small></p>
+            <div class="lx-copy"><p class="lx-box"><span>Try this week</span>One idea worth using, and one small thing to do on yours.</p></div>
+          </div>
+          <div class="lx-part lx-life">
+            <p class="lx-note"><b>3</b> A bit of my life<small>a little, at the end</small></p>
+            <div class="lx-copy"><p class="lx-ps">P.S. My novel, what's on my desk, and the cows outside my window in Byron Bay.</p><p class="lx-sign">Lily</p></div>
+          </div>
+        </div>
+        <figcaption class="lx-cap">What lands in your inbox each week</figcaption>
+      </figure></template>
+
+  
+  <template id="latest-note-for-later">
+  <section aria-labelledby="latest" style="padding-top:0">
+    <p class="script" id="latest">The latest note</p>
+    <a class="nfeat" href="#writing" style="margin-top:20px">
+      <span class="nfeat-cover" style="background-image:url(img/01-lamplit.jpg)"></span>
+      <span class="nfeat-body">
+        <span class="nprops"><span class="chip">How it was made</span><span>With Sue Langley</span><span>Coming soon</span><span>4 min read</span></span>
+        <span class="nfeat-title">54 applications for 20 places: how a retreat went from a wish to full in one quarter</span>
+        <span class="nfeat-lede">A decade-long wish into a sold-out retreat. This is what we made, in what order, and what you can take for yours.</span>
+        <span class="more">Read the note</span>
+      </span>
+    </a>
+  </section>
+  </template>
+
+  <section aria-label="Where I work" class="spread-wrap" id="where-i-work" style="padding-bottom:0">
+    <div class="where">
+      <figure class="print tape" style="margin:0"><img src="img/sue-green.jpg" alt="Sue Langley reading her handwritten notes" style="object-position:58% 40%"></figure>
+      <div>
+        <p class="script">Where I work</p>
+        <h2 style="font-size:clamp(28px,3.6vw,42px)">Alongside Sue Langley.</h2>
+        <p style="margin-top:14px">Since November 2024 I've worked embedded with keynote speaker and wellbeing expert <a href="https://suelangley.com" target="_blank" rel="noopener noreferrer" style="color:inherit;text-decoration:underline;text-decoration-color:var(--highlight);text-decoration-thickness:3px;text-underline-offset:5px">Sue Langley</a>, helping her ideas reach more people. A lot of what I write about, I learn there.</p>
+        <div class="sue-links"><a href="https://www.linkedin.com/in/langleysue/" target="_blank" rel="noopener noreferrer">Sue on LinkedIn</a><a href="https://www.youtube.com/@suelangleyofficial" target="_blank" rel="noopener noreferrer">Sue on YouTube</a></div>
+      </div>
+    </div>
+  </section>
+
+
+
+  
+  <section class="grid" aria-labelledby="days">
+    <div>
+      <p class="script">On my desk</p>
+      <h2 id="days">What I'm making now</h2>
+      <p class="sample-note">Made in the open, so you can see someday turn into today.</p>
+      <div class="nboard" id="nboard">
+        <div class="nb-top">
+          <span class="nb-title">This season, with Sue Langley</span>
+          <span class="nb-tabs" role="tablist" aria-label="View"><button type="button" role="tab" class="on" aria-selected="true" data-view="board">Board</button><button type="button" role="tab" aria-selected="false" data-view="cal">Calendar</button></span>
+        </div>
+        <div class="nb-view nb-board" style="margin-top:20px">
+          <div class="kanban"><div class="kcol k-made"><div class="nb-colhead"><span class="pill made">Made</span><span class="nb-count">3</span></div><div class="bc" id="card-studio"><p class="bc-t">A YouTube studio, built from an empty room.</p><p class="bc-p">Under A$1,000, and a channel from 0 to 105 subscribers and 24,368 views.</p></div><div class="bc"><p class="bc-t">An expert, seen 3.5 times as often on LinkedIn.</p><p class="bc-p">41,875 people saw her teaching in Oct, up from 3,078 a year earlier.</p></div><div class="bc"><p class="bc-t">A new brand website, for much more than a keynote speaker.</p><p class="bc-p">Rebuilt in a day and a half, with four speaking enquiries since the relaunch.</p></div></div><div class="kcol k-mk"><div class="nb-colhead"><span class="pill mk">Making</span><span class="nb-count">2</span></div><div class="bc"><p class="bc-t">A long talk on YouTube every Friday</p></div><div class="bc"><p class="bc-t">A second website, for the whole company</p></div></div><div class="kcol k-launching"><div class="nb-colhead"><span class="pill launching">Launching</span><span class="nb-count">1</span></div><div class="bc"><p class="bc-t">The advanced program, opening soon</p></div></div><div class="kcol k-next"><div class="nb-colhead"><span class="pill next">Next</span><span class="nb-count">1</span></div><div class="bc"><p class="bc-t">Her first book, out Sep 2027</p></div></div></div>
+        </div>
+        <div class="nb-view nb-cal" hidden style="margin-top:18px">
+          <div class="cal-head"><span>November 2026</span></div>
+          <div class="cal-grid" id="calgrid"></div>
+          <div class="cal-later">
+            <p><span class="pill launching">Launching</span> Soon: the advanced program opens</p>
+            <p><span class="pill mk">Making</span> A second website, for the whole company</p>
+            <p><span class="pill next">Next</span> Sep 2027: her first book</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section aria-labelledby="tracker-h">
+    <p class="script">Made by me</p>
+    <div class="tracker" style="margin-top:20px">
+      <div class="tracker-words">
+        <p class="slug-red">INT. YOUR DESK. MONDAY MORNING</p>
+        <h2 id="tracker-h">One <span>win</span> a week. All of 2027.</h2>
+        <p class="lede">Weekly Tracker 2027: the Notion template I plan my own weeks in. It asks one question every Monday: what would make this week a win?</p>
+        <p style="margin:6px 0 0"><a class="btn" href="https://lilyjrobbins.gumroad.com/l/weeklytracker" target="_blank" rel="noopener noreferrer">Get the tracker, US$5</a></p>
+      </div>
+      <div class="tracker-panel" aria-hidden="true">
+        <div class="tracker-card">
+          <p class="wk">Week 1: 4-10 Jan</p>
+          <div><p class="lab">This week is a win if&hellip;</p><p class="hand">the proposal is sent</p></div>
+          <div class="rule"></div>
+          <ul><li>&#9656; Monday 4</li><li>&#9656; Tuesday 5</li><li>&#9656; Wednesday 6</li><li>&#9656; Thursday 7</li><li>&#9656; Friday 8</li><li>&#9656; Weekend 9 and 10</li></ul>
+          <div class="rule"></div>
+          <p class="lab">Week review: what got done this week</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section aria-labelledby="inside" id="subscribe">
+    <div class="inside2">
+      <div class="inside2-head">
+        <div>
+          <p class="script">In each letter</p>
+          <h2 id="inside">Honestly, I'm still figuring that out.</h2>
+          <p class="inside-lede">Right now it's whatever I'm making and learning that week. Sign up and watch it take shape, and hit reply to tell me what you'd like more of.</p>
+          <form class="nl hero-form" novalidate style="margin-top:24px">
+            <label for="inside-email" class="kit-label">Your email</label>
+            <input id="inside-email" type="email" placeholder="you@example.com" autocomplete="email">
+            <button class="btn" type="submit">Send me the Notes</button>
+          </form>
+          <p class="sent" hidden>This is a draft, so nothing was sent.</p>
+        </div>
+        <figure class="print tape inside-photo" style="margin:0"><img src="img/03-laptop.jpg" alt="Lily writing on her laptop at an outdoor table, surfboards behind her"><figcaption>the letters started next to a paddock of cows</figcaption></figure>
+      </div>
+    </div>
+  </section>
+
+
+
+  
+  <template id="closing-for-later">
+  <section class="close sunset" aria-labelledby="cry">
+    <div>
+      <h2 id="cry">Make it <span class="hl">today</span>,<br>with me.</h2>
+      <p style="margin-top:24px;font-size:22px">One letter a week, five minutes, one step on the thing with your name on it.</p>
+      <form class="nl hero-form" novalidate>
+        <label for="email" class="kit-label">Your email</label>
+        <input id="email" type="email" placeholder="you@example.com" autocomplete="email">
+        <button class="btn" type="submit">Send me the Notes</button>
+      </form>
+      <p class="sent" hidden>This is a draft, so nothing was sent.</p>
+      <p class="cap">Free, and easy to leave whenever you like.</p>
+    </div>
+
+    
+  </section>
+  </template>
+
+  
+  
+  
+  </main>
+  <main data-view="about" hidden>
+  <header class="about-band" aria-labelledby="about-name">
+    <div class="band-panels" aria-hidden="false">
+      <div class="bp bp1"><img src="img/toronto.jpg" alt="Toronto from above in winter"></div>
+      <div class="bp bp2"><video src="img/door.mp4" poster="img/door-poster.jpg" autoplay muted loop playsinline aria-label="The blue door at Lily's auntie's house"></video></div>
+      <div class="bp bp3"><img src="img/byron-surf.jpg" alt="Lily carrying a surfboard on a beach in Byron Bay"></div>
+    </div>
+    <div class="band-fade" aria-hidden="true"></div>
+    <p class="band-label">my auntie's blue door</p>
+    <div class="band-words">
+      <p class="slug typed">Int. Byron Bay - Today</p>
+      <h1 id="about-name">I'm Lily.</h1>
+      <p class="band-sub">Canada to Byron, by way of Israel.</p>
+    </div>
+  </header>
+
+  
+  <section aria-labelledby="story" class="spread-wrap">
+    <div class="writer">
+      <div class="writer-grid"><div>
+      <p class="script">Why I do this</p>
+      <h2 id="story">A writer first.</h2>
+      <p class="writer-line">I'm the youngest of three in a family of scientists, and the one who chose <span class="hl">stories</span>.</p>
+      <p class="writer-body">I was born in Toronto, grew up in Israel until I was seven, went back to Toronto, and made Australia home at 24. I studied film and worked in TV production, which meant working on someone else's dream. So I chose to write, and to make things of my own.</p>
+      <p class="writer-body">Now I make things every day, many alongside Sue Langley, and write down what I learn as I go.</p>
+      </div>
+      <figure class="print tape writer-photo" style="margin:0"><img src="img/writing-call.jpg" alt="Lily smiling on a video call, seen on the monitor above her laptop, with her studio light and camera" style="object-position:50% 0%"><figcaption>setting up Sue's studio</figcaption></figure>
+      </div>
+      
+      <template id="what-i-write-about-for-later"><p class="script" style="margin-top:64px">What I write about</p>
+      <ol class="topics">
+        <li><span class="tn">1</span><strong>How it gets made</strong>An expert's retreat, course, book or show, from the inside</li>
+        <li><span class="tn">2</span><strong>Storytelling</strong>From my years in film and TV</li>
+        <li><span class="tn">3</span><strong>My own making</strong>My novel, morning pages and artist dates</li>
+      </ol></template>
+    </div>
+  </section>
+
+  
+  <template id="case-studies-for-later">
+  <section aria-labelledby="made" id="things-made-real" class="things">
+    <p class="script">Things made real</p>
+    <h2 id="made">The people I've made things with.</h2>
+    <div class="prose"><p>Here are a few things Sue and I have made together, shared with her blessing.</p><blockquote class="big-quote" style="margin-top:24px"><span class="todo">[Sue's words about making things with Lily]</span></blockquote></div>
+    <section aria-label="Stories" class="people">
+    <article class="person" id="story-sue">
+      <figure class="print portrait tape" style="margin:0"><img src="img/sue-green.jpg" alt="Sue Langley reading her handwritten notes" style="object-position:58% 40%"></figure>
+      <div>
+        <p class="script">Keynote speaker and wellbeing expert</p>
+        <h2>Sue Langley</h2>
+        <div class="arc">
+          <p><span>Before</span><span class="todo">[Where Sue was before we started, in her words]</span></p>
+          <p><span>After</span><span class="todo">[What changed for Sue, in her words]</span></p>
+        </div>
+        <p class="video"><span class="todo">[Sue's video case study]</span></p>
+        <p class="script" style="margin-top:36px">What we made together</p>
+        <ul class="made-list">
+<li class="made"><img class="thumb" src="img/09-sunset-warm.jpg" alt="Sunset over still water"><div><p class="script">A retreat</p><h3>From a wish to a week in Tuscany.</h3>
+        <div class="beats row">
+          <p><span>The dream</span><span style="display:inline;font-style:normal;color:var(--redpen)">[What Sue said she wanted from a retreat, in her words]</span></p>
+          <p><span>What got made</span>An application-only week in Tuscany, live in one quarter.</p>
+          <p><span>What it meant</span>54 applications for 20 places.</p>
+        </div></div>
+    </li>
+<li class="made"><img class="thumb" src="img/03-laptop.jpg" alt="Working on a laptop outside"><div><p class="script">A course</p><h3>A course in six weeks.</h3>
+        <div class="beats row">
+          <p><span>The dream</span><span style="display:inline;font-style:normal;color:var(--redpen)">[Why Sue wanted to teach it live, in her words]</span></p>
+          <p><span>What got made</span>A four-part live course, from idea to first session in six weeks.</p>
+          <p><span>What it meant</span>55 seats filled, and nearly half the fan list clicked through.</p>
+        </div></div>
+    </li>
+<li class="made"><img class="thumb archive" src="img/34-handwriting.jpg" alt="Faded ink handwriting on brown paper"><div><p class="script">A brand</p><h3>One quarter, a whole brand.</h3>
+        <div class="beats row">
+          <p><span>The dream</span><span style="display:inline;font-style:normal;color:var(--redpen)">[What Sue wanted her brand to feel like, in her words]</span></p>
+          <p><span>What got made</span>A content system, a visual identity and event pages, where there had been none.</p>
+          <p><span>What it meant</span>All three live within one quarter.</p>
+        </div></div>
+    </li>
+<li class="made"><img class="thumb" src="img/hero-lily.jpg" alt="Lily laughing at her desk"><div><p class="script">A video</p><h3>The expert who can't do scripts.</h3>
+        <div class="beats row">
+          <p><span>The dream</span>Video that felt like her.</p>
+          <p><span>What got made</span>We dropped the script and let her speak freely.</p>
+          <p><span>What it meant</span>Her best video yet. <span style="display:inline;color:var(--redpen)">[Add the number]</span></p>
+        </div></div>
+    </li>
+<li class="made"><img class="thumb" src="img/19-books.jpg" alt="Secondhand bookshop"><div><p class="script">An audience</p><h3>An audience that trusts her.</h3>
+        <div class="beats row">
+          <p><span>The dream</span><span style="display:inline;font-style:normal;color:var(--redpen)">[What Sue wanted to be known for, in her words]</span></p>
+          <p><span>What got made</span>A weekly voice on LinkedIn, in her words.</p>
+          <p><span>What it meant</span>7,430 to 48,421 monthly impressions in a year.</p>
+        </div></div>
+    </li>
+<li class="made"><img class="thumb archive" src="img/33-signature.jpg" alt="Old ink signature on yellowed paper"><div><p class="script">Coming</p><h3>A book on the table.</h3>
+        <div class="beats row"><p><span>Coming soon</span>The proposals, once they're public.</p></div></div>
+    </li>
+        </ul>
+      </div>
+    </article>
+    <article class="person" id="story-shahreen">
+      <figure class="print portrait" style="margin:0"><img src="img/shahreen.jpg" alt="Shahreen at home in a white t-shirt" style="object-position:50% 30%"></figure>
+      <div>
+        <p class="script"><span class="todo">[Shahreen's role]</span></p>
+        <h2>Shahreen</h2>
+        <div class="arc">
+          <p><span>Before</span><span class="todo">[Where Shahreen was before we started, in her words]</span></p>
+          <p><span>What we made</span><span class="todo">[The thing we made together]</span></p>
+          <p><span>After</span><span class="todo">[What changed for Shahreen, in her words]</span></p>
+        </div>
+        <p class="video"><span class="todo">[Shahreen's video testimonial]</span></p>
+      </div>
+    </article>
+    <article class="person" id="story-nick">
+      <figure class="print portrait tape" style="margin:0"><img src="img/nick.jpg" alt="Nick at his desk above the city, grinning" style="object-position:60% 30%"></figure>
+      <div>
+        <p class="script"><span class="todo">[Nick's role]</span></p>
+        <h2>Nick</h2>
+        <div class="arc">
+          <p><span>Before</span><span class="todo">[Where Nick was before we started, in his words]</span></p>
+          <p><span>What we made</span><span class="todo">[The thing we made together]</span></p>
+          <p><span>After</span><span class="todo">[What changed for Nick, in his words]</span></p>
+        </div>
+        <p class="video"><span class="todo">[Nick's video testimonial]</span></p>
+      </div>
+    </article>
+    
+  </section>
+  </section>
+  </template>
+
+  <section aria-label="Where I've been" class="road-sec">
+    <iframe id="journey2" src="journey2.html" title="Where I've been: a maker's passport" style="width:100%;height:900px;border:0;display:block;background:transparent;color-scheme:light only" loading="lazy"></iframe>
+
+  </section>
+  <section class="about-follow paddock" id="about-subscribe" aria-labelledby="about-follow-h">
+    <div class="pd-inner">
+      <p class="script">Follow along</p>
+      <h2 id="about-follow-h">Letters.</h2>
+      <p class="af-line">They started next to these cows. Sign up and read what I'm making as it happens.</p>
+      <form class="nl hero-form" novalidate>
+        <label for="about-email" class="kit-label">Your email</label>
+        <input id="about-email" type="email" placeholder="you@example.com" autocomplete="email">
+        <button class="btn" type="submit">Read it first</button>
+      </form>
+      <p class="sent" hidden>This is a draft, so nothing was sent.</p>
+    </div>
+    <p class="pd-hand" aria-hidden="true">same cows</p>
+  </section>
+  
+  
+  </main>
+
+
+
+  <main data-view="writing" hidden>
+  <header class="page-hero grid">
+    <div>
+      <p class="script slug">The newsletter</p>
+      <h1>Notes from the making.</h1>
+      <p class="who">One short letter every week: one thing I made with an expert, how it was made, and one step for yours.</p>
+    </div>
+    
+  </header>
+  
+  <section aria-label="Notes" class="notes">
+    <a class="nfeat" href="#note-stress">
+      <span class="nfeat-cover" style="background-image:url(img/01-lamplit.jpg)"></span>
+      <span class="nfeat-body">
+        <span class="nprops"><span class="chip">How it was made</span><span>With Sue Langley</span><span>Coming soon</span><span>4 min read</span><span class="chip draft-chip">Draft</span></span>
+        <span class="nfeat-title">54 applications for 20 places: how a retreat went from a wish to full in one quarter</span>
+        <span class="nfeat-lede">A decade-long wish into a sold-out retreat. This is what we made, in what order, and what you can take for yours.</span>
+        <span class="more">Read the note</span>
+      </span>
+    </a>
+    <div class="callout"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg><div><form class="nl kit" novalidate><label for="kit2" class="kit-label">Get the next note</label><input id="kit2" type="email" placeholder="you@example.com" autocomplete="email"><button class="btn" type="submit">Send me the notes</button></form><p class="sent" hidden>This is a draft, so nothing was sent.</p></div></div>
+    <div class="ndb">
+      <div class="ndb-head"><span>Earlier notes</span><span class="nb-tabs"><span class="on">List</span><span>Gallery</span></span></div>
+      <ul class="nrows">
+        <li class="nrow"><span class="nrow-title">A course in six weeks: from a talk to 55 seats</span><span class="chip">How it was made</span><span class="nrow-date">Coming soon</span></li>
+        <li class="nrow"><a href="#note-stress" style="color:inherit"><span class="nrow-title">Stress, as an experiment</span></a><span class="chip">Personal</span><span class="nrow-date">14 Nov 2026</span></li>
+        <li class="nrow"><span class="nrow-title">Someday is the enemy: why we wait too long to make the thing</span><span class="chip">Making</span><span class="nrow-date">Coming soon</span></li>
+        <li class="nrow"><span class="nrow-title">Artist dates: taking myself out once a week</span><span class="chip">Craft</span><span class="nrow-date">Coming soon</span></li>
+        <li class="nrow"><span class="nrow-title">Trust over reach: why fewer, better words win</span><span class="chip">Craft</span><span class="nrow-date">Coming soon</span></li>
+        <li class="nrow"><span class="nrow-title">Everyone has a story: what 500 business owners taught me</span><span class="chip">Personal</span><span class="nrow-date">Coming soon</span></li>
+      </ul>
+    </div>
+    <div class="callout end"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg><div><p class="callout-line">One short letter every week, five minutes to read.</p><form class="nl kit" novalidate><label for="kit3" class="kit-label">Your email</label><input id="kit3" type="email" placeholder="you@example.com" autocomplete="email"><button class="btn" type="submit">Send me the notes</button></form><p class="sent" hidden>This is a draft, so nothing was sent.</p></div></div>
+  </section>
+  
+  
+  </main>
+
+  <main data-view="note-stress" hidden>
+  <article class="npage">
+    <div class="npage-cover" style="background-image:url(img/01-lamplit.jpg)"></div>
+    <div class="npage-inner">
+      <a class="back" href="#writing">Back to notes</a>
+      <h1>Stress, as an experiment</h1>
+      <p class="nprops"><span class="chip">How it was made</span><span>Coming soon</span><span>4 min read</span><span class="chip draft-chip">Draft</span></p>
+      <div class="nbody">
+        <p>I sat on the couch and did physiological sighs. I felt the way my body wanted to increase speed while my breathing brought it down.</p>
+        <p>The thing I have on my mind recently is stress. It is a human reaction. The outcome of that is having to listen. It was uncomfortable and noisy. The things I'm trying now are not solutions so much as they are experiments. To quote Sue Langley, "treat yourself as a scientific experiment." That is what I am doing.</p>
+        <p>The first step was structure. I value efficiency and I know that systems and technology are there to help me. First, I read Slow Productivity: the idea of time blocking and keeping my projects down to three. I felt a great sense of simplicity, but the physiological symptoms over the next two weeks only got worse.</p>
+        <p>So I looked at how I was taking care of myself. Waking up early and having some insane multistep routine wasn't doing it. It was making things worse. So I cut it out and decided to keep mornings simple: tea, morning pages, breakfast and coffee. Everything moved to the evenings, and I found classes I knew I had to sign up for the week before. This helped as well.</p>
+        <p>The final thing that really did it for me was figuring out that meditation was probably not going to work, so I went simpler: breathing. The physiological sigh, which David Spiegel popularised with Andrew Huberman in their study. A deep, full breath into the belly, topping up again without releasing into the chest, then a slow release. Three of these in a row, first thing on waking, driving or while walking, and I could feel myself back in the present.</p>
+        <p>Now, I'm lucky. I have a wonderful boss and work environment. I know my stress is not from there, but I also feel the source isn't as important as what we are doing about it, and that is what motivated me. These three things in the last week really helped, so I now feel settled. Life is going to life. Let's get ourselves feeling good to face it.</p>
+      </div>
+      <div class="callout end"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg><div><p class="callout-line">Liked this? Get the next note.</p><form class="nl kit" novalidate><label for="kit4" class="kit-label">Your email</label><input id="kit4" type="email" placeholder="you@example.com" autocomplete="email"><button class="btn" type="submit">Send me the notes</button></form><p class="sent" hidden>This is a draft, so nothing was sent.</p></div></div>
+    </div>
+  </article>
+  </main>
+  <main data-view="work" hidden>
+  <header class="page-hero grid hero">
+    <div class="hero-photo" aria-hidden="true" style="background-image:url(img/01-lamplit.jpg);background-position:center"></div>
+    <div>
+      <p class="script slug">Work with me</p>
+      <h1>Tell me what you've been meaning to make.</h1>
+      <p class="phrase">Let's make it <span class="hl">today</span>.</p>
+    </div>
+    
+  </header>
+  <section class="grid" aria-labelledby="for">
+    <div>
+      <p class="script">Who this is for</p>
+      <h2 id="for">Experts ready for the thing with their name on it.</h2>
+      <div class="prose">
+        <p>You've built a successful career or business. You bring the knowledge and the dream. I'm the writer who makes the thing real: the words first, then the strategy and the making that carry it into the world.</p>
+        <p>I'm one person, embedded in your work, and I take on a small number of experts at a time. Sometimes an enquiry isn't the right fit yet, and that's fine. The first conversation is how we both find out.</p>
+        <p><span class="draft">To fill in</span>The first conversation: how long, what format, and what to bring.</p>
+      </div>
+      <form class="enquiry" id="enquiry" novalidate>
+        <label for="f-name">Name<input id="f-name" type="text" autocomplete="name"></label>
+        <label for="f-email">Email<input id="f-email" type="email" autocomplete="email"></label>
+        <label for="f-what">What you do, in a line<input id="f-what" type="text"></label>
+        <label for="f-make">What do you wish you could make?<textarea id="f-make"></textarea></label>
+        <label for="f-why">Why now?<textarea id="f-why"></textarea></label>
+        <label for="f-when">How soon can you start?<input id="f-when" type="text"></label>
+        <label for="f-see">Where can I see your work?<input id="f-see" type="url" placeholder="https://"></label>
+        <div><button class="btn" type="submit">Send</button></div>
+        <p class="sent" hidden>This is a draft, so nothing was sent.</p>
+      </form>
+    </div>
+    
+  </section>
+  </main>
+
+
+  <footer><span class="script">Lily Robbins, Byron Bay</span><span class="script">Draft, 6 Dec 2026</span></footer>
+</div>
+
+<script>
+const words=["stories","newsletters","Claude skills","Notion systems","websites","YouTube videos","podcasts","motion graphics","courses","retreats","workshops","brands","workbooks","documentaries"];
+const el=document.getElementById("word");let i=0;
+const h1=el.closest("h1");
+function holdHeight(){const keep=el.textContent;h1.style.minHeight="";let max=0;for(const w of words){el.textContent=w;max=Math.max(max,h1.offsetHeight)}el.textContent=keep;h1.style.minHeight=max+"px"}
+holdHeight();addEventListener("resize",holdHeight);if(document.fonts)document.fonts.ready.then(holdHeight);
+const still=window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+if(!still){const step=()=>{el.style.opacity=0;setTimeout(()=>{i=(i+1)%words.length;el.textContent=words[i];el.style.opacity=1;setTimeout(step,i===0?3800:1000)},180)};setTimeout(step,3800)}
+document.querySelectorAll("form").forEach(f=>f.addEventListener("submit",e=>{e.preventDefault();const m=f.querySelector(".sent")||f.nextElementSibling;if(m)m.hidden=false}));
+const views=["home","about","writing","note-stress"];
+function route(){const h=location.hash.slice(1);if(h==="board"&&document.getElementById("nboard")){document.querySelectorAll("main[data-view]").forEach(m=>m.hidden=m.dataset.view!=="home");requestAnimationFrame(()=>{document.getElementById("nboard").scrollIntoView({block:"center"});const c=document.getElementById("card-studio");if(c){c.classList.remove("flash");void c.offsetWidth;c.classList.add("flash")}});return}if(h==="subscribe"){document.querySelectorAll("main[data-view]").forEach(m=>m.hidden=m.dataset.view!=="home");requestAnimationFrame(()=>document.getElementById("subscribe").scrollIntoView());return}const story=(h.startsWith("story-")||h==="stories")?document.getElementById(h==="stories"?"things-made-real":h):null;const v=story?"about":(views.includes(h)?h:"home");
+  document.querySelectorAll("main[data-view]").forEach(m=>m.hidden=m.dataset.view!==v);
+  document.querySelectorAll("nav a.l").forEach(a=>a.setAttribute("aria-current",a.getAttribute("href")==="#"+(v==="note-stress"?"writing":v)?"page":"false"));
+  if(story){requestAnimationFrame(()=>story.scrollIntoView())}else{window.scrollTo(0,0)}}
+window.addEventListener("hashchange",route);route();
+const PL={toronto:[279.5,78.7],israel:[596.6,110.9],la:[171.6,105.4],london:[499.6,56.9],melbourne:[902.7,305],sydney:[920,294.1],byron:[926.7,279.6]};
+try{const STOPS=[
+{pl:"toronto",p:"Toronto, Canada",y:"Where it starts",it:[["Born in Canada",""]],ph:[["img/toronto.jpg","home, in winter"]],f:""},
+{pl:"israel",p:"Israel",y:"Until I was seven",it:[["Grew up in Israel","Then back to Canada"]],ph:[["img/israel-door.jpg","my auntie's blue door"],["img/journey/israel-food.jpg","Yemenite food"]],f:"Fun fact: my mum is Israeli Yemenite, so this is comfort food."},
+{pl:"toronto",p:"Toronto, Canada",y:"Growing up",it:[["Back in Canada","School, and a lot of stories"]],ph:[],f:""},
+{pl:"israel",p:"Tel Aviv, Israel",y:"2014",it:[["Intern, IBA English News and TLV1 radio","My gap year, and where the work started"]],ph:[],f:""},
+{pl:"toronto",p:"Toronto, Canada",y:"2014 to 2018",it:[["University, then a Media Production degree with distinction","RTA School of Media"],["Program Director, SpiritLive radio","60 student hosts"]],ph:[["img/journey/uni-2014.jpg","writing, 2014"],["img/journey/rta-shoot.jpg","on set at RTA"]],f:""},
+{pl:"la",p:"Los Angeles, USA",y:"During my degree",it:[["Exchange, UCLA","Two weeks"]],ph:[["img/journey/la-board.jpg","a writers' room board"]],f:""},
+{pl:"london",p:"London, UK",y:"2016",it:[["Intern, CTVC","A London production company"]],ph:[["img/journey/london-books.jpg","development day"]],f:""},
+{pl:"toronto",p:"Toronto, Canada",y:"2017 to 2020",it:[["Art Department Coordinator, The Amazing Race Canada","Also MasterChef Canada, Netflix's Blown Away and CBC Canada Day 150"],["Writer and producer, Keep Your Condolences","A short film"]],ph:[["img/journey/amazing-race.jpg","the Race"],["img/journey/kyc.jpg","my short film"]],f:"Fun fact: I raised $15K and led a 30-person crew to make that short film."},
+{pl:"israel",p:"Tel Aviv, Israel",y:"Summer 2018",it:[["Gazoz maker, Levinsky café","Tel Aviv's fizzy fruit sodas"]],ph:[["img/journey/gazoz.jpg","gazoz summer"]],f:""},
+{pl:"melbourne",p:"Melbourne, Australia",y:"2022",it:[["Communications Coordinator, Royal Melbourne Yacht Squadron",""]],ph:[["img/journey/rmys-view.jpg","the lunch view"],["img/journey/rmys-posters.jpg","member posters"]],f:""},
+{pl:"sydney",p:"Sydney, Australia",y:"Feb to Apr 2023",it:[["Travel Coordinator, RUSH","Nine Network and Endemol Shine Australia: cast and crew across 9 countries"],["Attended Screenworks' Regional to Global Screen Forum","Lennox Head, 2023"]],ph:[["img/journey/rush-dubai.jpg","Dubai"],["img/journey/rush-tracker.jpg","the travel tracker"]],f:""},
+{pl:"melbourne",p:"Melbourne, Australia",y:"2023 to 2024",it:[["Content Designer, Hex","102 e-learning modules in two weeks"],["Creative Strategist, Excitation and Coax App",""]],ph:[["img/journey/excitation-doco.jpg","shooting a client doco"],["img/journey/coax.jpg","Coax days"]],f:""},
+{pl:"byron",p:"Byron Bay, Australia",y:"Nov 2024 to now",it:[["Brand Growth Strategist, Langley Group","Working with Sue Langley"]],ph:[["img/journey/byron-office.jpg","my office"],["img/journey/tillie.jpg","Tillie, my surfboard"]],f:"Fun fact: my office window looks out on a paddock of cows."}];
+const stopEl=document.querySelector(".stop");
+if(stopEl){const pins=[...document.querySelectorAll(".pin")],lines=document.querySelector(".map-lines"),dots=stopEl.querySelector(".stop-dots");
+const segs=STOPS.slice(0,-1).map((s,k)=>{const a=PL[s.pl],b=PL[STOPS[k+1].pl];if(s.pl===STOPS[k+1].pl)return null;const mx=(a[0]+b[0])/2,my=(a[1]+b[1])/2,d=Math.hypot(b[0]-a[0],b[1]-a[1]);const cy=b[0]>a[0]?my-d*.22:my+d*.12;const pa=document.createElementNS("http://www.w3.org/2000/svg","path");pa.setAttribute("d",`M${a[0]} ${a[1]}Q${mx} ${cy} ${b[0]} ${b[1]}`);lines.appendChild(pa);return pa});
+STOPS.forEach(()=>dots.appendChild(document.createElement("i")));
+let cur=0;const esc=s=>s.replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+function show(i){cur=i;const s=STOPS[i];
+stopEl.querySelector(".stop-count").textContent=(i+1)+" of "+STOPS.length;
+stopEl.querySelector(".stop-place").textContent=s.p;
+stopEl.querySelector(".stop-years").textContent=s.y;
+stopEl.querySelector(".stop-items").innerHTML=s.it.map(([t,w])=>"<li>"+esc(t)+(w?'<span class="what">'+esc(w)+"</span>":"")+"</li>").join("");
+stopEl.querySelector(".stop-fact").textContent=s.f;
+stopEl.querySelector(".stop-photos").innerHTML=s.ph.map(([src,c])=>'<figure class="print"><img src="'+src+'" alt="'+esc(c)+'"><figcaption>'+esc(c)+"</figcaption></figure>").join("");
+pins.forEach(p=>p.setAttribute("aria-current",p.dataset.pl===s.pl?"true":"false"));
+segs.forEach((g,k)=>g&&g.classList.toggle("on",k<i));
+[...dots.children].forEach((d,k)=>d.classList.toggle("on",k<=i));
+stopEl.querySelector(".prev").disabled=i===0;stopEl.querySelector(".next").disabled=i===STOPS.length-1}
+pins.forEach(p=>p.addEventListener("click",()=>{const n=STOPS.length;for(let k=1;k<=n;k++){const j=(cur+k)%n;if(STOPS[j].pl===p.dataset.pl){show(j);break}}}));
+stopEl.querySelector(".prev").addEventListener("click",()=>show(Math.max(0,cur-1)));
+stopEl.querySelector(".next").addEventListener("click",()=>show(Math.min(STOPS.length-1,cur+1)));
+show(0)}
+}catch(e){}
+const cr=document.querySelector(".credits:not(.logo-band .credits)");if(cr)cr.addEventListener("click",()=>cr.classList.toggle("paused"));
+(()=>{const box=document.querySelector(".logo-band .credits");if(!box)return;const tr=box.querySelector(".credits-track");
+box.title="Drag to scroll";box.setAttribute("aria-label","TV shows and networks I've worked on. Drag to scroll.");
+const still=matchMedia("(prefers-reduced-motion: reduce)").matches;let x=0,v=still?0:-0.6,drag=false,lx=0,last=0,hover=false;
+const half=()=>tr.scrollWidth/2;
+function wrap(){const h=half();if(!h)return;if(x<=-h)x+=h;if(x>0)x-=h}
+function tick(){if(!drag&&!hover)x+=v;wrap();tr.style.transform=`translateX(${x}px)`;requestAnimationFrame(tick)}
+let sx=0,moved=false,pid=null;
+box.addEventListener("pointerdown",e=>{drag=true;moved=false;sx=lx=e.clientX;pid=e.pointerId});
+box.addEventListener("pointermove",e=>{if(!drag)return;if(!moved&&Math.abs(e.clientX-sx)>5){moved=true;box.classList.add("dragging");try{box.setPointerCapture(pid)}catch(_){}}if(moved){x+=e.clientX-lx;wrap()}lx=e.clientX});
+box.addEventListener("click",e=>{if(moved){e.preventDefault();e.stopPropagation();moved=false}},true);
+box.addEventListener("dragstart",e=>e.preventDefault());
+const end=()=>{drag=false;box.classList.remove("dragging")};
+box.addEventListener("pointerup",end);box.addEventListener("pointercancel",end);
+box.addEventListener("mouseenter",()=>hover=true);box.addEventListener("mouseleave",()=>hover=false);
+box.addEventListener("wheel",e=>{if(Math.abs(e.deltaX)>Math.abs(e.deltaY)){x-=e.deltaX;wrap();e.preventDefault()}},{passive:false});
+requestAnimationFrame(tick)})();
+
+addEventListener("message",e=>{const h=e.data&&e.data.journeyHeight;if(h){const f=document.getElementById("journey");if(f)f.style.height=(h+4)+"px"}});addEventListener("message",e=>{const g=e.data&&e.data.goto;if(g==="about-subscribe"){const el=document.getElementById("about-subscribe");if(el)el.scrollIntoView({behavior:"smooth",block:"center"})}else if(g==="subscribe"){location.hash="subscribe"}});addEventListener("message",e=>{const h=e.data&&e.data.journey2Height;if(h){const f=document.getElementById("journey2");if(f)f.style.height=(h+4)+"px"}});
+</script>
+
+
+<script>
+(function(){
+  var on={caleb:false,chris:false,alex:false};
+  try{var saved=JSON.parse(localStorage.getItem("xnotes")||"null");if(saved)on=Object.assign(on,saved)}catch(e){}
+  function paint(){
+    document.querySelectorAll(".xbar button").forEach(function(b){b.setAttribute("aria-pressed",on[b.dataset.x]?"true":"false")});
+    document.querySelectorAll(".xn").forEach(function(n){n.classList.toggle("on",!!on[n.dataset.x])});
+    document.querySelectorAll(".xnotes").forEach(function(g){g.hidden=!g.querySelector(".xn.on")});
+    try{localStorage.setItem("xnotes",JSON.stringify(on))}catch(e){}
+  }
+  document.querySelectorAll(".xbar button").forEach(function(b){b.addEventListener("click",function(){on[b.dataset.x]=!on[b.dataset.x];paint()})});
+  paint();
+})();
+</script>
+<script>
+(function(){const b=document.getElementById("nboard");if(!b)return;
+const g=document.getElementById("calgrid");const d=["Mon","Tue","Wed","Thu","Fri","Sat","Sun"];let h=d.map(x=>`<div class="dow">${x}</div>`).join("");
+const first=new Date(2026,10,1).getDay();const off=(first+6)%7;for(let i=0;i<off;i++)h+=`<div class="blank"></div>`;
+for(let day=1;day<=30;day++){const wd=new Date(2026,10,day).getDay();h+=`<div>${day}${wd===5?'<span class="ev">Long talk on YouTube</span>':''}</div>`}
+const rem=(7-((off+30)%7))%7;for(let i=0;i<rem;i++)h+=`<div class="blank"></div>`;g.innerHTML=h;
+b.querySelectorAll(".nb-tabs button").forEach(btn=>btn.addEventListener("click",()=>{b.querySelectorAll(".nb-tabs button").forEach(x=>{x.classList.toggle("on",x===btn);x.setAttribute("aria-selected",x===btn)});
+b.querySelector(".nb-board").hidden=btn.dataset.view!=="board";b.querySelector(".nb-cal").hidden=btn.dataset.view!=="cal"}))})();
+</script>
+</body></html>
