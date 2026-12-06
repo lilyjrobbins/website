@@ -511,6 +511,12 @@ body.shut .stage > .controls{display:none!important}
 @media (min-width:761px){.page.left{padding-top:40px!important}.page.left > .lstrip{margin-bottom:14px!important}}
 .tall-logo .lstrip .lg{height:72px!important}.tall-logo .lstrip img{max-height:72px!important;max-width:140px!important;opacity:1!important}
 .page.left.tall-logo .lstrip.still .ltrack .lg{height:76px!important}.page.left.tall-logo .lstrip.still .ltrack img{max-height:76px!important;max-width:150px!important}
+
+/* 7 Dec: the person I worked with, next to the words */
+.who{display:flex;align-items:center;gap:12px;margin-top:18px;padding:10px 14px 10px 10px;background:#FFFEFB;border-radius:999px;box-shadow:0 1px 2px rgba(26,34,56,.1),0 10px 22px -14px rgba(26,34,56,.45);width:max-content;max-width:100%;transform:rotate(-1deg)}
+.who img{width:52px;height:52px;border-radius:50%;object-fit:cover;flex:none}
+.who p{margin:0;line-height:1.25}.who b{display:block;font-weight:500;font-size:15px}.who span{font-size:13px;color:var(--soft)}
+a.lig{text-decoration:none;color:inherit}a.lig:hover{box-shadow:0 2px 4px rgba(10,102,194,.25),0 18px 34px -12px rgba(10,102,194,.6)}
 </style>
 </head>
 <body>
@@ -582,7 +588,7 @@ const S=[
  card:"<div class='coax' style='top:53%;transform:rotate(1.5deg)'><p class='cx-k'>Coax</p><p class='cx-h'>Your customer interactions = one Coax conversation</p><div class='cx-b in'>Hi, are you open this Saturday?</div><div class='cx-b out'>We are! Want me to book you in?</div><div class='cx-ch'><span>Phone</span><span>SMS</span><span>Email</span><span>WhatsApp</span><span>Instagram</span><span>Google Reviews</span></div></div>",
  logos:[["img/journey/coax-logo.png","Coax"]],
  items:[["SaaS sales, operations and marketing","For Coax, an Australian app that brings every customer message into one conversation."],["Spoke with over 500 business owners in two years",""],["Brought the company from $0 to $500k a month in recurring revenue",""]]},
-{city:"Melbourne",country:"Australia",yr:"2025",h:"Brand and community",face:["img/journey/nick-avatar.jpg","Nick Parker"],logos:[["img/journey/framework-logo.png","Framework"]],
+{city:"Melbourne",country:"Australia",yr:"2025",h:"Brand and community",person:["img/journey/nick-desk.jpg","Nick Parker","Founder, Framework"],logos:[["img/journey/framework-logo.png","Framework"]],
  vids:[["https://www.youtube.com/embed/JUBfVEE7l3M","Framework, on video","top:7%"]],
  ph:[["img/journey/fwk.jpg","the Framework landing page",4/5,"left:6%;top:50%;width:44%;right:auto;bottom:auto"],["img/journey/nick.jpg","Nick",4/5,"left:auto;right:6%;top:58%;width:34%;bottom:auto"]],
  items:[["Brand and community, Framework","Working with Nick Parker on Framework, his community for creatives and entrepreneurs: Breath. Brand. Business."],["Got Framework's Skool community up and running",""]]},
@@ -627,13 +633,13 @@ function show(i){if(i<0){close();return}if(i>=S.length){close();return}
   <a class="ytc-sub" href="https://www.youtube.com/@suelangleyofficial?sub_confirmation=1" target="_blank" rel="noopener noreferrer">Subscribe</a>
   <div class="ytc-tabs" aria-hidden="true"><span class="on">Home</span><span>Videos</span><span>Shorts</span><span>Podcasts</span></div>
   <p class="ytc-h">Start here</p>
-  <a class="ytc-v" href="https://www.youtube.com/@suelangleyofficial" target="_blank" rel="noopener noreferrer"><span class="ytc-th"><img src="img/journey/sue-yt-ei.jpg" alt=""><i>1:08:02</i></span><span class="ytc-t"><b>Emotional intelligence is a skill you can grow</b><span>Sue Langley</span></span></a>
-  <div class="lig"><p>LinkedIn reach, Oct</p><div class="lb"><i style="height:7%"></i><span>3,078<br><small>2025</small></span></div><div class="lb now"><i style="height:100%"></i><span>41,875<br><small>2026</small></span></div></div>
+  <a class="ytc-v" href="https://www.youtube.com/@suelangleyofficial/search?query=emotional%20intelligence%20is%20a%20skill%20you%20can%20grow" target="_blank" rel="noopener noreferrer"><span class="ytc-th"><img src="img/journey/sue-yt-ei.jpg" alt=""><i>1:08:02</i></span><span class="ytc-t"><b>Emotional intelligence is a skill you can grow</b><span>Sue Langley</span></span></a>
+  <a class="lig" href="https://www.linkedin.com/in/langleysue/" target="_blank" rel="noopener noreferrer" aria-label="Sue Langley on LinkedIn"><p>LinkedIn reach, Oct</p><div class="lb"><i style="height:7%"></i><span>3,078<br><small>2025</small></span></div><div class="lb now"><i style="height:100%"></i><span>41,875<br><small>2026</small></span></div></a>
  </div>
  
 </div>`:""}${s.scrap?`<div class="scrap"><figure class="print sb-board"><img src="img/journey/hex-board.jpg" alt="The Hex course board in Notion, one column per expert"><figcaption>the course, built expert by expert</figcaption></figure><figure class="sb-face f1"><img src="img/journey/lead-judy.jpg" alt="Judy Anderson-Firth"><figcaption>Judy</figcaption></figure><figure class="sb-face f2"><img src="img/journey/lead-will.jpg" alt="Will Richardson"><figcaption>Will</figcaption></figure><figure class="sb-face f3"><img src="img/journey/lead-dom.jpg" alt="Dom Pym"><figcaption>Dom</figcaption></figure><figure class="sb-face f4"><img src="img/journey/lead-jodie.jpg" alt="Jodie Imam"><figcaption>Jodie</figcaption></figure></div>`:""}${(s.vids||[]).length>1?'<div class="vrow">':""}${(s.vids||[]).map(v=>{const id=v[0].split("/").pop();const th=id==="_F011PsroGo"?"hqdefault":"hq720";return `<figure class="vid"><a class="vf" ${v[3]?"":`data-yt="${id}"`} href="${v[3]||("https://www.youtube.com/watch?v="+id)}" target="_blank" rel="noopener noreferrer" aria-label="Play ${esc(v[1])} on YouTube"><img src="https://i.ytimg.com/vi/${id}/${th}.jpg" alt=""><span class="play" aria-hidden="true"></span></a><figcaption>${esc(v[1])}</figcaption></figure>`}).join("")}${(s.vids||[]).length>1?"</div>":""}${s.face?`<figure class="sb-face fw"><img src="${s.face[0]}" alt="${esc(s.face[1])}"><figcaption>${esc(s.face[1].split(" ")[0])}</figcaption></figure>`:""}${[].map(p=>`<figure class="print solo${p[2]<1?" tall":""}"><img src="${p[0]}" alt="" style="aspect-ratio:${p[2]}"><figcaption>${esc(p[1])}</figcaption></figure>`).join("")}<span class="pno">${i*2+1}</span></div>
  <div class="page right"><div class="stamp big ${s.rect?"rect":""}"><div><b style="font-size:${s.city.length>8?14:17}px">${esc(s.city)}</b><span>${esc(s.country)}</span><span>${esc(s.yr)}</span></div></div><p class="where">${esc(s.yr)}</p><h2 class="ph2">${esc(s.h)}</h2>
- <ul class="items">${s.items.map(it=>`<li><b>${esc(it[0])}</b>${it[1]?`<span>${esc(it[1])}</span>`:""}</li>`).join("")}</ul>
+ <ul class="items">${s.items.map(it=>`<li><b>${esc(it[0])}</b>${it[1]?`<span>${esc(it[1])}</span>`:""}</li>`).join("")}</ul>${s.person?`<div class="who"><img src="${s.person[0]}" alt="${esc(s.person[1])}"><p><b>${esc(s.person[1])}</b><span>${esc(s.person[2])}</span></p></div>`:""}
  ${s.svids?`<div class="svids">${s.svids.map(v=>`<figure><div class="sv"><iframe src="${v[0]}" title="${esc(v[1])}" allow="encrypted-media; picture-in-picture; fullscreen" allowfullscreen loading="lazy"></iframe></div><figcaption>${esc(v[1])}</figcaption></figure>`).join("")}</div>`:""}
  
  ${s.extra?`<p class="todo" style="font-style:normal;color:var(--ink);font-size:14px">${esc(s.extra)}</p>`:""}
