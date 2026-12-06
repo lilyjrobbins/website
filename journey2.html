@@ -199,6 +199,28 @@ h1{font-size:clamp(36px,5vw,64px);font-weight:500;line-height:1;letter-spacing:-
  .spread::before{display:none}.closed{align-items:center}.coverpage{margin:0 auto}
  body.shut .controls{display:none}
 }
+
+/* 6 Dec simplify: one video area, one photo, one stamp, buttons only */
+.vhead,.sky,.minis,.coax{display:none!important}
+.spread::before{display:none}
+.page{aspect-ratio:auto!important;min-height:0}
+.page.left{display:flex!important;flex-direction:column;align-items:center;justify-content:center;gap:22px;padding:34px 30px!important}
+.page.left .vid{position:static!important;width:100%;transform:rotate(-1deg)!important;margin:0}
+.page.left .vid+.vid{transform:rotate(1deg)!important}
+.page.left .print.solo{position:static!important;width:58%!important;margin:0!important;transform:rotate(2.5deg)!important;align-self:center}
+.page.left .print.solo::before{display:none}
+.page.left .print.solo img{object-position:center 30%}
+.names{margin:0;display:grid;gap:6px;font-size:14px;line-height:1.35}
+.names span{color:var(--soft)}.names b{color:var(--ink);font-weight:500}
+.logos.many .lg{height:30px}.logos.few .lg{height:40px}
+@media (max-width:760px){
+ .page.left{padding:4px 20px 26px!important;gap:18px}
+ .page.left .print.solo{width:64%!important}
+ .page.left .print.solo.tall{width:46%!important}
+ .page.left.future{display:none!important}
+}
+.page.left .print.solo.tall{width:42%!important}
+@media (min-width:761px){.spread{align-items:stretch}.page.right{padding:34px 36px 40px!important}}
 </style>
 </head>
 <body>
@@ -300,13 +322,13 @@ function show(i){if(i<0){close();return}if(i>=S.length){close();return}
  spread.classList.remove("turn","pop");void spread.offsetWidth;spread.classList.add(opening?"pop":"turn");sync();return}
  const two=s.ph.length>1;
  const wfor=r=>r>=1.5?84:r>=1.2?74:r>=0.95?62:52;
- const kk=SKK[s.city];spread.innerHTML=`<div class="page left">${sky(kk,0)}${(s.vids||[]).map(v=>{const id=v[0].split("/").pop();const th=id==="_F011PsroGo"?"hqdefault":"hq720";return `<figure class="vid" style="${v[2]||""}"><a class="vf" ${v[3]?"":`data-yt="${id}"`} href="${v[3]||("https://www.youtube.com/watch?v="+id)}" target="_blank" rel="noopener noreferrer" aria-label="Play ${esc(v[1])} on YouTube"><img src="https://i.ytimg.com/vi/${id}/${th}.jpg" alt=""><span class="play" aria-hidden="true"></span></a><figcaption>${esc(v[1])}</figcaption></figure>`}).join("")}${s.card||""}${s.ph.map((p,k)=>`<figure class="print p${k+1}" style="width:${k?Math.round(wfor(p[2])*0.55):wfor(p[2])}%;${p[3]||""}"><img src="${p[0]}" alt="" style="aspect-ratio:${p[2]}"><figcaption>${esc(p[1])}</figcaption></figure>`).join("")}<p class="vhead">VISAS</p><span class="pno">${i*2+1}</span></div>
- <div class="page right">${sky(kk,1)}<p class="vhead">VISAS</p><div class="stamp big ${s.rect?"rect":""}"><div><b style="font-size:${s.city.length>8?14:17}px">${esc(s.city)}</b><span>${esc(s.country)}</span><span>${esc(s.yr)}</span></div></div><p class="where">${esc(s.yr)}</p><h2 class="ph2">${esc(s.h)}</h2>
+ const kk=SKK[s.city];spread.innerHTML=`<div class="page left">${(s.vids||[]).map(v=>{const id=v[0].split("/").pop();const th=id==="_F011PsroGo"?"hqdefault":"hq720";return `<figure class="vid"><a class="vf" ${v[3]?"":`data-yt="${id}"`} href="${v[3]||("https://www.youtube.com/watch?v="+id)}" target="_blank" rel="noopener noreferrer" aria-label="Play ${esc(v[1])} on YouTube"><img src="https://i.ytimg.com/vi/${id}/${th}.jpg" alt=""><span class="play" aria-hidden="true"></span></a><figcaption>${esc(v[1])}</figcaption></figure>`}).join("")}${s.ph.slice(0,1).map(p=>`<figure class="print solo${p[2]<1?" tall":""}"><img src="${p[0]}" alt="" style="aspect-ratio:${p[2]}"><figcaption>${esc(p[1])}</figcaption></figure>`).join("")}<span class="pno">${i*2+1}</span></div>
+ <div class="page right"><div class="stamp big ${s.rect?"rect":""}"><div><b style="font-size:${s.city.length>8?14:17}px">${esc(s.city)}</b><span>${esc(s.country)}</span><span>${esc(s.yr)}</span></div></div><p class="where">${esc(s.yr)}</p><h2 class="ph2">${esc(s.h)}</h2>
  <ul class="items">${s.items.map(it=>`<li><b>${esc(it[0])}</b>${it[1]?`<span>${esc(it[1])}</span>`:""}</li>`).join("")}</ul>
  ${s.svids?`<div class="svids">${s.svids.map(v=>`<figure><div class="sv"><iframe src="${v[0]}" title="${esc(v[1])}" allow="encrypted-media; picture-in-picture; fullscreen" allowfullscreen loading="lazy"></iframe></div><figcaption>${esc(v[1])}</figcaption></figure>`).join("")}</div>`:""}
- ${s.people?`<p class="plabel">${esc(s.plabel||"")}</p><div class="people">${s.people.map(p=>`<div class="person"><img src="${p[0]}" alt="${esc(p[1])}"><div><b>${esc(p[1])}</b><span>${esc(p[2])}</span></div></div>`).join("")}</div>`:""}
+ ${s.people?`<p class="plabel">${esc(s.plabel||"")}</p><p class="names">${s.people.map(p=>`<span><b>${esc(p[1])}</b> ${esc(p[2])}</span>`).join("")}</p>`:""}
  ${s.extra?`<p class="todo" style="font-style:normal;color:var(--ink);font-size:14px">${esc(s.extra)}</p>`:""}
- ${s.minis?`<div class="minis">${s.minis.map(m=>`<span class="mini">${esc(m)}</span>`).join("")}</div>`:""}
+ 
  ${s.watch?`<a class="watch" href="${s.watch}" target="_blank" rel="noopener noreferrer">Watch the film</a>`:""}
  ${s.trailer?`<a class="watch" href="${s.trailer}" target="_blank" rel="noopener noreferrer">Watch the trailer</a>`:""}
  ${s.logos?`<div class="logos ${s.logos.length>3?"many":"few"}" style="grid-template-columns:repeat(${Math.min(3,s.logos.length)},minmax(0,1fr))">${s.logos.map(l=>`<span class="lg"><img src="${L(l[0])}" alt="${esc(l[1])}"></span>`).join("")}</div>`:""}
@@ -314,13 +336,11 @@ function show(i){if(i<0){close();return}if(i>=S.length){close();return}
  const c=opening?"pop":"turn";spread.classList.remove("turn","pop");void spread.offsetWidth;spread.classList.add(c);sync()}
 function sync(){[...tabs.children].forEach((b,k)=>b.setAttribute("aria-current",k===cur?"true":"false"));$("count").textContent=cur<0?"":(cur+1)+" of "+S.length;document.body.classList.toggle("shut",cur<0);
  $("prev").textContent=cur<=0?"Close":"Back";$("prev").hidden=cur<0;
- $("next").textContent=cur<0?"Open":cur===S.length-1?"Close the passport":"Next";sendHeight()}
+ $("next").textContent=cur<0?"Open":cur===S.length-1?"Close":"Next";sendHeight()}
 $("cover").addEventListener("click",()=>show(0));
 $("prev").addEventListener("click",()=>show(cur-1));
 $("next").addEventListener("click",()=>show(cur+1));
 addEventListener("keydown",e=>{if(e.key==="ArrowRight")show(cur+1);if(e.key==="ArrowLeft"&&cur>=0)show(cur-1)});
-let x0=null,y0=0;spread.addEventListener("touchstart",e=>{if(e.target.closest("iframe,.svids"))return x0=null;x0=e.touches[0].clientX;y0=e.touches[0].clientY},{passive:true});
-spread.addEventListener("touchend",e=>{if(x0===null)return;const dx=e.changedTouches[0].clientX-x0,dy=e.changedTouches[0].clientY-y0;x0=null;if(Math.abs(dx)>60&&Math.abs(dx)>Math.abs(dy)*1.8){const n=cur+(dx<0?1:-1);if(n>=0&&n<S.length){show(n);toTop()}}});
 function toTop(){if(innerWidth<=760)try{parent.postMessage({journey2Top:1},"*")}catch(e){}}
 $("prev").addEventListener("click",toTop);$("next").addEventListener("click",toTop);
 let lastH=0;function sendHeight(){requestAnimationFrame(()=>{const h=Math.ceil(document.body.getBoundingClientRect().height)+8;if(Math.abs(h-lastH)<4)return;lastH=h;try{parent.postMessage({journey2Height:h},"*")}catch(e){}})}
