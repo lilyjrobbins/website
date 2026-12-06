@@ -837,12 +837,12 @@ nav::before{content:"";position:absolute;top:0;bottom:0;left:calc(50% - 50vw);ri
           <p class="script">In each letter</p>
           <h2 id="inside">Honestly, I'm still figuring that out.</h2>
           <p class="inside-lede">Right now it's whatever I'm making and learning. Sign up and watch it take shape, and hit reply to tell me what you'd like more of.</p>
-          <form class="nl hero-form" novalidate style="margin-top:24px">
+          <form class="nl hero-form" data-kit action="https://app.kit.com/forms/10291046/subscriptions" method="post" style="margin-top:24px">
             <label for="inside-email" class="kit-label">Your email</label>
-            <input id="inside-email" type="email" placeholder="you@example.com" autocomplete="email">
+            <input id="inside-email" name="email_address" type="email" required placeholder="you@example.com" autocomplete="email">
             <button class="btn" type="submit">Send me the Notes</button>
           </form>
-          <p class="sent" hidden>This is a draft, so nothing was sent.</p>
+          <p class="sent" hidden role="status">Nearly there. Check your email to confirm your subscription.</p>
         </div>
         <figure class="print tape inside-photo" style="margin:0"><img src="img/03-laptop.jpg" alt="Lily writing on her laptop at an outdoor table, surfboards behind her"><figcaption>the letters started next to a paddock of cows</figcaption></figure>
       </div>
@@ -857,12 +857,12 @@ nav::before{content:"";position:absolute;top:0;bottom:0;left:calc(50% - 50vw);ri
     <div>
       <h2 id="cry">Make it <span class="hl">today</span>,<br>with me.</h2>
       <p style="margin-top:24px;font-size:22px">One letter a week, five minutes, one step on the thing with your name on it.</p>
-      <form class="nl hero-form" novalidate>
+      <form class="nl hero-form" data-kit action="https://app.kit.com/forms/10291046/subscriptions" method="post">
         <label for="email" class="kit-label">Your email</label>
-        <input id="email" type="email" placeholder="you@example.com" autocomplete="email">
+        <input id="email" name="email_address" type="email" required placeholder="you@example.com" autocomplete="email">
         <button class="btn" type="submit">Send me the Notes</button>
       </form>
-      <p class="sent" hidden>This is a draft, so nothing was sent.</p>
+      <p class="sent" hidden role="status">Nearly there. Check your email to confirm your subscription.</p>
       <p class="cap">Free, and easy to leave whenever you like.</p>
     </div>
 
@@ -1012,12 +1012,12 @@ nav::before{content:"";position:absolute;top:0;bottom:0;left:calc(50% - 50vw);ri
       <p class="script">Follow along</p>
       <h2 id="about-follow-h">Letters.</h2>
       <p class="af-line">They started next to these cows. Sign up and read what I'm making as it happens.</p>
-      <form class="nl hero-form" novalidate>
+      <form class="nl hero-form" data-kit action="https://app.kit.com/forms/10291046/subscriptions" method="post">
         <label for="about-email" class="kit-label">Your email</label>
-        <input id="about-email" type="email" placeholder="you@example.com" autocomplete="email">
+        <input id="about-email" name="email_address" type="email" required placeholder="you@example.com" autocomplete="email">
         <button class="btn" type="submit">Read it first</button>
       </form>
-      <p class="sent" hidden>This is a draft, so nothing was sent.</p>
+      <p class="sent" hidden role="status">Nearly there. Check your email to confirm your subscription.</p>
     </div>
     <p class="pd-hand" aria-hidden="true">same cows</p>
   </section>
@@ -1131,7 +1131,10 @@ function holdHeight(){const keep=el.textContent;h1.style.minHeight="";let max=0;
 holdHeight();addEventListener("resize",holdHeight);if(document.fonts)document.fonts.ready.then(holdHeight);
 const still=window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 if(!still){const step=()=>{el.style.opacity=0;setTimeout(()=>{i=(i+1)%words.length;el.textContent=words[i];el.style.opacity=1;setTimeout(step,i===0?3800:1000)},180)};setTimeout(step,3800)}
-document.querySelectorAll("form").forEach(f=>f.addEventListener("submit",e=>{e.preventDefault();const m=f.querySelector(".sent")||f.nextElementSibling;if(m)m.hidden=false}));
+document.querySelectorAll("form").forEach(f=>f.addEventListener("submit",e=>{e.preventDefault();const m=f.querySelector(".sent")||f.nextElementSibling;
+if(f.hasAttribute("data-kit")){const b=f.querySelector("button");if(!f.reportValidity())return;b.disabled=true;b.textContent="Sending...";
+fetch(f.action,{method:"POST",body:new FormData(f),mode:"no-cors"}).then(()=>{f.hidden=true;if(m){m.textContent="Nearly there. Check your email to confirm your subscription.";m.hidden=false}}).catch(()=>{b.disabled=false;b.textContent="Try again";if(m){m.textContent="That didn't go through. Please try again.";m.hidden=false}});return}
+if(m)m.hidden=false}));
 const views=["home","about","writing","note-stress"];
 function route(){const h=location.hash.slice(1);if(h==="board"&&document.getElementById("nboard")){document.querySelectorAll("main[data-view]").forEach(m=>m.hidden=m.dataset.view!=="home");requestAnimationFrame(()=>{document.getElementById("nboard").scrollIntoView({block:"center"});const c=document.getElementById("card-studio");if(c){c.classList.remove("flash");void c.offsetWidth;c.classList.add("flash")}});return}if(h==="subscribe"){document.querySelectorAll("main[data-view]").forEach(m=>m.hidden=m.dataset.view!=="home");requestAnimationFrame(()=>document.getElementById("subscribe").scrollIntoView());return}const story=(h.startsWith("story-")||h==="stories")?document.getElementById(h==="stories"?"things-made-real":h):null;const v=story?"about":(views.includes(h)?h:"home");
   document.querySelectorAll("main[data-view]").forEach(m=>m.hidden=m.dataset.view!==v);
