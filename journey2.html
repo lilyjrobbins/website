@@ -501,6 +501,16 @@ body.shut .stage > .controls{display:none!important}
 @media (max-width:760px){.sb-face.fw{top:-6px;right:14px}}
 .sb-face.fw{z-index:20!important}@media (max-width:760px){.page.left:has(.sb-face.fw){padding-top:30px!important}.sb-face.fw{top:4px!important;right:18px!important}}
 @media (max-width:420px){.stage > .controls button.nav{min-width:0!important;flex:1 1 0!important;padding:0 10px!important}.stage > .controls .count{min-width:50px!important}}
+
+/* 7 Dec: one brand language. Left page = who and proof (logos on top, then pictures, then the video). Right page = what I did. */
+.page.left > .lstrip{order:-1;width:100%;margin:0 0 4px!important;border-top:0!important;padding-top:0!important}
+.page.left{justify-content:flex-start!important}
+.lstrip.still .ltrack{justify-content:center;width:100%}
+.lstrip.still:has(.lg:only-child) .lg{height:46px}.lstrip.still:has(.lg:only-child) img{max-height:46px!important;max-width:200px!important}
+.lstrip .ltrack .lg{height:30px}.lstrip .ltrack img{max-height:30px!important}
+@media (min-width:761px){.page.left{padding-top:40px!important}.page.left > .lstrip{margin-bottom:14px!important}}
+.tall-logo .lstrip .lg{height:72px!important}.tall-logo .lstrip img{max-height:72px!important;max-width:140px!important;opacity:1!important}
+.page.left.tall-logo .lstrip.still .ltrack .lg{height:76px!important}.page.left.tall-logo .lstrip.still .ltrack img{max-height:76px!important;max-width:150px!important}
 </style>
 </head>
 <body>
@@ -550,7 +560,7 @@ const S=[
  ph:[["img/journey/race.jpg","on The Amazing Race Canada",4/3,"left:5%;top:50%;width:52%;right:auto;bottom:auto"],["img/journey/toronto-tile.jpg","Toronto",4/5,"left:auto;right:6%;top:56%;width:34%;bottom:auto"]],
  items:[["Art Department Coordinator, The Amazing Race Canada",""],["Also on MasterChef Canada, Blown Away, and CBC's Canada Day 150 and Coroner",""]],
  logos:[["amazing-race-canada","The Amazing Race Canada"],["insight-productions","Insight Productions"],["masterchef-canada","MasterChef Canada"],["proper-television","Proper Television"],["blown-away","Blown Away"],["marblemedia","marblemedia"],["netflix","Netflix"],["cbc","CBC"],["coroner","Coroner"]]},
-{city:"Toronto",country:"Canada",yr:"2014-18",h:"My own short film",
+{city:"Toronto",country:"Canada",yr:"2014-18",h:"My own short film",logos:[["img/journey/kyc-logo.png","Keep Your Condolences"]],tallLogo:1,
  ph:[["img/journey/kyc-poster.jpg","my own film",1,"left:6%;top:52%;width:40%;right:auto;bottom:auto"],["img/journey/kyc-monitor.jpg","on set",4/3,"left:auto;right:6%;top:58%;width:44%;bottom:auto"]],
  items:[["Writer and producer, a short film","I raised $15K and led a 30-person crew to make it."]],
  vids:[["https://www.youtube.com/embed/QcdAAucLOAg","Keep Your Condolences, the film","top:7%"]]},
@@ -610,7 +620,7 @@ function show(i){if(i<0){close();return}if(i>=S.length){close();return}
  spread.classList.remove("turn","pop");void spread.offsetWidth;spread.classList.add(opening?"pop":"turn");sync();return}
  const two=s.ph.length>1;
  const wfor=r=>r>=1.5?84:r>=1.2?74:r>=0.95?62:52;
- const kk=SKK[s.city];spread.innerHTML=`<div class="page left">${(s.vids||[]).length>1?'<div class="vrow">':""}${(s.vids||[]).map(v=>{const id=v[0].split("/").pop();const th=id==="_F011PsroGo"?"hqdefault":"hq720";return `<figure class="vid"><a class="vf" ${v[3]?"":`data-yt="${id}"`} href="${v[3]||("https://www.youtube.com/watch?v="+id)}" target="_blank" rel="noopener noreferrer" aria-label="Play ${esc(v[1])} on YouTube"><img src="https://i.ytimg.com/vi/${id}/${th}.jpg" alt=""><span class="play" aria-hidden="true"></span></a><figcaption>${esc(v[1])}</figcaption></figure>`}).join("")}${(s.vids||[]).length>1?"</div>":""}${s.face?`<figure class="sb-face fw"><img src="${s.face[0]}" alt="${esc(s.face[1])}"><figcaption>${esc(s.face[1].split(" ")[0])}</figcaption></figure>`:""}${s.proof?`<div class="sue-scrap">
+ const kk=SKK[s.city];spread.innerHTML=`<div class="page left${s.tallLogo?" tall-logo":""}">${s.logos?(()=>{const row=s.logos.map(l=>`<span class="lg"><img src="${L(l[0])}" alt="${esc(l[1])}"></span>`).join('<i class="dot" aria-hidden="true"></i>');return s.logos.length>3?`<div class="lstrip" aria-label="Worked with"><div class="ltrack">${row}<i class="dot" aria-hidden="true"></i><span aria-hidden="true" class="dup">${row}<i class="dot"></i></span></div></div>`:`<div class="lstrip still"><div class="ltrack">${row}</div></div>`})():""}${s.proof?`<div class="sue-scrap">
  <div class="ytc">
   <div class="ytc-top"><img class="ytc-av" src="img/journey/sue-yt-avatar.jpg" alt="Sue Langley"><div><b>Sue Langley</b><span>@suelangleyofficial</span><span>115 subscribers &nbsp; 151 videos</span></div></div>
   <p class="ytc-d">Sue Langley shares science-based tools for emotional intelligence, wellbeing, and leadership.</p>
@@ -621,7 +631,7 @@ function show(i){if(i<0){close();return}if(i>=S.length){close();return}
   <div class="lig"><p>LinkedIn reach, Oct</p><div class="lb"><i style="height:7%"></i><span>3,078<br><small>2025</small></span></div><div class="lb now"><i style="height:100%"></i><span>41,875<br><small>2026</small></span></div></div>
  </div>
  
-</div>`:""}${s.scrap?`<div class="scrap"><figure class="print sb-board"><img src="img/journey/hex-board.jpg" alt="The Hex course board in Notion, one column per expert"><figcaption>the course, built expert by expert</figcaption></figure><figure class="sb-face f1"><img src="img/journey/lead-judy.jpg" alt="Judy Anderson-Firth"><figcaption>Judy</figcaption></figure><figure class="sb-face f2"><img src="img/journey/lead-will.jpg" alt="Will Richardson"><figcaption>Will</figcaption></figure><figure class="sb-face f3"><img src="img/journey/lead-dom.jpg" alt="Dom Pym"><figcaption>Dom</figcaption></figure><figure class="sb-face f4"><img src="img/journey/lead-jodie.jpg" alt="Jodie Imam"><figcaption>Jodie</figcaption></figure></div>`:""}${[].map(p=>`<figure class="print solo${p[2]<1?" tall":""}"><img src="${p[0]}" alt="" style="aspect-ratio:${p[2]}"><figcaption>${esc(p[1])}</figcaption></figure>`).join("")}<span class="pno">${i*2+1}</span></div>
+</div>`:""}${s.scrap?`<div class="scrap"><figure class="print sb-board"><img src="img/journey/hex-board.jpg" alt="The Hex course board in Notion, one column per expert"><figcaption>the course, built expert by expert</figcaption></figure><figure class="sb-face f1"><img src="img/journey/lead-judy.jpg" alt="Judy Anderson-Firth"><figcaption>Judy</figcaption></figure><figure class="sb-face f2"><img src="img/journey/lead-will.jpg" alt="Will Richardson"><figcaption>Will</figcaption></figure><figure class="sb-face f3"><img src="img/journey/lead-dom.jpg" alt="Dom Pym"><figcaption>Dom</figcaption></figure><figure class="sb-face f4"><img src="img/journey/lead-jodie.jpg" alt="Jodie Imam"><figcaption>Jodie</figcaption></figure></div>`:""}${(s.vids||[]).length>1?'<div class="vrow">':""}${(s.vids||[]).map(v=>{const id=v[0].split("/").pop();const th=id==="_F011PsroGo"?"hqdefault":"hq720";return `<figure class="vid"><a class="vf" ${v[3]?"":`data-yt="${id}"`} href="${v[3]||("https://www.youtube.com/watch?v="+id)}" target="_blank" rel="noopener noreferrer" aria-label="Play ${esc(v[1])} on YouTube"><img src="https://i.ytimg.com/vi/${id}/${th}.jpg" alt=""><span class="play" aria-hidden="true"></span></a><figcaption>${esc(v[1])}</figcaption></figure>`}).join("")}${(s.vids||[]).length>1?"</div>":""}${s.face?`<figure class="sb-face fw"><img src="${s.face[0]}" alt="${esc(s.face[1])}"><figcaption>${esc(s.face[1].split(" ")[0])}</figcaption></figure>`:""}${[].map(p=>`<figure class="print solo${p[2]<1?" tall":""}"><img src="${p[0]}" alt="" style="aspect-ratio:${p[2]}"><figcaption>${esc(p[1])}</figcaption></figure>`).join("")}<span class="pno">${i*2+1}</span></div>
  <div class="page right"><div class="stamp big ${s.rect?"rect":""}"><div><b style="font-size:${s.city.length>8?14:17}px">${esc(s.city)}</b><span>${esc(s.country)}</span><span>${esc(s.yr)}</span></div></div><p class="where">${esc(s.yr)}</p><h2 class="ph2">${esc(s.h)}</h2>
  <ul class="items">${s.items.map(it=>`<li><b>${esc(it[0])}</b>${it[1]?`<span>${esc(it[1])}</span>`:""}</li>`).join("")}</ul>
  ${s.svids?`<div class="svids">${s.svids.map(v=>`<figure><div class="sv"><iframe src="${v[0]}" title="${esc(v[1])}" allow="encrypted-media; picture-in-picture; fullscreen" allowfullscreen loading="lazy"></iframe></div><figcaption>${esc(v[1])}</figcaption></figure>`).join("")}</div>`:""}
@@ -630,7 +640,7 @@ function show(i){if(i<0){close();return}if(i>=S.length){close();return}
  
  ${s.watch?`<a class="watch" href="${s.watch}" target="_blank" rel="noopener noreferrer">Watch the film</a>`:""}
  ${s.trailer?`<a class="watch" href="${s.trailer}" target="_blank" rel="noopener noreferrer">Watch the trailer</a>`:""}
- ${s.logos?(()=>{const row=s.logos.map(l=>`<span class="lg"><img src="${L(l[0])}" alt="${esc(l[1])}"></span>`).join('<i class="dot" aria-hidden="true"></i>');return s.logos.length>3?`<div class="lstrip" aria-label="Worked with"><div class="ltrack">${row}<i class="dot" aria-hidden="true"></i><span aria-hidden="true" class="dup">${row}<i class="dot"></i></span></div></div>`:`<div class="lstrip still"><div class="ltrack">${row}</div></div>`})():""}
+ 
  <span class="pno">${i*2+2}</span></div>`;
  const c=opening?"pop":"turn";spread.classList.remove("turn","pop");void spread.offsetWidth;spread.classList.add(c);sync()}
 function sync(){[...tabs.children].forEach((b,k)=>b.setAttribute("aria-current",k===cur?"true":"false"));$("count").textContent=cur<0?"":(cur+1)+" of "+S.length;document.body.classList.toggle("shut",cur<0);
