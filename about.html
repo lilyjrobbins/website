@@ -1092,7 +1092,7 @@ html{scroll-padding-top:84px}
   </template>
 
   <section aria-label="Where I've been" class="road-sec" id="passport">
-    <iframe id="journey2" src="/journey2.html?v=1796596337" title="Where I've been: a maker's passport" style="width:100%;height:900px;border:0;display:block;background:transparent;color-scheme:light only" loading="lazy"></iframe>
+    <iframe id="journey2" scrolling="no" src="/journey2.html?v=1796596506" title="Where I've been: a maker's passport" style="width:100%;height:900px;border:0;display:block;background:transparent;color-scheme:light only" loading="lazy"></iframe>
 
   </section>
   <section class="about-follow paddock" id="about-subscribe" aria-labelledby="about-follow-h">
@@ -1290,7 +1290,7 @@ box.addEventListener("mouseenter",()=>hover=true);box.addEventListener("mouselea
 box.addEventListener("wheel",e=>{if(Math.abs(e.deltaX)>Math.abs(e.deltaY)){x-=e.deltaX;wrap();e.preventDefault()}},{passive:false});
 requestAnimationFrame(tick)})();
 
-addEventListener("message",e=>{const d=e.data||{};const f=document.getElementById("journey2");if(!f)return;if(d.journey2Height)f.style.height=(d.journey2Height+4)+"px";if(d.journey2Top){const r=f.getBoundingClientRect();if(r.top<0||r.top>innerHeight*.4)scrollTo({top:scrollY+r.top-70,behavior:"smooth"})}});addEventListener("message",e=>{const g=e.data&&e.data.goto;if(g==="about-subscribe"){const el=document.getElementById("about-subscribe");if(el)el.scrollIntoView({behavior:"smooth",block:"center"})}else if(g==="subscribe"){location.hash="subscribe"}});addEventListener("message",e=>{const h=e.data&&e.data.journey2Height;if(h){const f=document.getElementById("journey2");if(f)f.style.height=(h+4)+"px"}});
+addEventListener("message",e=>{const d=e.data||{};const f=document.getElementById("journey2");if(!f)return;if(d.journey2Height)f.style.height=(d.journey2Height+12)+"px";if(d.journey2Top){const r=f.getBoundingClientRect();if(r.top<0||r.top>innerHeight*.4)scrollTo({top:scrollY+r.top-70,behavior:"smooth"})}});addEventListener("message",e=>{const g=e.data&&e.data.goto;if(g==="about-subscribe"){const el=document.getElementById("about-subscribe");if(el)el.scrollIntoView({behavior:"smooth",block:"center"})}else if(g==="subscribe"){location.hash="subscribe"}});addEventListener("message",e=>{const h=e.data&&e.data.journey2Height;if(h){const f=document.getElementById("journey2");if(f)f.style.height=(h+4)+"px"}});
 </script>
 
 

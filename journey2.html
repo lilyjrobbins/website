@@ -517,6 +517,8 @@ body.shut .stage > .controls{display:none!important}
 .who img{width:52px;height:52px;border-radius:50%;object-fit:cover;flex:none}
 .who p{margin:0;line-height:1.25}.who b{display:block;font-weight:500;font-size:15px}.who span{font-size:13px;color:var(--soft)}
 a.lig{text-decoration:none;color:inherit}a.lig:hover{box-shadow:0 2px 4px rgba(10,102,194,.25),0 18px 34px -12px rgba(10,102,194,.6)}
+/* 7 Dec: the frame sizes itself, so it never shows its own scrollbar */
+html,body{overflow:hidden!important}
 </style>
 </head>
 <body>
@@ -662,7 +664,7 @@ addEventListener("keydown",e=>{if(e.key==="ArrowRight")show(cur+1);if(e.key==="A
 function toTop(){if(innerWidth<=760)try{parent.postMessage({journey2Top:1},"*")}catch(e){}}
 $("prev").addEventListener("click",toTop);$("next").addEventListener("click",toTop);
 let lastH=0;function sendHeight(){requestAnimationFrame(()=>{const h=Math.ceil(document.body.getBoundingClientRect().height)+8;if(Math.abs(h-lastH)<4)return;lastH=h;try{parent.postMessage({journey2Height:h},"*")}catch(e){}})}
-addEventListener("load",sendHeight);addEventListener("resize",sendHeight);
+addEventListener("load",sendHeight);addEventListener("resize",sendHeight);try{new ResizeObserver(()=>{lastH=0;sendHeight()}).observe(document.body)}catch(e){}document.addEventListener("load",e=>{if(e.target.tagName==="IMG")sendHeight()},true);
 sync();
 
 document.addEventListener("click",e=>{const a=e.target.closest&&e.target.closest("a.vf[data-yt]");if(!a)return;e.preventDefault();const f=document.createElement("iframe");f.src="https://www.youtube-nocookie.com/embed/"+a.dataset.yt+"?autoplay=1&rel=0&playsinline=1";f.title=a.getAttribute("aria-label")||"Video";f.allow="autoplay; encrypted-media; picture-in-picture; fullscreen";f.allowFullscreen=true;f.referrerPolicy="strict-origin-when-cross-origin";a.replaceChildren(f);a.removeAttribute("href");a.removeAttribute("data-yt")});
