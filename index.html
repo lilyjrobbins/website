@@ -762,19 +762,20 @@ nav::before{content:"";position:absolute;top:0;bottom:0;left:calc(50% - 50vw);ri
       <p class="sample-note">Made in the open, so you can see someday turn into today.</p>
       <div class="nboard" id="nboard">
         <div class="nb-top">
-          <span class="nb-title">This season, with Sue Langley</span>
+          <span class="nb-title">This season</span>
           <span class="nb-tabs" role="tablist" aria-label="View"><button type="button" role="tab" class="on" aria-selected="true" data-view="board">Board</button><button type="button" role="tab" aria-selected="false" data-view="cal">Calendar</button></span>
         </div>
         <div class="nb-view nb-board" style="margin-top:20px">
-          <div class="kanban"><div class="kcol k-made"><div class="nb-colhead"><span class="pill made">Made</span><span class="nb-count">3</span></div><div class="bc" id="card-studio"><p class="bc-t">A YouTube studio, built from an empty room.</p><p class="bc-p">Under A$1,000, and a channel with 100+ subscribers and ~25,000 views, and counting.</p></div><div class="bc"><p class="bc-t">An expert, seen 3.5 times as often on LinkedIn.</p><p class="bc-p">41,875 people saw her teaching in Oct, up from 3,078 a year earlier.</p></div><div class="bc"><p class="bc-t">A new brand website, for much more than a keynote speaker.</p><p class="bc-p">Rebuilt in a day and a half, with four speaking enquiries since the relaunch.</p></div></div><div class="kcol k-mk"><div class="nb-colhead"><span class="pill mk">Making</span><span class="nb-count">2</span></div><div class="bc"><p class="bc-t">A long-form YouTube video every week</p></div><div class="bc"><p class="bc-t">A redesigned website, for Sue's main business</p></div></div><div class="kcol k-launching"><div class="nb-colhead"><span class="pill launching">Launching</span><span class="nb-count">1</span></div><div class="bc"><p class="bc-t">The advanced program, opening soon</p></div></div><div class="kcol k-next"><div class="nb-colhead"><span class="pill next">Next</span><span class="nb-count">1</span></div><div class="bc"><p class="bc-t">Her first book, out Sep 2027</p></div></div></div>
+          <div class="kanban"><div class="kcol k-made"><div class="nb-colhead"><span class="pill made">Made</span><span class="nb-count">4</span></div><div class="bc"><p class="bc-t">A retreat in Tuscany, launched and filled.</p><p class="bc-p">54 applications for 20 places.</p></div><div class="bc" id="card-studio"><p class="bc-t">A YouTube studio, built from an empty room.</p><p class="bc-p">Under A$1,000, and a channel with 100+ subscribers and ~25,000 views, and counting.</p></div><div class="bc"><p class="bc-t">An expert, seen 3.5 times as often on LinkedIn.</p><p class="bc-p">41,875 people saw her teaching in Oct, up from 3,078 a year earlier.</p></div><div class="bc"><p class="bc-t">A new brand website, for much more than a keynote speaker.</p><p class="bc-p">Rebuilt in a day and a half, with four speaking enquiries since the relaunch.</p></div></div><div class="kcol k-mk"><div class="nb-colhead"><span class="pill mk">Making</span><span class="nb-count">3</span></div><div class="bc"><p class="bc-t">Email content for all of 2027</p></div><div class="bc"><p class="bc-t">A long-form YouTube video every week</p></div><div class="bc"><p class="bc-t">A redesigned website, for Sue's main business</p></div></div><div class="kcol k-launching"><div class="nb-colhead"><span class="pill launching">Launching</span><span class="nb-count">1</span></div><div class="bc"><p class="bc-t">Rewiring Wellbeing</p></div></div><div class="kcol k-next"><div class="nb-colhead"><span class="pill next">Next</span><span class="nb-count">2</span></div><div class="bc"><p class="bc-t">My own newsletter</p></div><div class="bc"><p class="bc-t">A novel</p></div></div></div>
         </div>
         <div class="nb-view nb-cal" hidden style="margin-top:18px">
           <div class="cal-head"><span>November 2026</span></div>
           <div class="cal-grid" id="calgrid"></div>
           <div class="cal-later">
-            <p><span class="pill launching">Launching</span> Soon: the advanced program opens</p>
+            <p><span class="pill launching">Launching</span> Rewiring Wellbeing</p>
+            <p><span class="pill mk">Making</span> Email content for all of 2027</p>
             <p><span class="pill mk">Making</span> A redesigned website, for Sue's main business</p>
-            <p><span class="pill next">Next</span> Sep 2027: her first book</p>
+            <p><span class="pill next">Next</span> My own newsletter, and a novel</p>
           </div>
         </div>
       </div>
@@ -1187,7 +1188,7 @@ addEventListener("message",e=>{const h=e.data&&e.data.journeyHeight;if(h){const 
 (function(){const b=document.getElementById("nboard");if(!b)return;
 const g=document.getElementById("calgrid");const d=["Mon","Tue","Wed","Thu","Fri","Sat","Sun"];let h=d.map(x=>`<div class="dow">${x}</div>`).join("");
 const first=new Date(2026,10,1).getDay();const off=(first+6)%7;for(let i=0;i<off;i++)h+=`<div class="blank"></div>`;
-for(let day=1;day<=30;day++){const wd=new Date(2026,10,day).getDay();h+=`<div>${day}${wd===5?'<span class="ev">Long talk on YouTube</span>':''}</div>`}
+for(let day=1;day<=30;day++){const wd=new Date(2026,10,day).getDay();h+=`<div>${day}${wd===5?'<span class="ev">YouTube video</span>':''}</div>`}
 const rem=(7-((off+30)%7))%7;for(let i=0;i<rem;i++)h+=`<div class="blank"></div>`;g.innerHTML=h;
 b.querySelectorAll(".nb-tabs button").forEach(btn=>btn.addEventListener("click",()=>{b.querySelectorAll(".nb-tabs button").forEach(x=>{x.classList.toggle("on",x===btn);x.setAttribute("aria-selected",x===btn)});
 b.querySelector(".nb-board").hidden=btn.dataset.view!=="board";b.querySelector(".nb-cal").hidden=btn.dataset.view!=="cal"}))})();
