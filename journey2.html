@@ -221,6 +221,24 @@ h1{font-size:clamp(36px,5vw,64px);font-weight:500;line-height:1;letter-spacing:-
 }
 .page.left .print.solo.tall{width:42%!important}
 @media (min-width:761px){.spread{align-items:stretch}.page.right{padding:34px 36px 40px!important}}
+
+/* 6 Dec spacing pass: one rhythm on every page (8px steps), calm logo strip */
+.right .where{margin-top:72px}
+.right .ph2{margin:6px 0 0}
+.right .items{margin-top:24px;gap:16px}
+.right .logos,.right .logos.few,.right .logos.many{display:flex!important;flex-wrap:wrap;justify-content:flex-start;align-items:center;gap:16px 24px;margin-top:24px;padding-top:24px}
+.right .logos .lg,.right .logos.many .lg,.right .logos.few .lg{width:auto;height:28px;flex:none}
+.right .logos img,.right .logos.few img{max-height:28px!important;max-width:104px;width:auto;height:auto;object-fit:contain}
+.right .todo{margin-top:16px}
+.plabel{margin:24px 0 8px}
+@media (max-width:760px){
+ .page.right{padding:24px 20px 24px!important}
+ .right .where{margin-top:40px}
+ .right .items{margin-top:16px;gap:12px}
+ .right .logos,.right .logos.few,.right .logos.many{gap:12px 20px;margin-top:20px;padding-top:20px}
+ .right .logos .lg{height:24px}.right .logos img{max-height:24px!important;max-width:88px}
+ .page.left{padding:0 20px 24px!important;gap:16px}
+}
 </style>
 </head>
 <body>
