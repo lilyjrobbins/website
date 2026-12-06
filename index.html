@@ -639,6 +639,14 @@ nav::before{content:"";position:absolute;top:0;bottom:0;left:calc(50% - 50vw);ri
 .hero-next{margin-top:24px}
 .logo-band{padding-top:0}
 @media (max-width:860px){.hero.desk .prints{margin-bottom:40px}}
+/* 6 Dec: tighter hero that flows into the logo band */
+.hero.desk{padding-top:20px;align-items:center}
+@media (min-width:861px){.hero.desk .prints{min-height:470px;margin-top:0}.hero.desk .prints .p1{top:56px;right:2%;width:66%}.hero.desk .prints .p2{top:0;left:2%;width:32%}}
+@media (min-width:861px) and (max-width:1100px){.hero.desk .prints{min-height:430px}.hero.desk .prints .p1{width:72%}}
+@media (max-width:860px){.hero.desk{padding-top:12px}.hero.desk .prints{margin-bottom:28px}}
+.logo-band{margin-top:48px}
+@media (max-width:860px){.logo-band{margin-top:16px}}
+@media (min-width:701px) and (max-width:860px){.hero.desk > .prints{min-height:400px}}
 #where-i-work{padding-top:40px}
 #where-i-work .where{margin-top:0;align-items:center}
 @media (max-width:560px){#where-i-work .where .print{margin-top:12px!important;justify-self:start;order:2}}
