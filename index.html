@@ -612,8 +612,8 @@ main[data-view=about] .pair{max-width:620px}.things .people{padding-top:8px}
 .kcol .bc{padding:13px 14px 14px}
 .kcol .bc-t{font-size:16.5px}
 .kcol .bc-p{font-size:14px}
-@media (max-width:960px){.kanban{grid-template-columns:repeat(2,minmax(0,1fr))}}
-@media (max-width:560px){.kanban{grid-template-columns:minmax(0,1fr)}}
+@media (max-width:960px){.kanban{grid-template-columns:none;grid-auto-flow:column;grid-auto-columns:minmax(230px,78%);overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:10px;-webkit-overflow-scrolling:touch}.kanban .kcol{scroll-snap-align:start;min-height:0}}
+@media (min-width:600px) and (max-width:960px){.kanban{grid-auto-columns:minmax(230px,32%)}}
 
 /* Studio caption links to the board, 14 Nov */
 .cap-link{color:inherit;text-decoration:none}
@@ -638,6 +638,7 @@ nav::before{content:"";position:absolute;top:0;bottom:0;left:calc(50% - 50vw);ri
 .hero.desk{padding-bottom:32px}
 #where-i-work{padding-top:40px}
 #where-i-work .where{margin-top:0;align-items:center}
+@media (max-width:560px){#where-i-work .where .print{margin-top:12px!important;justify-self:start;order:2}}
 .hero-next{margin-top:28px;font-size:19px;max-width:30ch;line-height:1.45}
 .hero-next a{color:inherit;text-decoration:underline;text-decoration-color:var(--highlight);text-decoration-thickness:3px;text-underline-offset:5px}
 .hero-next .go{display:inline-flex;align-items:center;gap:8px;margin-top:18px;min-height:44px;padding:0 22px;border-radius:999px;background:var(--ink);color:var(--paper);text-decoration:none;font-size:17px}
@@ -765,14 +766,14 @@ nav::before{content:"";position:absolute;top:0;bottom:0;left:calc(50% - 50vw);ri
           <span class="nb-tabs" role="tablist" aria-label="View"><button type="button" role="tab" class="on" aria-selected="true" data-view="board">Board</button><button type="button" role="tab" aria-selected="false" data-view="cal">Calendar</button></span>
         </div>
         <div class="nb-view nb-board" style="margin-top:20px">
-          <div class="kanban"><div class="kcol k-made"><div class="nb-colhead"><span class="pill made">Made</span><span class="nb-count">3</span></div><div class="bc" id="card-studio"><p class="bc-t">A YouTube studio, built from an empty room.</p><p class="bc-p">Under A$1,000, and a channel from 0 to 105 subscribers and 24,368 views.</p></div><div class="bc"><p class="bc-t">An expert, seen 3.5 times as often on LinkedIn.</p><p class="bc-p">41,875 people saw her teaching in Oct, up from 3,078 a year earlier.</p></div><div class="bc"><p class="bc-t">A new brand website, for much more than a keynote speaker.</p><p class="bc-p">Rebuilt in a day and a half, with four speaking enquiries since the relaunch.</p></div></div><div class="kcol k-mk"><div class="nb-colhead"><span class="pill mk">Making</span><span class="nb-count">2</span></div><div class="bc"><p class="bc-t">A long talk on YouTube every Friday</p></div><div class="bc"><p class="bc-t">A second website, for the whole company</p></div></div><div class="kcol k-launching"><div class="nb-colhead"><span class="pill launching">Launching</span><span class="nb-count">1</span></div><div class="bc"><p class="bc-t">The advanced program, opening soon</p></div></div><div class="kcol k-next"><div class="nb-colhead"><span class="pill next">Next</span><span class="nb-count">1</span></div><div class="bc"><p class="bc-t">Her first book, out Sep 2027</p></div></div></div>
+          <div class="kanban"><div class="kcol k-made"><div class="nb-colhead"><span class="pill made">Made</span><span class="nb-count">3</span></div><div class="bc" id="card-studio"><p class="bc-t">A YouTube studio, built from an empty room.</p><p class="bc-p">Under A$1,000, and a channel with 100+ subscribers and ~25,000 views, and counting.</p></div><div class="bc"><p class="bc-t">An expert, seen 3.5 times as often on LinkedIn.</p><p class="bc-p">41,875 people saw her teaching in Oct, up from 3,078 a year earlier.</p></div><div class="bc"><p class="bc-t">A new brand website, for much more than a keynote speaker.</p><p class="bc-p">Rebuilt in a day and a half, with four speaking enquiries since the relaunch.</p></div></div><div class="kcol k-mk"><div class="nb-colhead"><span class="pill mk">Making</span><span class="nb-count">2</span></div><div class="bc"><p class="bc-t">A long-form YouTube video every week</p></div><div class="bc"><p class="bc-t">A redesigned website, for Sue's main business</p></div></div><div class="kcol k-launching"><div class="nb-colhead"><span class="pill launching">Launching</span><span class="nb-count">1</span></div><div class="bc"><p class="bc-t">The advanced program, opening soon</p></div></div><div class="kcol k-next"><div class="nb-colhead"><span class="pill next">Next</span><span class="nb-count">1</span></div><div class="bc"><p class="bc-t">Her first book, out Sep 2027</p></div></div></div>
         </div>
         <div class="nb-view nb-cal" hidden style="margin-top:18px">
           <div class="cal-head"><span>November 2026</span></div>
           <div class="cal-grid" id="calgrid"></div>
           <div class="cal-later">
             <p><span class="pill launching">Launching</span> Soon: the advanced program opens</p>
-            <p><span class="pill mk">Making</span> A second website, for the whole company</p>
+            <p><span class="pill mk">Making</span> A redesigned website, for Sue's main business</p>
             <p><span class="pill next">Next</span> Sep 2027: her first book</p>
           </div>
         </div>
