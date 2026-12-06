@@ -151,6 +151,7 @@ h1{font-size:clamp(36px,5vw,64px);font-weight:500;line-height:1;letter-spacing:-
 .vid .vf{display:block;position:relative;overflow:hidden}
 .vid .vf img{display:block;width:100%;height:100%;object-fit:cover;filter:saturate(1.05);transition:transform .3s}
 .vid .vf:hover img{transform:scale(1.03)}
+.vid .vf iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
 .play{position:absolute;left:50%;top:50%;width:62px;height:62px;margin:-31px 0 0 -31px;border-radius:50%;background:rgba(250,247,240,.94);box-shadow:0 8px 20px -6px rgba(26,34,56,.5)}
 .play::after{content:"";position:absolute;left:25px;top:19px;border-style:solid;border-width:12px 0 12px 19px;border-color:transparent transparent transparent #9B2D24}
 .vid .vf:focus-visible{outline:3px solid #9B2D24;outline-offset:3px}
@@ -275,7 +276,7 @@ function show(i){if(i<0){close();return}if(i>=S.length){close();return}
  spread.classList.remove("turn","pop");void spread.offsetWidth;spread.classList.add(opening?"pop":"turn");sync();return}
  const two=s.ph.length>1;
  const wfor=r=>r>=1.5?84:r>=1.2?74:r>=0.95?62:52;
- const kk=SKK[s.city];spread.innerHTML=`<div class="page left">${sky(kk,0)}${(s.vids||[]).map(v=>{const id=v[0].split("/").pop();const th=id==="_F011PsroGo"?"hqdefault":"hq720";return `<figure class="vid" style="${v[2]||""}"><a class="vf" href="${v[3]||("https://www.youtube.com/watch?v="+id)}" target="_blank" rel="noopener noreferrer" aria-label="Play ${esc(v[1])} on YouTube"><img src="https://i.ytimg.com/vi/${id}/${th}.jpg" alt=""><span class="play" aria-hidden="true"></span></a><figcaption>${esc(v[1])}</figcaption></figure>`}).join("")}${s.card||""}${s.ph.map((p,k)=>`<figure class="print p${k+1}" style="width:${k?Math.round(wfor(p[2])*0.55):wfor(p[2])}%;${p[3]||""}"><img src="${p[0]}" alt="" style="aspect-ratio:${p[2]}"><figcaption>${esc(p[1])}</figcaption></figure>`).join("")}<p class="vhead">VISAS</p><span class="pno">${i*2+1}</span></div>
+ const kk=SKK[s.city];spread.innerHTML=`<div class="page left">${sky(kk,0)}${(s.vids||[]).map(v=>{const id=v[0].split("/").pop();const th=id==="_F011PsroGo"?"hqdefault":"hq720";return `<figure class="vid" style="${v[2]||""}"><a class="vf" ${v[3]?"":`data-yt="${id}"`} href="${v[3]||("https://www.youtube.com/watch?v="+id)}" target="_blank" rel="noopener noreferrer" aria-label="Play ${esc(v[1])} on YouTube"><img src="https://i.ytimg.com/vi/${id}/${th}.jpg" alt=""><span class="play" aria-hidden="true"></span></a><figcaption>${esc(v[1])}</figcaption></figure>`}).join("")}${s.card||""}${s.ph.map((p,k)=>`<figure class="print p${k+1}" style="width:${k?Math.round(wfor(p[2])*0.55):wfor(p[2])}%;${p[3]||""}"><img src="${p[0]}" alt="" style="aspect-ratio:${p[2]}"><figcaption>${esc(p[1])}</figcaption></figure>`).join("")}<p class="vhead">VISAS</p><span class="pno">${i*2+1}</span></div>
  <div class="page right">${sky(kk,1)}<p class="vhead">VISAS</p><div class="stamp big ${s.rect?"rect":""}"><div><b style="font-size:${s.city.length>8?14:17}px">${esc(s.city)}</b><span>${esc(s.country)}</span><span>${esc(s.yr)}</span></div></div><p class="where">${esc(s.yr)}</p><h2 class="ph2">${esc(s.h)}</h2>
  <ul class="items">${s.items.map(it=>`<li><b>${esc(it[0])}</b>${it[1]?`<span>${esc(it[1])}</span>`:""}</li>`).join("")}</ul>
  ${s.svids?`<div class="svids">${s.svids.map(v=>`<figure><div class="sv"><iframe src="${v[0]}" title="${esc(v[1])}" allow="encrypted-media; picture-in-picture; fullscreen" allowfullscreen loading="lazy"></iframe></div><figcaption>${esc(v[1])}</figcaption></figure>`).join("")}</div>`:""}
@@ -299,6 +300,8 @@ spread.addEventListener("touchend",e=>{if(x0===null)return;const dx=e.changedTou
 let lastH=0;function sendHeight(){requestAnimationFrame(()=>{const h=Math.ceil(document.body.getBoundingClientRect().height)+8;if(Math.abs(h-lastH)<4)return;lastH=h;try{parent.postMessage({journey2Height:h},"*")}catch(e){}})}
 addEventListener("load",sendHeight);addEventListener("resize",sendHeight);
 sync();
+
+document.addEventListener("click",e=>{const a=e.target.closest&&e.target.closest("a.vf[data-yt]");if(!a)return;e.preventDefault();const f=document.createElement("iframe");f.src="https://www.youtube-nocookie.com/embed/"+a.dataset.yt+"?autoplay=1&rel=0&playsinline=1";f.title=a.getAttribute("aria-label")||"Video";f.allow="autoplay; encrypted-media; picture-in-picture; fullscreen";f.allowFullscreen=true;f.referrerPolicy="strict-origin-when-cross-origin";a.replaceChildren(f);a.removeAttribute("href");a.removeAttribute("data-yt")});
 </script>
 </body>
 </html>
