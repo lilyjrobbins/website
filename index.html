@@ -268,6 +268,8 @@ main[data-view=about] .pair{max-width:620px}.things .people{padding-top:8px}
 .callout svg{flex:none;margin-top:4px;color:#9B2D24}.callout > div{flex:1}
 .callout .kit{margin-top:0}.callout input{background:#FFFEFB}
 .kit-label{flex-basis:100%;font-size:17px;font-weight:500}
+.hero-form .fname{flex:0 1 170px;min-width:0}
+@media (max-width:560px){.hero-form .fname{flex-basis:100%}}
 .callout-line{margin-bottom:6px;font-size:18px}
 .ndb{background:#FFFEFB;color:#1A2238;border:1px solid #E6E0D3;border-radius:10px;padding:18px 20px 8px;--soft:#5E6475}
 .ndb-head{display:flex;justify-content:space-between;align-items:center;padding-bottom:12px;border-bottom:1px solid #EFEAE0;font-size:20px}
@@ -838,8 +840,9 @@ nav::before{content:"";position:absolute;top:0;bottom:0;left:calc(50% - 50vw);ri
           <h2 id="inside">Honestly, I'm still figuring that out.</h2>
           <p class="inside-lede">Right now it's whatever I'm making and learning. Sign up and watch it take shape, and hit reply to tell me what you'd like more of.</p>
           <form class="nl hero-form" data-kit action="https://app.kit.com/forms/10291046/subscriptions" method="post" style="margin-top:24px">
-            <label for="inside-email" class="kit-label">Your email</label>
-            <input id="inside-email" name="email_address" type="email" required placeholder="you@example.com" autocomplete="email">
+            <label for="inside-name" class="kit-label">Your first name and email</label>
+            <input id="inside-name" name="fields[first_name]" type="text" placeholder="First name" autocomplete="given-name" class="fname">
+            <input id="inside-email" name="email_address" type="email" required placeholder="you@example.com" aria-label="Email" autocomplete="email">
             <button class="btn" type="submit">Send me the Notes</button>
           </form>
           <p class="sent" hidden role="status">Nearly there. Check your email to confirm your subscription.</p>
@@ -1013,8 +1016,9 @@ nav::before{content:"";position:absolute;top:0;bottom:0;left:calc(50% - 50vw);ri
       <h2 id="about-follow-h">Letters.</h2>
       <p class="af-line">They started next to these cows. Sign up and read what I'm making as it happens.</p>
       <form class="nl hero-form" data-kit action="https://app.kit.com/forms/10291046/subscriptions" method="post">
-        <label for="about-email" class="kit-label">Your email</label>
-        <input id="about-email" name="email_address" type="email" required placeholder="you@example.com" autocomplete="email">
+        <label for="about-name" class="kit-label">Your first name and email</label>
+            <input id="about-name" name="fields[first_name]" type="text" placeholder="First name" autocomplete="given-name" class="fname">
+        <input id="about-email" name="email_address" type="email" required placeholder="you@example.com" aria-label="Email" autocomplete="email">
         <button class="btn" type="submit">Read it first</button>
       </form>
       <p class="sent" hidden role="status">Nearly there. Check your email to confirm your subscription.</p>
