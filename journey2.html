@@ -187,7 +187,7 @@ h1{font-size:clamp(36px,5vw,64px);font-weight:500;line-height:1;letter-spacing:-
  .spread{display:flex;flex-direction:column;max-width:none}
  .page.right{order:1;padding:22px 20px 18px}.page.left{order:2;padding:6px 18px 20px;gap:10px}
  .stamp.big{top:14px;right:14px;width:88px;height:88px}.stamp.big.rect{width:104px;height:68px}
- .stamp.big b{font-size:13px!important}
+ .stamp.big b{font-size:11.5px!important;letter-spacing:.04em}.stamp.big span{font-size:9px}
  .where,.right .where{margin-top:40px;padding-right:96px}.ph2{font-size:26px;padding-right:0}
  .items{margin-top:12px;gap:10px}.items li span{font-size:14px}
  .logos{margin-top:16px}
@@ -239,6 +239,15 @@ h1{font-size:clamp(36px,5vw,64px);font-weight:500;line-height:1;letter-spacing:-
  .right .logos .lg{height:24px}.right .logos img{max-height:24px!important;max-width:88px}
  .page.left{padding:0 20px 24px!important;gap:16px}
 }
+
+/* 6 Dec: Sue's proof card */
+.proof{width:100%;background:#FFFEFB;border-radius:6px;padding:26px 24px;box-shadow:0 1px 2px rgba(26,34,56,.1),0 18px 34px -18px rgba(26,34,56,.35);transform:rotate(-.8deg)}
+.proof .pk{margin:0 0 16px;font-family:var(--typed);font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:var(--redpen)}
+.proof .pn{padding:14px 0;border-top:1px dotted #D8D1C2}
+.proof .pn b{display:block;font-size:34px;font-weight:500;line-height:1;color:var(--ink)}
+.proof .pn span{display:block;margin-top:6px;font-size:14.5px;line-height:1.45;color:var(--soft)}
+.proof .watch{margin-top:16px;min-height:44px;padding:0 18px}
+@media (max-width:760px){.proof{padding:22px 20px}.proof .pn b{font-size:30px}}
 </style>
 </head>
 <body>
@@ -309,7 +318,7 @@ const S=[
  ph:[["img/journey/fwk.jpg","the Framework landing page",4/5,"left:6%;top:50%;width:44%;right:auto;bottom:auto"],["img/journey/nick.jpg","Nick",4/5,"left:auto;right:6%;top:58%;width:34%;bottom:auto"]],
  items:[["Brand and community, Framework","Working with Nick Parker on Framework, his community for creatives and entrepreneurs: Breath. Brand. Business."],["Got Framework's Skool community up and running",""]]},
 {city:"Byron Bay",country:"Australia",yr:"Now",rect:1,h:"Byron Bay",
- vids:[["https://www.youtube.com/embed/SYL438brULc","Sue's YouTube channel, all me","top:7%","https://www.youtube.com/@suelangleyofficial"]],
+ vids:[],proof:1,
  ph:[["img/journey/sue-delivering.jpg","Sue Langley, delivering",16/9,"left:5%;top:52%;width:52%;right:auto;bottom:auto"],["img/journey/byron-office2.jpg","my old office, and the cows",16/9,"left:auto;right:5%;top:64%;width:42%;bottom:auto"]],
  items:[["Brand Growth Strategist, Langley Group","Working with Sue Langley since November 2024."],["Run Sue Langley's YouTube channel","Every video, from the shoot to the upload."]],
  extra:"My office window used to look out on a paddock of cows."},
@@ -340,11 +349,15 @@ function show(i){if(i<0){close();return}if(i>=S.length){close();return}
  spread.classList.remove("turn","pop");void spread.offsetWidth;spread.classList.add(opening?"pop":"turn");sync();return}
  const two=s.ph.length>1;
  const wfor=r=>r>=1.5?84:r>=1.2?74:r>=0.95?62:52;
- const kk=SKK[s.city];spread.innerHTML=`<div class="page left">${(s.vids||[]).map(v=>{const id=v[0].split("/").pop();const th=id==="_F011PsroGo"?"hqdefault":"hq720";return `<figure class="vid"><a class="vf" ${v[3]?"":`data-yt="${id}"`} href="${v[3]||("https://www.youtube.com/watch?v="+id)}" target="_blank" rel="noopener noreferrer" aria-label="Play ${esc(v[1])} on YouTube"><img src="https://i.ytimg.com/vi/${id}/${th}.jpg" alt=""><span class="play" aria-hidden="true"></span></a><figcaption>${esc(v[1])}</figcaption></figure>`}).join("")}${s.ph.slice(0,1).map(p=>`<figure class="print solo${p[2]<1?" tall":""}"><img src="${p[0]}" alt="" style="aspect-ratio:${p[2]}"><figcaption>${esc(p[1])}</figcaption></figure>`).join("")}<span class="pno">${i*2+1}</span></div>
+ const kk=SKK[s.city];spread.innerHTML=`<div class="page left">${(s.vids||[]).map(v=>{const id=v[0].split("/").pop();const th=id==="_F011PsroGo"?"hqdefault":"hq720";return `<figure class="vid"><a class="vf" ${v[3]?"":`data-yt="${id}"`} href="${v[3]||("https://www.youtube.com/watch?v="+id)}" target="_blank" rel="noopener noreferrer" aria-label="Play ${esc(v[1])} on YouTube"><img src="https://i.ytimg.com/vi/${id}/${th}.jpg" alt=""><span class="play" aria-hidden="true"></span></a><figcaption>${esc(v[1])}</figcaption></figure>`}).join("")}${s.proof?`<div class="proof"><p class="pk">What we built</p>
+ <div class="pn"><b>~25,000</b><span>views on Sue's YouTube channel, from a studio I set up in an empty room for under A$1,000</span></div>
+ <div class="pn"><b>100+</b><span>subscribers, with a new long-form video every week</span></div>
+ <div class="pn"><b>41,875</b><span>people saw Sue's teaching on LinkedIn in Oct, up from 3,078 a year earlier</span></div>
+ <a class="watch" href="https://www.youtube.com/@suelangleyofficial" target="_blank" rel="noopener noreferrer">Visit Sue's channel</a></div>`:""}${[].map(p=>`<figure class="print solo${p[2]<1?" tall":""}"><img src="${p[0]}" alt="" style="aspect-ratio:${p[2]}"><figcaption>${esc(p[1])}</figcaption></figure>`).join("")}<span class="pno">${i*2+1}</span></div>
  <div class="page right"><div class="stamp big ${s.rect?"rect":""}"><div><b style="font-size:${s.city.length>8?14:17}px">${esc(s.city)}</b><span>${esc(s.country)}</span><span>${esc(s.yr)}</span></div></div><p class="where">${esc(s.yr)}</p><h2 class="ph2">${esc(s.h)}</h2>
  <ul class="items">${s.items.map(it=>`<li><b>${esc(it[0])}</b>${it[1]?`<span>${esc(it[1])}</span>`:""}</li>`).join("")}</ul>
  ${s.svids?`<div class="svids">${s.svids.map(v=>`<figure><div class="sv"><iframe src="${v[0]}" title="${esc(v[1])}" allow="encrypted-media; picture-in-picture; fullscreen" allowfullscreen loading="lazy"></iframe></div><figcaption>${esc(v[1])}</figcaption></figure>`).join("")}</div>`:""}
- ${s.people?`<p class="plabel">${esc(s.plabel||"")}</p><p class="names">${s.people.map(p=>`<span><b>${esc(p[1])}</b> ${esc(p[2])}</span>`).join("")}</p>`:""}
+ 
  ${s.extra?`<p class="todo" style="font-style:normal;color:var(--ink);font-size:14px">${esc(s.extra)}</p>`:""}
  
  ${s.watch?`<a class="watch" href="${s.watch}" target="_blank" rel="noopener noreferrer">Watch the film</a>`:""}
