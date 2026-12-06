@@ -248,6 +248,31 @@ h1{font-size:clamp(36px,5vw,64px);font-weight:500;line-height:1;letter-spacing:-
 .proof .pn span{display:block;margin-top:6px;font-size:14.5px;line-height:1.45;color:var(--soft)}
 .proof .watch{margin-top:16px;min-height:44px;padding:0 18px}
 @media (max-width:760px){.proof{padding:22px 20px}.proof .pn b{font-size:30px}}
+
+/* 6 Dec: Sue's channel and reach cards */
+.chan,.reach{width:100%;background:#FFFEFB;border-radius:10px;box-shadow:0 1px 2px rgba(26,34,56,.1),0 18px 34px -18px rgba(26,34,56,.35);overflow:hidden}
+.chan{transform:rotate(-.8deg)}.reach{transform:rotate(.8deg);padding:18px 20px 16px}
+.ch-banner{height:64px;background:linear-gradient(110deg,#1A2238 0%,#2E3A5C 55%,#9B2D24 130%);display:flex;align-items:flex-end;justify-content:flex-end;padding:0 14px 10px}
+.ch-banner span{font-family:"Lily Hand",var(--serif);font-size:17px;color:#F6F1E7;opacity:.9}
+.ch-row{display:flex;gap:14px;align-items:center;padding:0 18px;margin-top:-22px}
+.ch-av{width:64px;height:64px;border-radius:50%;object-fit:cover;border:3px solid #FFFEFB;flex:none;box-shadow:0 4px 10px -6px rgba(26,34,56,.5)}
+.ch-row div{padding-top:24px;min-width:0}
+.ch-row b{display:block;font-size:18px;font-weight:500;line-height:1.15}
+.ch-row span{display:block;font-family:var(--typed);font-size:11.5px;color:var(--soft);line-height:1.5}
+.ch-go{display:flex;align-items:center;justify-content:center;margin:14px 18px 0;min-height:44px;border-radius:999px;background:var(--ink);color:#F6F1E7;text-decoration:none;font-size:15px}
+.ch-go:hover{background:#2E3A5C}
+.ch-k{margin:18px 18px 8px;font-family:var(--typed);font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--redpen)}
+.reach .ch-k{margin:0 0 12px}
+.page.left .chan .ch-vid{position:static!important;transform:none!important;box-shadow:none;background:none;padding:0 18px;width:auto}
+.ch-note{margin:8px 18px 16px;font-size:13.5px;line-height:1.4;color:var(--soft)}
+.reach .ch-note{margin:10px 0 0}
+.bar{display:grid;grid-template-columns:40px 1fr auto;gap:10px;align-items:center;margin-top:8px}
+.bl{font-family:var(--typed);font-size:12px;color:var(--soft)}
+.bt{height:12px;border-radius:999px;background:#EDE7DB;overflow:hidden}
+.bt i{display:block;height:100%;border-radius:999px;background:#B9B2A4}
+.bar.now .bt i{background:var(--redpen)}
+.bar b{font-size:16px;font-weight:500;min-width:58px;text-align:right}
+.bar.now b{font-size:20px}
 </style>
 </head>
 <body>
@@ -349,11 +374,18 @@ function show(i){if(i<0){close();return}if(i>=S.length){close();return}
  spread.classList.remove("turn","pop");void spread.offsetWidth;spread.classList.add(opening?"pop":"turn");sync();return}
  const two=s.ph.length>1;
  const wfor=r=>r>=1.5?84:r>=1.2?74:r>=0.95?62:52;
- const kk=SKK[s.city];spread.innerHTML=`<div class="page left">${(s.vids||[]).map(v=>{const id=v[0].split("/").pop();const th=id==="_F011PsroGo"?"hqdefault":"hq720";return `<figure class="vid"><a class="vf" ${v[3]?"":`data-yt="${id}"`} href="${v[3]||("https://www.youtube.com/watch?v="+id)}" target="_blank" rel="noopener noreferrer" aria-label="Play ${esc(v[1])} on YouTube"><img src="https://i.ytimg.com/vi/${id}/${th}.jpg" alt=""><span class="play" aria-hidden="true"></span></a><figcaption>${esc(v[1])}</figcaption></figure>`}).join("")}${s.proof?`<div class="proof"><p class="pk">What we built</p>
- <div class="pn"><b>~25,000</b><span>views on Sue's YouTube channel, from a studio I set up in an empty room for under A$1,000</span></div>
- <div class="pn"><b>100+</b><span>subscribers, with a new long-form video every week</span></div>
- <div class="pn"><b>41,875</b><span>people saw Sue's teaching on LinkedIn in Oct, up from 3,078 a year earlier</span></div>
- <a class="watch" href="https://www.youtube.com/@suelangleyofficial" target="_blank" rel="noopener noreferrer">Visit Sue's channel</a></div>`:""}${[].map(p=>`<figure class="print solo${p[2]<1?" tall":""}"><img src="${p[0]}" alt="" style="aspect-ratio:${p[2]}"><figcaption>${esc(p[1])}</figcaption></figure>`).join("")}<span class="pno">${i*2+1}</span></div>
+ const kk=SKK[s.city];spread.innerHTML=`<div class="page left">${(s.vids||[]).map(v=>{const id=v[0].split("/").pop();const th=id==="_F011PsroGo"?"hqdefault":"hq720";return `<figure class="vid"><a class="vf" ${v[3]?"":`data-yt="${id}"`} href="${v[3]||("https://www.youtube.com/watch?v="+id)}" target="_blank" rel="noopener noreferrer" aria-label="Play ${esc(v[1])} on YouTube"><img src="https://i.ytimg.com/vi/${id}/${th}.jpg" alt=""><span class="play" aria-hidden="true"></span></a><figcaption>${esc(v[1])}</figcaption></figure>`}).join("")}${s.proof?`<div class="chan">
+ <div class="ch-banner"><span>Positive psychology, at work</span></div>
+ <div class="ch-row"><img class="ch-av" src="img/journey/sue-avatar.jpg" alt="Sue Langley"><div><b>Sue Langley</b><span>@suelangleyofficial</span><span>100+ subscribers, ~25,000 views</span></div></div>
+ <a class="ch-go" href="https://www.youtube.com/@suelangleyofficial" target="_blank" rel="noopener noreferrer">Visit the channel</a>
+ <p class="ch-k">Latest, every week</p>
+ <figure class="vid ch-vid"><a class="vf" data-yt="SYL438brULc" href="https://www.youtube.com/watch?v=SYL438brULc" target="_blank" rel="noopener noreferrer" aria-label="Play Sue's latest video on YouTube"><img src="https://i.ytimg.com/vi/SYL438brULc/hq720.jpg" alt=""><span class="play" aria-hidden="true"></span></a></figure>
+ <p class="ch-note">Shot in a studio I built in an empty room for under A$1,000</p>
+</div>
+<div class="reach"><p class="ch-k">Sue's LinkedIn reach in Oct</p>
+ <div class="bar"><span class="bl">2025</span><span class="bt"><i style="width:7.4%"></i></span><b>3,078</b></div>
+ <div class="bar now"><span class="bl">2026</span><span class="bt"><i style="width:100%"></i></span><b>41,875</b></div>
+ <p class="ch-note">People who saw her teaching</p></div>`:""}${[].map(p=>`<figure class="print solo${p[2]<1?" tall":""}"><img src="${p[0]}" alt="" style="aspect-ratio:${p[2]}"><figcaption>${esc(p[1])}</figcaption></figure>`).join("")}<span class="pno">${i*2+1}</span></div>
  <div class="page right"><div class="stamp big ${s.rect?"rect":""}"><div><b style="font-size:${s.city.length>8?14:17}px">${esc(s.city)}</b><span>${esc(s.country)}</span><span>${esc(s.yr)}</span></div></div><p class="where">${esc(s.yr)}</p><h2 class="ph2">${esc(s.h)}</h2>
  <ul class="items">${s.items.map(it=>`<li><b>${esc(it[0])}</b>${it[1]?`<span>${esc(it[1])}</span>`:""}</li>`).join("")}</ul>
  ${s.svids?`<div class="svids">${s.svids.map(v=>`<figure><div class="sv"><iframe src="${v[0]}" title="${esc(v[1])}" allow="encrypted-media; picture-in-picture; fullscreen" allowfullscreen loading="lazy"></iframe></div><figcaption>${esc(v[1])}</figcaption></figure>`).join("")}</div>`:""}
