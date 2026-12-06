@@ -523,6 +523,22 @@ html,body{overflow:hidden!important}
 /* 7 Dec: a network's logo sits beside the show it made */
 .items li b{display:flex;align-items:center;flex-wrap:wrap;gap:4px 10px}
 .ilogo{height:18px;width:auto;max-width:70px;filter:grayscale(1);opacity:.8;mix-blend-mode:multiply}
+
+/* 7 Dec fine-tooth pass */
+/* logos: one ink tone and one size, so every page reads the same */
+.lstrip img,.ilogo{filter:grayscale(1) contrast(1.25) brightness(.6)!important;opacity:.9!important;mix-blend-mode:multiply}
+.page.left > .lstrip{border-bottom:1px dotted #D8D1C2!important;padding-bottom:14px!important}
+.lstrip.still:has(.lg:only-child) .lg{height:40px!important}.lstrip.still:has(.lg:only-child) img{max-height:40px!important;max-width:170px!important}
+/* left page: logos pinned to the top, pictures and video centred in the space below */
+@media (min-width:761px){
+ .page.left > .lstrip + *{margin-top:auto!important}
+ .page.left::after{content:"";margin-top:auto}
+ .page.left > .lstrip{margin-bottom:0!important}
+}
+/* the code strip on the data page stays on two clean lines */
+.data2 .mrz{white-space:nowrap!important;overflow:hidden;font-size:clamp(8.5px,1.05vw,10.5px)!important;letter-spacing:.04em;word-break:normal!important}
+.page.left > .lstrip .ltrack{justify-content:center!important;margin:0 auto}
+@media (min-width:761px){.page.left:not(:has(.lstrip)){justify-content:center!important}}
 </style>
 </head>
 <body>
