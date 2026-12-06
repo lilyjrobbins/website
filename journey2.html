@@ -176,6 +176,29 @@ h1{font-size:clamp(36px,5vw,64px);font-weight:500;line-height:1;letter-spacing:-
 .cx-ch{display:flex;flex-wrap:wrap;gap:6px;margin-top:18px}
 .cx-ch span{font-size:12px;padding:3px 9px;border-radius:999px;border:1px solid #D8D1C2;color:var(--soft)}
 @media (max-width:760px){.page.right{padding:28px 24px 34px}.vid,.coax{position:relative;left:auto;right:auto;top:auto;width:100%;transform:none}.people{grid-template-columns:1fr}}.sky .sb{stroke-opacity:.12;stroke-width:1}.sky .sd{stroke-opacity:.13;stroke-width:.7}.sky .sf{stroke-opacity:.28;stroke-width:1.25}
+
+/* 6 Dec mobile pass: one row of controls, words before pictures, calmer swipe */
+.count{display:none;font-family:var(--typed);font-size:13px;letter-spacing:.08em;color:var(--soft);min-width:64px;text-align:center}
+@media (max-width:760px){
+ body{padding:0 0 8px}
+ .kicker{font-size:24px}h1{font-size:36px}.sub{font-size:16px;margin-bottom:16px}
+ .closed{gap:6px}.note{font-size:21px;max-width:none}.note svg{width:44px;height:22px;margin:0 auto}
+ .coverpage{width:min(230px,64vw);gap:10px}
+ .spread{display:flex;flex-direction:column;max-width:none}
+ .page.right{order:1;padding:22px 20px 18px}.page.left{order:2;padding:6px 18px 20px;gap:10px}
+ .stamp.big{top:14px;right:14px;width:88px;height:88px}.stamp.big.rect{width:104px;height:68px}
+ .stamp.big b{font-size:13px!important}
+ .where,.right .where{margin-top:40px;padding-right:96px}.ph2{font-size:26px;padding-right:0}
+ .items{margin-top:12px;gap:10px}.items li span{font-size:14px}
+ .logos{margin-top:16px}
+ .left .print.p1{width:100%!important}.left .print.p2{width:72%!important;margin-top:-18px}
+ .page.left.future{min-height:180px}
+ .controls{flex-wrap:nowrap;gap:8px;margin-top:14px;justify-content:space-between}
+ .controls button.nav{flex:1;max-width:140px;padding:0 12px}
+ .tabs{display:none}.count{display:inline-block}
+ .spread::before{display:none}.closed{align-items:center}.coverpage{margin:0 auto}
+ body.shut .controls{display:none}
+}
 </style>
 </head>
 <body>
@@ -200,6 +223,7 @@ h1{font-size:clamp(36px,5vw,64px);font-weight:500;line-height:1;letter-spacing:-
 <div class="controls">
   <button class="nav" type="button" id="prev">Back</button>
   <div class="tabs" id="tabs" aria-label="Stamps"></div>
+  <span class="count" id="count" aria-live="polite"></span>
   <button class="nav" type="button" id="next">Open</button>
 </div>
 
@@ -288,15 +312,17 @@ function show(i){if(i<0){close();return}if(i>=S.length){close();return}
  ${s.logos?`<div class="logos ${s.logos.length>3?"many":"few"}" style="grid-template-columns:repeat(${Math.min(3,s.logos.length)},minmax(0,1fr))">${s.logos.map(l=>`<span class="lg"><img src="${L(l[0])}" alt="${esc(l[1])}"></span>`).join("")}</div>`:""}
  <span class="pno">${i*2+2}</span></div>`;
  const c=opening?"pop":"turn";spread.classList.remove("turn","pop");void spread.offsetWidth;spread.classList.add(c);sync()}
-function sync(){[...tabs.children].forEach((b,k)=>b.setAttribute("aria-current",k===cur?"true":"false"));
+function sync(){[...tabs.children].forEach((b,k)=>b.setAttribute("aria-current",k===cur?"true":"false"));$("count").textContent=cur<0?"":(cur+1)+" of "+S.length;document.body.classList.toggle("shut",cur<0);
  $("prev").textContent=cur<=0?"Close":"Back";$("prev").hidden=cur<0;
  $("next").textContent=cur<0?"Open":cur===S.length-1?"Close the passport":"Next";sendHeight()}
 $("cover").addEventListener("click",()=>show(0));
 $("prev").addEventListener("click",()=>show(cur-1));
 $("next").addEventListener("click",()=>show(cur+1));
 addEventListener("keydown",e=>{if(e.key==="ArrowRight")show(cur+1);if(e.key==="ArrowLeft"&&cur>=0)show(cur-1)});
-let x0=null;spread.addEventListener("touchstart",e=>{x0=e.touches[0].clientX},{passive:true});
-spread.addEventListener("touchend",e=>{if(x0===null)return;const dx=e.changedTouches[0].clientX-x0;if(Math.abs(dx)>40)show(cur+(dx<0?1:-1));x0=null});
+let x0=null,y0=0;spread.addEventListener("touchstart",e=>{if(e.target.closest("iframe,.svids"))return x0=null;x0=e.touches[0].clientX;y0=e.touches[0].clientY},{passive:true});
+spread.addEventListener("touchend",e=>{if(x0===null)return;const dx=e.changedTouches[0].clientX-x0,dy=e.changedTouches[0].clientY-y0;x0=null;if(Math.abs(dx)>60&&Math.abs(dx)>Math.abs(dy)*1.8){const n=cur+(dx<0?1:-1);if(n>=0&&n<S.length){show(n);toTop()}}});
+function toTop(){if(innerWidth<=760)try{parent.postMessage({journey2Top:1},"*")}catch(e){}}
+$("prev").addEventListener("click",toTop);$("next").addEventListener("click",toTop);
 let lastH=0;function sendHeight(){requestAnimationFrame(()=>{const h=Math.ceil(document.body.getBoundingClientRect().height)+8;if(Math.abs(h-lastH)<4)return;lastH=h;try{parent.postMessage({journey2Height:h},"*")}catch(e){}})}
 addEventListener("load",sendHeight);addEventListener("resize",sendHeight);
 sync();
