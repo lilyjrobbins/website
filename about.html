@@ -804,6 +804,24 @@ html{scroll-padding-top:84px}
 @media (max-width:600px){.tf-cta{flex-direction:column;align-items:stretch;text-align:left}.tf-cta .btn{text-align:center;justify-content:center}}
 @media (prefers-reduced-motion:no-preference){.tf-slide:not([hidden]){animation:tfIn .25s ease-out}}
 @keyframes tfIn{from{opacity:.3}}
+
+/* 7 Dec: tap the sides to flip, button inside the card */
+.tf-card{border-radius:12px;overflow:hidden;background:#FBF8F1;box-shadow:0 18px 40px -24px rgba(26,34,56,.45)}
+.tf-stage{border-radius:0!important;box-shadow:none!important}
+.tf-prog{position:absolute;z-index:4;top:10px;left:12px;right:12px;display:flex;gap:5px;pointer-events:none}
+.tf-prog i{flex:1;height:3px;border-radius:3px;background:rgba(26,34,56,.18)}
+.tf-prog i.on{background:var(--redpen)}
+.tf-tap{position:absolute;z-index:3;top:0;bottom:0;border:0;background:transparent;cursor:pointer;padding:0;display:flex;align-items:center;-webkit-tap-highlight-color:transparent}
+.tf-prev{left:0;width:35%;justify-content:flex-start;padding-left:10px}
+.tf-nextz{right:0;width:65%;justify-content:flex-end;padding-right:10px}
+.tf-tap span{display:flex;align-items:center;justify-content:center;width:44px;height:44px;border-radius:50%;background:rgba(251,248,241,.92);color:var(--ink);font-size:30px;line-height:1;padding-bottom:3px;box-shadow:0 4px 14px -6px rgba(26,34,56,.5);transition:transform .15s}
+.tf-tap:hover span{transform:scale(1.08)}.tf-tap:active span{transform:scale(.95)}
+.tf-prev.first{cursor:default}.tf-prev.first span{opacity:0}
+.tf-tap:focus-visible span{outline:2px solid var(--redpen);outline-offset:2px}
+.tf-cta{margin:0!important;padding:16px 20px;border-top:1px solid #E6E0D3;display:grid!important;grid-template-columns:1fr auto auto;align-items:center;gap:16px}
+.tf-cta .tf-count{white-space:nowrap}
+@media (max-width:600px){.tf-cta{grid-template-columns:1fr auto;padding:14px 16px;gap:10px}.tf-cta .btn{grid-column:1/-1;grid-row:2;text-align:center;justify-content:center}.tf-cta .tf-line{font-size:17px}}
+.tf-prog{background:rgba(251,248,241,.9);padding:6px 8px;border-radius:999px;box-shadow:0 2px 8px -4px rgba(26,34,56,.4)}
 </style>
 
 <div class="wrap">
@@ -916,8 +934,7 @@ html{scroll-padding-top:84px}
   <section aria-labelledby="tracker-h">
     <p class="script">Made by me</p>
     <div class="tflip" id="tflip" aria-roledescription="carousel" aria-label="Inside the Weekly Tracker">
-        <div class="tf-bar"><button type="button" class="tf-btn" data-go="-1">Back</button><span class="tf-count" aria-live="polite">1 of 6</span><button type="button" class="tf-btn tf-next" data-go="1">Next</button></div>
-        <div class="tf-stage"><div class="tf-slide" data-line="US$5 for all 52 weeks of 2027."><div class="tf-frame tf-d" style="--w:1280;--h:800"><div class="tf-art"><div style="width: 1280px; height: 800px; display: grid; grid-template-columns: 600px 680px; background: #FAF7F0; font-family: 'Newsreader', Georgia, serif; color: #1A2238; overflow: hidden">
+        <div class="tf-card"><div class="tf-stage"><div class="tf-prog" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i></div><button type="button" class="tf-tap tf-prev" data-go="-1" aria-label="Previous page"><span aria-hidden="true">&#8249;</span></button><button type="button" class="tf-tap tf-nextz" data-go="1" aria-label="Next page"><span aria-hidden="true">&#8250;</span></button><div class="tf-slide" data-line="US$5 for all 52 weeks of 2027."><div class="tf-frame tf-d" style="--w:1280;--h:800"><div class="tf-art"><div style="width: 1280px; height: 800px; display: grid; grid-template-columns: 600px 680px; background: #FAF7F0; font-family: 'Newsreader', Georgia, serif; color: #1A2238; overflow: hidden">
   <div style="padding: 0 64px 0 96px; display: flex; flex-direction: column; justify-content: center; gap: 24px">
 <p style="margin: 0; font-family: 'Special Elite', monospace; font-size: 16px; letter-spacing: 1.5px; color: #9B2D24">INT. YOUR DESK. MONDAY MORNING</p>
 <h1 style="margin: 0; font-weight: 500; font-size: 64px; line-height: 1.08; letter-spacing: -0.5px; text-wrap: balance">One <span style="background: #F3E25A; padding: 0 8px; box-decoration-break: clone">win</span> a week. All of 2027.</h1>
@@ -1150,7 +1167,7 @@ html{scroll-padding-top:84px}
 </div>
 </div>
 </div></div></div><div class="tf-frame tf-m" style="--w:375;--h:750"><div class="tf-art"><div style="width:375px;height:750px;box-sizing:border-box;background:#FAF7F0;font-family:'Newsreader',Georgia,serif;color:#1A2238;display:flex;flex-direction:column;overflow:hidden"><div style="padding:44px 28px 20px;display:flex;flex-direction:column;gap:12px"><p style="margin:0;font-family:'Special Elite',monospace;font-size:12px;letter-spacing:1.2px;color:#9B2D24">INT. AFTER YOU BUY. TWO MINUTES</p><h2 style="margin:0;font-weight:500;font-size:36px;line-height:1.1;letter-spacing:-0.3px">Up and running in <span style="background: #F3E25A; padding: 0 8px">two minutes</span>.</h2></div><div style="padding:8px 28px 36px;display:flex;flex-direction:column;gap:16px;flex:1"><div style="background-color:#FBF8F1;background-image:radial-gradient(#D6D2CB 1px,transparent 1px);background-size:16px 16px;border-radius:6px;box-shadow:0 2px 6px rgba(26,34,56,0.10),0 10px 24px rgba(26,34,56,0.12);padding:18px 20px;display:flex;gap:16px;align-items:flex-start;flex:1"><p style="margin:0;font-size:34px;line-height:1;color:#9B2D24;min-width:22px">1</p><div style="display:flex;flex-direction:column;gap:6px"><p style="margin:0;font-size:21px;font-weight:500;line-height:1.15">Open the link</p><p style="margin:0;font-size:16px;line-height:1.4">After you buy, Gumroad gives you a button that opens the template in Notion.</p></div></div><div style="background-color:#FBF8F1;background-image:radial-gradient(#D6D2CB 1px,transparent 1px);background-size:16px 16px;border-radius:6px;box-shadow:0 2px 6px rgba(26,34,56,0.10),0 10px 24px rgba(26,34,56,0.12);padding:18px 20px;display:flex;gap:16px;align-items:flex-start;flex:1"><p style="margin:0;font-size:34px;line-height:1;color:#9B2D24;min-width:22px">2</p><div style="display:flex;flex-direction:column;gap:6px"><p style="margin:0;font-size:21px;font-weight:500;line-height:1.15">Click Duplicate</p><p style="margin:0;font-size:16px;line-height:1.4">It copies straight into your own Notion. A free Notion account is all you need.</p></div></div><div style="background-color:#FBF8F1;background-image:radial-gradient(#D6D2CB 1px,transparent 1px);background-size:16px 16px;border-radius:6px;box-shadow:0 2px 6px rgba(26,34,56,0.10),0 10px 24px rgba(26,34,56,0.12);padding:18px 20px;display:flex;gap:16px;align-items:flex-start;flex:1"><p style="margin:0;font-size:34px;line-height:1;color:#9B2D24;min-width:22px">3</p><div style="display:flex;flex-direction:column;gap:6px"><p style="margin:0;font-size:21px;font-weight:500;line-height:1.15">Start this week</p><p style="margin:0;font-size:16px;line-height:1.4">All 52 weeks of 2027 are already dated, so open this week and fill in the four lines.</p></div></div></div></div></div></div></div></div>
-        <div class="tf-cta"><p class="tf-line">US$5 for all 52 weeks of 2027.</p><a class="btn" href="https://lilyjrobbins.gumroad.com/l/weeklytracker" target="_blank" rel="noopener noreferrer">Get the tracker, US$5</a></div>
+        <div class="tf-cta"><p class="tf-line">US$5 for all 52 weeks of 2027.</p><span class="tf-count" aria-live="polite">1 of 6</span><a class="btn" href="https://lilyjrobbins.gumroad.com/l/weeklytracker" target="_blank" rel="noopener noreferrer">Get the tracker, US$5</a></div></div>
       </div>
   
   </section>
@@ -1565,11 +1582,12 @@ addEventListener("message",e=>{const d=e.data||{};const f=document.getElementByI
 </script>
 
 <script>
-(function(){const r=document.getElementById("tflip");if(!r)return;const sl=[...r.querySelectorAll(".tf-slide")];let i=0;
- const cnt=r.querySelector(".tf-count"),line=r.querySelector(".tf-line"),bk=r.querySelector('[data-go="-1"]'),nx=r.querySelector('[data-go="1"]');
- function fit(){r.querySelectorAll(".tf-frame").forEach(f=>{const w=f.clientWidth||f.parentElement.clientWidth;const W=+getComputedStyle(f).getPropertyValue("--w");if(w&&W)f.style.setProperty("--s",w/W)})}
- function show(n){i=Math.max(0,Math.min(sl.length-1,n));sl.forEach((s,k)=>s.hidden=k!==i);cnt.textContent=(i+1)+" of "+sl.length;line.textContent=sl[i].dataset.line;bk.disabled=i===0;nx.textContent=i===sl.length-1?"Start again":"Next";fit()}
- r.addEventListener("click",e=>{const b=e.target.closest("[data-go]");if(!b)return;if(b===nx&&i===sl.length-1)return show(0);show(i+ +b.dataset.go)});
+(function(){const r=document.getElementById("tflip");if(!r)return;const sl=[...r.querySelectorAll(".tf-slide")];const bars=[...r.querySelectorAll(".tf-prog i")];let i=0;
+ const cnt=r.querySelector(".tf-count"),line=r.querySelector(".tf-line"),pv=r.querySelector(".tf-prev");
+ function fit(){r.querySelectorAll(".tf-frame").forEach(f=>{const w=f.clientWidth;const W=+getComputedStyle(f).getPropertyValue("--w");if(w&&W)f.style.setProperty("--s",w/W)})}
+ function show(n){i=(n+sl.length)%sl.length;sl.forEach((s,k)=>s.hidden=k!==i);bars.forEach((b,k)=>b.classList.toggle("on",k<=i));cnt.textContent=(i+1)+" of "+sl.length;line.textContent=sl[i].dataset.line;pv.classList.toggle("first",i===0);fit()}
+ r.addEventListener("click",e=>{const b=e.target.closest(".tf-tap");if(!b)return;if(b===pv&&i===0)return;show(i+ +b.dataset.go)});
+ r.tabIndex=-1;r.addEventListener("keydown",e=>{if(e.key==="ArrowRight")show(i+1);if(e.key==="ArrowLeft"&&i>0)show(i-1)});
  addEventListener("resize",fit);try{new ResizeObserver(fit).observe(r)}catch(e){}show(0)})();
 </script>
 </body></html>
