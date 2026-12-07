@@ -785,6 +785,25 @@ html{scroll-padding-top:84px}
 @media (max-width:420px){.name .brand-logo{height:38px}}
 .foot-brand{display:inline-flex;align-items:center;gap:10px}
 .foot-mark{height:30px;width:auto}
+
+/* 7 Dec: Weekly Tracker flip-through, made from the product artboards */
+@font-face{font-family:"LilyHandAB";src:url(/fonts/lily-hand.ttf) format("truetype");font-display:swap}
+.tflip{margin-top:20px}
+.tf-bar{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:12px}
+.tf-btn{font:inherit;font-size:16px;font-weight:500;min-height:48px;min-width:112px;padding:0 20px;border-radius:999px;border:2px solid var(--ink);background:transparent;color:var(--ink);cursor:pointer}
+.tf-btn.tf-next{background:var(--ink);color:#F6F1E7}
+.tf-btn[disabled]{opacity:.35;cursor:default}
+.tf-count{font-family:var(--typed,'Special Elite',monospace);font-size:13px;letter-spacing:.08em;color:var(--soft)}
+.tf-stage{position:relative;border-radius:10px;overflow:hidden;box-shadow:0 18px 40px -26px rgba(26,34,56,.45)}
+.tf-frame{position:relative;width:100%;height:calc(var(--h) * var(--s,1) * 1px);overflow:hidden}
+.tf-art{position:absolute;top:0;left:0;width:calc(var(--w) * 1px);height:calc(var(--h) * 1px);transform:scale(var(--s,1));transform-origin:0 0}
+.tf-m{display:none}
+@media (max-width:600px){.tf-d{display:none}.tf-m{display:block}.tf-btn{min-width:0;flex:1 1 0}}
+.tf-cta{display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap;margin-top:16px}
+.tf-line{margin:0;font-size:19px;font-style:italic}
+@media (max-width:600px){.tf-cta{flex-direction:column;align-items:stretch;text-align:left}.tf-cta .btn{text-align:center;justify-content:center}}
+@media (prefers-reduced-motion:no-preference){.tf-slide:not([hidden]){animation:tfIn .25s ease-out}}
+@keyframes tfIn{from{opacity:.3}}
 </style>
 
 <div class="wrap">
@@ -896,24 +915,244 @@ html{scroll-padding-top:84px}
 
   <section aria-labelledby="tracker-h">
     <p class="script">Made by me</p>
-    <div class="tracker" style="margin-top:20px">
-      <div class="tracker-words">
-        <p class="slug-red">INT. YOUR DESK. MONDAY MORNING</p>
-        <h2 id="tracker-h">One <span>win</span> a week. All of 2027.</h2>
-        <p class="lede">Weekly Tracker 2027: the Notion template I plan my own weeks in. It asks one question every Monday: what would make this week a win?</p>
-        <p style="margin:6px 0 0"><a class="btn" href="https://lilyjrobbins.gumroad.com/l/weeklytracker" target="_blank" rel="noopener noreferrer">Get the tracker, US$5</a></p>
+    <div class="tflip" id="tflip" aria-roledescription="carousel" aria-label="Inside the Weekly Tracker">
+        <div class="tf-bar"><button type="button" class="tf-btn" data-go="-1">Back</button><span class="tf-count" aria-live="polite">1 of 6</span><button type="button" class="tf-btn tf-next" data-go="1">Next</button></div>
+        <div class="tf-stage"><div class="tf-slide" data-line="US$5 for all 52 weeks of 2027."><div class="tf-frame tf-d" style="--w:1280;--h:800"><div class="tf-art"><div style="width: 1280px; height: 800px; display: grid; grid-template-columns: 600px 680px; background: #FAF7F0; font-family: 'Newsreader', Georgia, serif; color: #1A2238; overflow: hidden">
+  <div style="padding: 0 64px 0 96px; display: flex; flex-direction: column; justify-content: center; gap: 24px">
+<p style="margin: 0; font-family: 'Special Elite', monospace; font-size: 16px; letter-spacing: 1.5px; color: #9B2D24">INT. YOUR DESK. MONDAY MORNING</p>
+<h1 style="margin: 0; font-weight: 500; font-size: 64px; line-height: 1.08; letter-spacing: -0.5px; text-wrap: balance">One <span style="background: #F3E25A; padding: 0 8px; box-decoration-break: clone">win</span> a week. All of 2027.</h1>
+<p style="margin: 0; font-style: italic; font-size: 24px; line-height: 1.45; text-wrap: pretty">A Notion weekly tracker that asks one question every Monday: what would make this week a win?</p>
+<img src="/img/lily-logo-primary-ink.svg" alt="Lily Robbins" style="width: 160px; height: auto; margin-top: 16px">
+  </div>
+  <div style="background: #1A2238; padding: 64px; display: flex; align-items: center; justify-content: center">
+<div style="width: 440px; transform: rotate(2deg); background-color: #FBF8F1; background-image: radial-gradient(#D6D2CB 1.2px, transparent 1.2px); background-size: 20px 20px; border-radius: 6px; box-shadow: 0 4px 10px rgba(0,0,0,0.22), 0 24px 48px rgba(0,0,0,0.32); padding: 40px; box-sizing: border-box; display: flex; flex-direction: column; gap: 20px">
+      <p style="margin: 0; font-size: 28px; font-weight: 500">Week 1: 4-10 Jan</p>
+      <div style="display: flex; flex-direction: column; gap: 4px"><p style="margin: 0; font-size: 15px; letter-spacing: 0.2px; color: #5E6475">This week is a win if…</p><p style="margin: 0; font-family: 'LilyHandAB', cursive; font-size: 51px; line-height: 1.2">the proposal is sent</p></div>
+      <div style="height: 1px; background: #E6E0D3"></div>
+      <div style="display: flex; flex-direction: column; gap: 10px; font-size: 19px"><p style="margin: 0">&#9656; Monday 4</p><p style="margin: 0">&#9656; Tuesday 5</p><p style="margin: 0">&#9656; Wednesday 6</p><p style="margin: 0">&#9656; Thursday 7</p><p style="margin: 0">&#9656; Friday 8</p><p style="margin: 0">&#9656; Weekend 9 and 10</p></div>
+      <div style="height: 1px; background: #E6E0D3"></div>
+      <p style="margin: 0; font-size: 15px; letter-spacing: 0.2px; color: #5E6475">Week review: what got done this week</p>
+    </div>
+  </div>
+</div></div></div><div class="tf-frame tf-m" style="--w:375;--h:750"><div class="tf-art"><div style="width:375px;height:750px;box-sizing:border-box;background:#FAF7F0;font-family:'Newsreader',Georgia,serif;color:#1A2238;display:flex;flex-direction:column;overflow:hidden"><div style="padding:40px 28px 24px;display:flex;flex-direction:column;gap:12px"><p style="margin:0;font-family:'Special Elite',monospace;font-size:12px;letter-spacing:1.2px;color:#9B2D24">INT. YOUR DESK. MONDAY MORNING</p><h2 style="margin:0;font-weight:500;font-size:36px;line-height:1.1;letter-spacing:-0.3px">One <span style="background: #F3E25A; padding: 0 8px; box-decoration-break: clone">win</span> a week. All of 2027.</h2><p style="margin:0;font-style:italic;font-size:17px;line-height:1.4">A Notion weekly tracker that asks one question every Monday: what would make this week a win?</p><img src="/img/lily-logo-primary-ink.svg" style="width:120px;height:auto;margin-top:4px"></div><div style="flex:1;background:#1A2238;display:flex;align-items:center;justify-content:center;overflow:hidden"><div style="transform:scale(0.68);transform-origin:center"><div style="width: 440px; transform: rotate(2deg); background-color: #FBF8F1; background-image: radial-gradient(#D6D2CB 1.2px, transparent 1.2px); background-size: 20px 20px; border-radius: 6px; box-shadow: 0 4px 10px rgba(0,0,0,0.22), 0 24px 48px rgba(0,0,0,0.32); padding: 40px; box-sizing: border-box; display: flex; flex-direction: column; gap: 20px">
+<p style="margin: 0; font-size: 28px; font-weight: 500">Week 1: 4-10 Jan</p>
+<div style="display: flex; flex-direction: column; gap: 4px"><p style="margin: 0; font-size: 15px; letter-spacing: 0.2px; color: #5E6475">This week is a win if…</p><p style="margin: 0; font-family: 'LilyHandAB', cursive; font-size: 51px; line-height: 1.2">the proposal is sent</p></div>
+<div style="height: 1px; background: #E6E0D3"></div>
+<div style="display: flex; flex-direction: column; gap: 10px; font-size: 19px"><p style="margin: 0">▸ Monday 4</p><p style="margin: 0">▸ Tuesday 5</p><p style="margin: 0">▸ Wednesday 6</p><p style="margin: 0">▸ Thursday 7</p><p style="margin: 0">▸ Friday 8</p><p style="margin: 0">▸ Weekend 9 and 10</p></div>
+<div style="height: 1px; background: #E6E0D3"></div>
+<p style="margin: 0; font-size: 15px; letter-spacing: 0.2px; color: #5E6475">Week review: what got done this week</p>
+</div></div></div></div></div></div></div><div class="tf-slide" data-line="Plan your whole week in five minutes." hidden><div class="tf-frame tf-d" style="--w:1280;--h:800"><div class="tf-art"><div style="width: 1280px; height: 800px; display: grid; grid-template-columns: 680px 600px; background: #FAF7F0; font-family: 'Newsreader', Georgia, serif; color: #1A2238; overflow: hidden">
+  <div style="background: #1A2238; padding: 64px; display: flex; align-items: center; justify-content: center">
+<div style="width: 480px; transform: rotate(1.5deg); background-color: #FBF8F1; background-image: radial-gradient(#D6D2CB 1.2px, transparent 1.2px); background-size: 20px 20px; border-radius: 6px; box-shadow: 0 4px 10px rgba(0,0,0,0.22), 0 24px 48px rgba(0,0,0,0.32); padding: 40px; box-sizing: border-box; display: flex; flex-direction: column; gap: 20px">
+      <p style="margin: 0; font-size: 28px; font-weight: 500">This week</p>
+      <div style="display: flex; flex-direction: column; gap: 4px"><p style="margin: 0; font-size: 15px; letter-spacing: 0.2px; color: #5E6475">This week is a win if…</p><p style="margin: 0; font-family: 'LilyHandAB', cursive; font-size: 51px; line-height: 1.15">the proposal is sent</p></div>
+      <div style="height: 1px; background: #E6E0D3"></div>
+      <div style="display: flex; flex-direction: column; gap: 4px"><p style="margin: 0; font-size: 15px; letter-spacing: 0.2px; color: #5E6475">Fixed dates</p><p style="margin: 0; font-size: 20px">Dentist, Thursday 3:30</p></div>
+      <div style="display: flex; flex-direction: column; gap: 4px"><p style="margin: 0; font-size: 15px; letter-spacing: 0.2px; color: #5E6475">Life this week</p><p style="margin: 0; font-size: 20px">&#9744; Book Mum's birthday dinner</p></div>
+      <div style="display: flex; flex-direction: column; gap: 4px"><p style="margin: 0; font-size: 15px; letter-spacing: 0.2px; color: #5E6475">Letting slide this week</p><p style="margin: 0; font-size: 20px">A tidy inbox, and that's fine</p></div>
+    </div>
+  </div>
+  <div style="padding: 0 96px 0 64px; display: flex; flex-direction: column; justify-content: center; gap: 24px">
+<p style="margin: 0; font-family: 'Special Elite', monospace; font-size: 16px; letter-spacing: 1.5px; color: #9B2D24">INT. SUNDAY NIGHT. FIVE MINUTES</p>
+<h2 style="margin: 0; font-weight: 500; font-size: 56px; line-height: 1.08; letter-spacing: -0.5px; text-wrap: balance">Four lines, and your week is <span style="background: #F3E25A; padding: 0 8px; box-decoration-break: clone">planned</span>.</h2>
+<p style="margin: 0; font-style: italic; font-size: 24px; line-height: 1.45; text-wrap: pretty">Pick the one thing that counts, note what can't move, and choose what you'll let slide.</p>
+  </div>
+</div></div></div><div class="tf-frame tf-m" style="--w:375;--h:750"><div class="tf-art"><div style="width:375px;height:750px;box-sizing:border-box;background:#FAF7F0;font-family:'Newsreader',Georgia,serif;color:#1A2238;display:flex;flex-direction:column;overflow:hidden"><div style="padding:40px 28px 24px;display:flex;flex-direction:column;gap:12px"><p style="margin:0;font-family:'Special Elite',monospace;font-size:12px;letter-spacing:1.2px;color:#9B2D24">INT. SUNDAY NIGHT. FIVE MINUTES</p><h2 style="margin:0;font-weight:500;font-size:36px;line-height:1.1;letter-spacing:-0.3px">Four lines, and your week is <span style="background: #F3E25A; padding: 0 8px; box-decoration-break: clone">planned</span>.</h2><p style="margin:0;font-style:italic;font-size:17px;line-height:1.4">Pick the one thing that counts, note what can't move, and choose what you'll let slide.</p></div><div style="flex:1;background:#1A2238;display:flex;align-items:center;justify-content:center;overflow:hidden"><div style="transform:scale(0.64);transform-origin:center"><div style="width: 480px; transform: rotate(1.5deg); background-color: #FBF8F1; background-image: radial-gradient(#D6D2CB 1.2px, transparent 1.2px); background-size: 20px 20px; border-radius: 6px; box-shadow: 0 4px 10px rgba(0,0,0,0.22), 0 24px 48px rgba(0,0,0,0.32); padding: 40px; box-sizing: border-box; display: flex; flex-direction: column; gap: 20px">
+<p style="margin: 0; font-size: 28px; font-weight: 500">This week</p>
+<div style="display: flex; flex-direction: column; gap: 4px"><p style="margin: 0; font-size: 15px; letter-spacing: 0.2px; color: #5E6475">This week is a win if…</p><p style="margin: 0; font-family: 'LilyHandAB', cursive; font-size: 51px; line-height: 1.15">the proposal is sent</p></div>
+<div style="height: 1px; background: #E6E0D3"></div>
+<div style="display: flex; flex-direction: column; gap: 4px"><p style="margin: 0; font-size: 15px; letter-spacing: 0.2px; color: #5E6475">Fixed dates</p><p style="margin: 0; font-size: 20px">Dentist, Thursday 3:30</p></div>
+<div style="display: flex; flex-direction: column; gap: 4px"><p style="margin: 0; font-size: 15px; letter-spacing: 0.2px; color: #5E6475">Life this week</p><p style="margin: 0; font-size: 20px">☐ Book Mum's birthday dinner</p></div>
+<div style="display: flex; flex-direction: column; gap: 4px"><p style="margin: 0; font-size: 15px; letter-spacing: 0.2px; color: #5E6475">Letting slide this week</p><p style="margin: 0; font-size: 20px">A tidy inbox, and that's fine</p></div>
+</div></div></div></div></div></div></div><div class="tf-slide" data-line="Three moments a week, and nothing to set up." hidden><div class="tf-frame tf-d" style="--w:1280;--h:800"><div class="tf-art"><div style="width: 1280px; height: 800px; box-sizing: border-box; padding: 72px 80px; background: #FAF7F0; font-family: 'Newsreader', Georgia, serif; color: #1A2238; display: flex; flex-direction: column; gap: 40px; overflow: hidden">
+<div style="display: flex; flex-direction: column; gap: 16px">
+<p style="margin: 0; font-family: 'Special Elite', monospace; font-size: 16px; letter-spacing: 1.5px; color: #9B2D24">INT. ONE WEEK. THREE MOMENTS</p>
+<h2 style="margin: 0; font-weight: 500; font-size: 56px; line-height: 1.08; letter-spacing: -0.5px">How a <span style="background: #F3E25A; padding: 0 8px">week</span> works.</h2>
+</div>
+<div style="display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 32px; flex: 1">
+<div style="background-color: #FBF8F1; background-image: radial-gradient(#D6D2CB 1.2px, transparent 1.2px); background-size: 20px 20px; border-radius: 6px; box-shadow: 0 2px 6px rgba(26,34,56,0.10), 0 14px 32px rgba(26,34,56,0.12); padding: 36px; box-sizing: border-box; display: flex; flex-direction: column; gap: 14px; transform: rotate(-1deg)">
+<p style="margin: 0; font-family: 'LilyHandAB', cursive; font-size: 74px; line-height: 1; color: #9B2D24">1</p>
+<p style="margin: 0; font-size: 28px; font-weight: 500; line-height: 1.15">Monday, five minutes</p>
+<div style="height: 1px; background: #E6E0D3"></div>
+<p style="margin: 0; font-size: 21px; line-height: 1.45">Fill in the four lines at the top: what would make the week a win, the fixed dates, life this week, and what you&#8217;ll let slide.</p>
+</div>
+<div style="background-color: #FBF8F1; background-image: radial-gradient(#D6D2CB 1.2px, transparent 1.2px); background-size: 20px 20px; border-radius: 6px; box-shadow: 0 2px 6px rgba(26,34,56,0.10), 0 14px 32px rgba(26,34,56,0.12); padding: 36px; box-sizing: border-box; display: flex; flex-direction: column; gap: 14px; transform: rotate(0.8deg)">
+<p style="margin: 0; font-family: 'LilyHandAB', cursive; font-size: 74px; line-height: 1; color: #9B2D24">2</p>
+<p style="margin: 0; font-size: 28px; font-weight: 500; line-height: 1.15">Each day</p>
+<div style="height: 1px; background: #E6E0D3"></div>
+<p style="margin: 0; font-size: 21px; line-height: 1.45">Open that day&#8217;s toggle and jot down what you&#8217;re doing. There&#8217;s nothing to set up.</p>
+</div>
+<div style="background-color: #FBF8F1; background-image: radial-gradient(#D6D2CB 1.2px, transparent 1.2px); background-size: 20px 20px; border-radius: 6px; box-shadow: 0 2px 6px rgba(26,34,56,0.10), 0 14px 32px rgba(26,34,56,0.12); padding: 36px; box-sizing: border-box; display: flex; flex-direction: column; gap: 14px; transform: rotate(-0.6deg)">
+<p style="margin: 0; font-family: 'LilyHandAB', cursive; font-size: 74px; line-height: 1; color: #9B2D24">3</p>
+<p style="margin: 0; font-size: 28px; font-weight: 500; line-height: 1.15">Review the week</p>
+<div style="height: 1px; background: #E6E0D3"></div>
+<p style="margin: 0; font-size: 21px; line-height: 1.45">Write what got done in the week review. Next week is already dated and waiting.</p>
+</div>
+</div>
+</div></div></div><div class="tf-frame tf-m" style="--w:375;--h:750"><div class="tf-art"><div style="width:375px;height:750px;box-sizing:border-box;background:#FAF7F0;font-family:'Newsreader',Georgia,serif;color:#1A2238;display:flex;flex-direction:column;overflow:hidden"><div style="padding:44px 28px 20px;display:flex;flex-direction:column;gap:12px"><p style="margin:0;font-family:'Special Elite',monospace;font-size:12px;letter-spacing:1.2px;color:#9B2D24">INT. ONE WEEK. THREE MOMENTS</p><h2 style="margin:0;font-weight:500;font-size:36px;line-height:1.1;letter-spacing:-0.3px">How a <span style="background: #F3E25A; padding: 0 8px">week</span> works.</h2></div><div style="padding:8px 28px 36px;display:flex;flex-direction:column;gap:16px;flex:1"><div style="background-color:#FBF8F1;background-image:radial-gradient(#D6D2CB 1px,transparent 1px);background-size:16px 16px;border-radius:6px;box-shadow:0 2px 6px rgba(26,34,56,0.10),0 10px 24px rgba(26,34,56,0.12);padding:18px 20px;display:flex;gap:16px;align-items:flex-start;flex:1"><p style="margin:0;font-size:34px;line-height:1;color:#9B2D24;min-width:22px">1</p><div style="display:flex;flex-direction:column;gap:6px"><p style="margin:0;font-size:21px;font-weight:500;line-height:1.15">Monday, five minutes</p><p style="margin:0;font-size:16px;line-height:1.4">Fill in the four lines at the top: what would make the week a win, the fixed dates, life this week, and what you’ll let slide.</p></div></div><div style="background-color:#FBF8F1;background-image:radial-gradient(#D6D2CB 1px,transparent 1px);background-size:16px 16px;border-radius:6px;box-shadow:0 2px 6px rgba(26,34,56,0.10),0 10px 24px rgba(26,34,56,0.12);padding:18px 20px;display:flex;gap:16px;align-items:flex-start;flex:1"><p style="margin:0;font-size:34px;line-height:1;color:#9B2D24;min-width:22px">2</p><div style="display:flex;flex-direction:column;gap:6px"><p style="margin:0;font-size:21px;font-weight:500;line-height:1.15">Each day</p><p style="margin:0;font-size:16px;line-height:1.4">Open that day’s toggle and jot down what you’re doing. There’s nothing to set up.</p></div></div><div style="background-color:#FBF8F1;background-image:radial-gradient(#D6D2CB 1px,transparent 1px);background-size:16px 16px;border-radius:6px;box-shadow:0 2px 6px rgba(26,34,56,0.10),0 10px 24px rgba(26,34,56,0.12);padding:18px 20px;display:flex;gap:16px;align-items:flex-start;flex:1"><p style="margin:0;font-size:34px;line-height:1;color:#9B2D24;min-width:22px">3</p><div style="display:flex;flex-direction:column;gap:6px"><p style="margin:0;font-size:21px;font-weight:500;line-height:1.15">Review the week</p><p style="margin:0;font-size:16px;line-height:1.4">Write what got done in the week review. Next week is already dated and waiting.</p></div></div></div></div></div></div></div><div class="tf-slide" data-line="Already dated, so you start the week you buy it." hidden><div class="tf-frame tf-d" style="--w:1280;--h:800"><div class="tf-art"><div style="width: 1280px; height: 800px; display: grid; grid-template-columns: 600px 680px; background: #FAF7F0; font-family: 'Newsreader', Georgia, serif; color: #1A2238; overflow: hidden">
+  <div style="padding: 0 64px 0 96px; display: flex; flex-direction: column; justify-content: center; gap: 24px">
+<p style="margin: 0; font-family: 'Special Elite', monospace; font-size: 16px; letter-spacing: 1.5px; color: #9B2D24">INT. NEW YEAR. NO SET-UP</p>
+<h2 style="margin: 0; font-weight: 500; font-size: 56px; line-height: 1.08; letter-spacing: -0.5px; text-wrap: balance">Open it and start <span style="background: #F3E25A; padding: 0 8px; box-decoration-break: clone">today</span>.</h2>
+<p style="margin: 0; font-style: italic; font-size: 24px; line-height: 1.45; text-wrap: pretty">All 52 weeks of 2027 are already there, each one dated Monday to Sunday. It opens on this week.</p>
+  </div>
+  <div style="background: #1A2238; padding: 64px; display: flex; align-items: center; justify-content: center">
+<div style="width: 480px; transform: rotate(-1.5deg); background: #FBF8F1; border-radius: 6px; box-shadow: 0 4px 10px rgba(0,0,0,0.22), 0 24px 48px rgba(0,0,0,0.32); padding: 32px 36px; box-sizing: border-box; display: flex; flex-direction: column">
+      <div style="display: flex; gap: 24px; font-size: 15px; color: #5E6475; border-bottom: 1px solid #E6E0D3">
+        <span style="color: #1A2238; border-bottom: 2px solid #1A2238; padding-bottom: 10px; margin-bottom: -1px">This week</span>
+        <span style="padding-bottom: 10px">Future</span>
+        <span style="padding-bottom: 10px">Everything</span>
       </div>
-      <div class="tracker-panel" aria-hidden="true">
-        <div class="tracker-card">
-          <p class="wk">Week 1: 4-10 Jan</p>
-          <div><p class="lab">This week is a win if&hellip;</p><p class="hand">the proposal is sent</p></div>
-          <div class="rule"></div>
-          <ul><li>&#9656; Monday 4</li><li>&#9656; Tuesday 5</li><li>&#9656; Wednesday 6</li><li>&#9656; Thursday 7</li><li>&#9656; Friday 8</li><li>&#9656; Weekend 9 and 10</li></ul>
-          <div class="rule"></div>
-          <p class="lab">Week review: what got done this week</p>
+      
+        <div style="display: flex; justify-content: space-between; padding: 9px 0; border-bottom: 1px solid #E6E0D3; font-size: 18px">
+          <span>Week 1: 4-10 Jan</span>
+          <span style="color: #5E6475">Jan 4 → Jan 10</span>
         </div>
+      
+        <div style="display: flex; justify-content: space-between; padding: 9px 0; border-bottom: 1px solid #E6E0D3; font-size: 18px">
+          <span>Week 2: 11-17 Jan</span>
+          <span style="color: #5E6475">Jan 11 → Jan 17</span>
+        </div>
+      
+        <div style="display: flex; justify-content: space-between; padding: 9px 0; border-bottom: 1px solid #E6E0D3; font-size: 18px">
+          <span>Week 3: 18-24 Jan</span>
+          <span style="color: #5E6475">Jan 18 → Jan 24</span>
+        </div>
+      
+        <div style="display: flex; justify-content: space-between; padding: 9px 0; border-bottom: 1px solid #E6E0D3; font-size: 18px">
+          <span>Week 4: 25-31 Jan</span>
+          <span style="color: #5E6475">Jan 25 → Jan 31</span>
+        </div>
+      
+        <div style="display: flex; justify-content: space-between; padding: 9px 0; border-bottom: 1px solid #E6E0D3; font-size: 18px">
+          <span>Week 5: 1-7 Feb</span>
+          <span style="color: #5E6475">Feb 1 → Feb 7</span>
+        </div>
+      
+        <div style="display: flex; justify-content: space-between; padding: 9px 0; border-bottom: 1px solid #E6E0D3; font-size: 18px">
+          <span>Week 6: 8-14 Feb</span>
+          <span style="color: #5E6475">Feb 8 → Feb 14</span>
+        </div>
+      
+        <div style="display: flex; justify-content: space-between; padding: 9px 0; border-bottom: 1px solid #E6E0D3; font-size: 18px">
+          <span>Week 7: 15-21 Feb</span>
+          <span style="color: #5E6475">Feb 15 → Feb 21</span>
+        </div>
+      
+        <div style="display: flex; justify-content: space-between; padding: 9px 0; border-bottom: 1px solid #E6E0D3; font-size: 18px">
+          <span>Week 8: 22-28 Feb</span>
+          <span style="color: #5E6475">Feb 22 → Feb 28</span>
+        </div>
+      
+        <div style="display: flex; justify-content: space-between; padding: 9px 0; border-bottom: 1px solid #E6E0D3; font-size: 18px">
+          <span>Week 9: 1-7 Mar</span>
+          <span style="color: #5E6475">Mar 1 → Mar 7</span>
+        </div>
+      
+      <p style="margin: 0; padding-top: 12px; font-size: 17px; color: #5E6475">… through to Week 52: 27 Dec-2 Jan</p>
+    </div>
+  </div>
+</div></div></div><div class="tf-frame tf-m" style="--w:375;--h:750"><div class="tf-art"><div style="width:375px;height:750px;box-sizing:border-box;background:#FAF7F0;font-family:'Newsreader',Georgia,serif;color:#1A2238;display:flex;flex-direction:column;overflow:hidden"><div style="padding:40px 28px 24px;display:flex;flex-direction:column;gap:12px"><p style="margin:0;font-family:'Special Elite',monospace;font-size:12px;letter-spacing:1.2px;color:#9B2D24">INT. NEW YEAR. NO SET-UP</p><h2 style="margin:0;font-weight:500;font-size:36px;line-height:1.1;letter-spacing:-0.3px">Open it and start <span style="background: #F3E25A; padding: 0 8px; box-decoration-break: clone">today</span>.</h2><p style="margin:0;font-style:italic;font-size:17px;line-height:1.4">All 52 weeks of 2027 are already there, each one dated Monday to Sunday. It opens on this week.</p></div><div style="flex:1;background:#1A2238;display:flex;align-items:center;justify-content:center;overflow:hidden"><div style="transform:scale(0.64);transform-origin:center"><div style="width: 480px; transform: rotate(-1.5deg); background: #FBF8F1; border-radius: 6px; box-shadow: 0 4px 10px rgba(0,0,0,0.22), 0 24px 48px rgba(0,0,0,0.32); padding: 32px 36px; box-sizing: border-box; display: flex; flex-direction: column">
+<div style="display: flex; gap: 24px; font-size: 15px; color: #5E6475; border-bottom: 1px solid #E6E0D3">
+<span style="color: #1A2238; border-bottom: 2px solid #1A2238; padding-bottom: 10px; margin-bottom: -1px">This week</span>
+<span style="padding-bottom: 10px">Future</span>
+<span style="padding-bottom: 10px">Everything</span>
+</div>
+<div style="display: flex; justify-content: space-between; padding: 9px 0; border-bottom: 1px solid #E6E0D3; font-size: 18px">
+<span>Week 1: 4-10 Jan</span>
+<span style="color: #5E6475">Jan 4 → Jan 10</span>
+</div>
+<div style="display: flex; justify-content: space-between; padding: 9px 0; border-bottom: 1px solid #E6E0D3; font-size: 18px">
+<span>Week 2: 11-17 Jan</span>
+<span style="color: #5E6475">Jan 11 → Jan 17</span>
+</div>
+<div style="display: flex; justify-content: space-between; padding: 9px 0; border-bottom: 1px solid #E6E0D3; font-size: 18px">
+<span>Week 3: 18-24 Jan</span>
+<span style="color: #5E6475">Jan 18 → Jan 24</span>
+</div>
+<div style="display: flex; justify-content: space-between; padding: 9px 0; border-bottom: 1px solid #E6E0D3; font-size: 18px">
+<span>Week 4: 25-31 Jan</span>
+<span style="color: #5E6475">Jan 25 → Jan 31</span>
+</div>
+<div style="display: flex; justify-content: space-between; padding: 9px 0; border-bottom: 1px solid #E6E0D3; font-size: 18px">
+<span>Week 5: 1-7 Feb</span>
+<span style="color: #5E6475">Feb 1 → Feb 7</span>
+</div>
+<div style="display: flex; justify-content: space-between; padding: 9px 0; border-bottom: 1px solid #E6E0D3; font-size: 18px">
+<span>Week 6: 8-14 Feb</span>
+<span style="color: #5E6475">Feb 8 → Feb 14</span>
+</div>
+<div style="display: flex; justify-content: space-between; padding: 9px 0; border-bottom: 1px solid #E6E0D3; font-size: 18px">
+<span>Week 7: 15-21 Feb</span>
+<span style="color: #5E6475">Feb 15 → Feb 21</span>
+</div>
+<div style="display: flex; justify-content: space-between; padding: 9px 0; border-bottom: 1px solid #E6E0D3; font-size: 18px">
+<span>Week 8: 22-28 Feb</span>
+<span style="color: #5E6475">Feb 22 → Feb 28</span>
+</div>
+<div style="display: flex; justify-content: space-between; padding: 9px 0; border-bottom: 1px solid #E6E0D3; font-size: 18px">
+<span>Week 9: 1-7 Mar</span>
+<span style="color: #5E6475">Mar 1 → Mar 7</span>
+</div>
+<p style="margin: 0; padding-top: 12px; font-size: 17px; color: #5E6475">… through to Week 52: 27 Dec-2 Jan</p>
+</div></div></div></div></div></div></div><div class="tf-slide" data-line="Built from a year of planning my own weeks." hidden><div class="tf-frame tf-d" style="--w:1280;--h:800"><div class="tf-art"><div style="width: 1280px; height: 800px; display: grid; grid-template-columns: 680px 600px; background: #FAF7F0; font-family: 'Newsreader', Georgia, serif; color: #1A2238; overflow: hidden">
+  <div style="background: #1A2238; padding: 64px; display: flex; align-items: center; justify-content: center">
+<div style="position: relative; width: 440px; height: 420px">
+      <div style="position: absolute; left: 0px; top: 30px; width: 360px; height: 360px; transform: rotate(-6deg); background: #EFEAE0; border-radius: 6px; box-shadow: 0 4px 10px rgba(0,0,0,0.22), 0 24px 48px rgba(0,0,0,0.32); padding: 32px; box-sizing: border-box"><p style="margin: 0; font-size: 22px; color: #5E6475">Week 47</p></div>
+      <div style="position: absolute; left: 30px; top: 15px; width: 360px; height: 360px; transform: rotate(-2deg); background: #EFEAE0; border-radius: 6px; box-shadow: 0 4px 10px rgba(0,0,0,0.22), 0 24px 48px rgba(0,0,0,0.32); padding: 32px; box-sizing: border-box"><p style="margin: 0; font-size: 22px; color: #5E6475">Week 48</p></div>
+      <div style="position: absolute; left: 60px; top: 0; width: 380px; transform: rotate(2.5deg); background-color: #FBF8F1; background-image: radial-gradient(#D6D2CB 1.2px, transparent 1.2px); background-size: 20px 20px; border-radius: 6px; box-shadow: 0 4px 10px rgba(0,0,0,0.22), 0 24px 48px rgba(0,0,0,0.32); padding: 40px; box-sizing: border-box; display: flex; flex-direction: column; gap: 14px">
+        <p style="margin: 0; font-size: 26px; font-weight: 500">Week 49</p>
+        <p style="margin: 0; font-size: 15px; letter-spacing: 0.2px; color: #5E6475">Week review: what got done</p>
+        <div style="height: 1px; background: #E6E0D3"></div>
+        <p style="margin: 0; font-size: 19px; line-height: 1.4">&#10003; Proposal sent</p><p style="margin: 0; font-size: 19px; line-height: 1.4">&#10003; Chapter three drafted</p><p style="margin: 0; font-size: 19px; line-height: 1.4">&#10003; Called Mum</p><p style="margin: 0; font-size: 19px; line-height: 1.4">&#10003; Herb garden planted</p>
+        <p style="margin: 8px 0 0; font-family: 'LilyHandAB', cursive; font-size: 51px">a good week</p>
       </div>
     </div>
+  </div>
+  <div style="padding: 0 96px 0 64px; display: flex; flex-direction: column; justify-content: center; gap: 24px">
+<p style="margin: 0; font-family: 'Special Elite', monospace; font-size: 16px; letter-spacing: 1.5px; color: #9B2D24">INT. FRIDAY AFTERNOON. THE REVIEW</p>
+<h2 style="margin: 0; font-weight: 500; font-size: 56px; line-height: 1.08; letter-spacing: -0.5px; text-wrap: balance">I've planned every week in this for over a <span style="background: #F3E25A; padding: 0 8px; box-decoration-break: clone">year</span>.</h2>
+<p style="margin: 0; font-style: italic; font-size: 24px; line-height: 1.45; text-wrap: pretty">Each week I kept what I actually used and cut what I didn't, until only this was left.</p>
+<p style="margin: 8px 0 0; font-size: 18px; letter-spacing: 0.2px">Lily Robbins, writer</p>
+  </div>
+</div></div></div><div class="tf-frame tf-m" style="--w:375;--h:750"><div class="tf-art"><div style="width:375px;height:750px;box-sizing:border-box;background:#FAF7F0;font-family:'Newsreader',Georgia,serif;color:#1A2238;display:flex;flex-direction:column;overflow:hidden"><div style="padding:40px 28px 24px;display:flex;flex-direction:column;gap:12px"><p style="margin:0;font-family:'Special Elite',monospace;font-size:12px;letter-spacing:1.2px;color:#9B2D24">INT. FRIDAY AFTERNOON. THE REVIEW</p><h2 style="margin:0;font-weight:500;font-size:36px;line-height:1.1;letter-spacing:-0.3px">I've planned every week in this for over a <span style="background: #F3E25A; padding: 0 8px; box-decoration-break: clone">year</span>.</h2><p style="margin:0;font-style:italic;font-size:17px;line-height:1.4">Each week I kept what I actually used and cut what I didn't, until only this was left.</p><p style="margin:0;font-size:15px">Lily Robbins, writer</p></div><div style="flex:1;background:#1A2238;display:flex;align-items:center;justify-content:center;overflow:hidden"><div style="transform:scale(0.7);transform-origin:center"><div style="position: relative; width: 440px; height: 420px">
+<div style="position: absolute; left: 0px; top: 30px; width: 360px; height: 360px; transform: rotate(-6deg); background: #EFEAE0; border-radius: 6px; box-shadow: 0 4px 10px rgba(0,0,0,0.22), 0 24px 48px rgba(0,0,0,0.32); padding: 32px; box-sizing: border-box"><p style="margin: 0; font-size: 22px; color: #5E6475">Week 47</p></div>
+<div style="position: absolute; left: 30px; top: 15px; width: 360px; height: 360px; transform: rotate(-2deg); background: #EFEAE0; border-radius: 6px; box-shadow: 0 4px 10px rgba(0,0,0,0.22), 0 24px 48px rgba(0,0,0,0.32); padding: 32px; box-sizing: border-box"><p style="margin: 0; font-size: 22px; color: #5E6475">Week 48</p></div>
+<div style="position: absolute; left: 60px; top: 0; width: 380px; transform: rotate(2.5deg); background-color: #FBF8F1; background-image: radial-gradient(#D6D2CB 1.2px, transparent 1.2px); background-size: 20px 20px; border-radius: 6px; box-shadow: 0 4px 10px rgba(0,0,0,0.22), 0 24px 48px rgba(0,0,0,0.32); padding: 40px; box-sizing: border-box; display: flex; flex-direction: column; gap: 14px">
+<p style="margin: 0; font-size: 26px; font-weight: 500">Week 49</p>
+<p style="margin: 0; font-size: 15px; letter-spacing: 0.2px; color: #5E6475">Week review: what got done</p>
+<div style="height: 1px; background: #E6E0D3"></div>
+<p style="margin: 0; font-size: 19px; line-height: 1.4">✓ Proposal sent</p><p style="margin: 0; font-size: 19px; line-height: 1.4">✓ Chapter three drafted</p><p style="margin: 0; font-size: 19px; line-height: 1.4">✓ Called Mum</p><p style="margin: 0; font-size: 19px; line-height: 1.4">✓ Herb garden planted</p>
+<p style="margin: 8px 0 0; font-family: 'LilyHandAB', cursive; font-size: 51px">a good week</p>
+</div>
+</div></div></div></div></div></div></div><div class="tf-slide" data-line="Two minutes from buying to planning your first week." hidden><div class="tf-frame tf-d" style="--w:1280;--h:800"><div class="tf-art"><div style="width: 1280px; height: 800px; box-sizing: border-box; padding: 72px 80px; background: #FAF7F0; font-family: 'Newsreader', Georgia, serif; color: #1A2238; display: flex; flex-direction: column; gap: 40px; overflow: hidden">
+<div style="display: flex; flex-direction: column; gap: 16px">
+<p style="margin: 0; font-family: 'Special Elite', monospace; font-size: 16px; letter-spacing: 1.5px; color: #9B2D24">INT. AFTER YOU BUY. TWO MINUTES</p>
+<h2 style="margin: 0; font-weight: 500; font-size: 56px; line-height: 1.08; letter-spacing: -0.5px">Up and running in <span style="background: #F3E25A; padding: 0 8px">two minutes</span>.</h2>
+</div>
+<div style="display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 32px; flex: 1">
+<div style="background-color: #FBF8F1; background-image: radial-gradient(#D6D2CB 1.2px, transparent 1.2px); background-size: 20px 20px; border-radius: 6px; box-shadow: 0 2px 6px rgba(26,34,56,0.10), 0 14px 32px rgba(26,34,56,0.12); padding: 36px; box-sizing: border-box; display: flex; flex-direction: column; gap: 14px; transform: rotate(-1deg)">
+<p style="margin: 0; font-family: 'LilyHandAB', cursive; font-size: 74px; line-height: 1; color: #9B2D24">1</p>
+<p style="margin: 0; font-size: 28px; font-weight: 500; line-height: 1.15">Open the link</p>
+<div style="height: 1px; background: #E6E0D3"></div>
+<p style="margin: 0; font-size: 21px; line-height: 1.45">After you buy, Gumroad gives you a button that opens the template in Notion.</p>
+</div>
+<div style="background-color: #FBF8F1; background-image: radial-gradient(#D6D2CB 1.2px, transparent 1.2px); background-size: 20px 20px; border-radius: 6px; box-shadow: 0 2px 6px rgba(26,34,56,0.10), 0 14px 32px rgba(26,34,56,0.12); padding: 36px; box-sizing: border-box; display: flex; flex-direction: column; gap: 14px; transform: rotate(0.8deg)">
+<p style="margin: 0; font-family: 'LilyHandAB', cursive; font-size: 74px; line-height: 1; color: #9B2D24">2</p>
+<p style="margin: 0; font-size: 28px; font-weight: 500; line-height: 1.15">Click Duplicate</p>
+<div style="height: 1px; background: #E6E0D3"></div>
+<p style="margin: 0; font-size: 21px; line-height: 1.45">It copies straight into your own Notion. A free Notion account is all you need.</p>
+</div>
+<div style="background-color: #FBF8F1; background-image: radial-gradient(#D6D2CB 1.2px, transparent 1.2px); background-size: 20px 20px; border-radius: 6px; box-shadow: 0 2px 6px rgba(26,34,56,0.10), 0 14px 32px rgba(26,34,56,0.12); padding: 36px; box-sizing: border-box; display: flex; flex-direction: column; gap: 14px; transform: rotate(-0.6deg)">
+<p style="margin: 0; font-family: 'LilyHandAB', cursive; font-size: 74px; line-height: 1; color: #9B2D24">3</p>
+<p style="margin: 0; font-size: 28px; font-weight: 500; line-height: 1.15">Start this week</p>
+<div style="height: 1px; background: #E6E0D3"></div>
+<p style="margin: 0; font-size: 21px; line-height: 1.45">All 52 weeks of 2027 are already dated, so open this week and fill in the four lines.</p>
+</div>
+</div>
+</div></div></div><div class="tf-frame tf-m" style="--w:375;--h:750"><div class="tf-art"><div style="width:375px;height:750px;box-sizing:border-box;background:#FAF7F0;font-family:'Newsreader',Georgia,serif;color:#1A2238;display:flex;flex-direction:column;overflow:hidden"><div style="padding:44px 28px 20px;display:flex;flex-direction:column;gap:12px"><p style="margin:0;font-family:'Special Elite',monospace;font-size:12px;letter-spacing:1.2px;color:#9B2D24">INT. AFTER YOU BUY. TWO MINUTES</p><h2 style="margin:0;font-weight:500;font-size:36px;line-height:1.1;letter-spacing:-0.3px">Up and running in <span style="background: #F3E25A; padding: 0 8px">two minutes</span>.</h2></div><div style="padding:8px 28px 36px;display:flex;flex-direction:column;gap:16px;flex:1"><div style="background-color:#FBF8F1;background-image:radial-gradient(#D6D2CB 1px,transparent 1px);background-size:16px 16px;border-radius:6px;box-shadow:0 2px 6px rgba(26,34,56,0.10),0 10px 24px rgba(26,34,56,0.12);padding:18px 20px;display:flex;gap:16px;align-items:flex-start;flex:1"><p style="margin:0;font-size:34px;line-height:1;color:#9B2D24;min-width:22px">1</p><div style="display:flex;flex-direction:column;gap:6px"><p style="margin:0;font-size:21px;font-weight:500;line-height:1.15">Open the link</p><p style="margin:0;font-size:16px;line-height:1.4">After you buy, Gumroad gives you a button that opens the template in Notion.</p></div></div><div style="background-color:#FBF8F1;background-image:radial-gradient(#D6D2CB 1px,transparent 1px);background-size:16px 16px;border-radius:6px;box-shadow:0 2px 6px rgba(26,34,56,0.10),0 10px 24px rgba(26,34,56,0.12);padding:18px 20px;display:flex;gap:16px;align-items:flex-start;flex:1"><p style="margin:0;font-size:34px;line-height:1;color:#9B2D24;min-width:22px">2</p><div style="display:flex;flex-direction:column;gap:6px"><p style="margin:0;font-size:21px;font-weight:500;line-height:1.15">Click Duplicate</p><p style="margin:0;font-size:16px;line-height:1.4">It copies straight into your own Notion. A free Notion account is all you need.</p></div></div><div style="background-color:#FBF8F1;background-image:radial-gradient(#D6D2CB 1px,transparent 1px);background-size:16px 16px;border-radius:6px;box-shadow:0 2px 6px rgba(26,34,56,0.10),0 10px 24px rgba(26,34,56,0.12);padding:18px 20px;display:flex;gap:16px;align-items:flex-start;flex:1"><p style="margin:0;font-size:34px;line-height:1;color:#9B2D24;min-width:22px">3</p><div style="display:flex;flex-direction:column;gap:6px"><p style="margin:0;font-size:21px;font-weight:500;line-height:1.15">Start this week</p><p style="margin:0;font-size:16px;line-height:1.4">All 52 weeks of 2027 are already dated, so open this week and fill in the four lines.</p></div></div></div></div></div></div></div></div>
+        <div class="tf-cta"><p class="tf-line">US$5 for all 52 weeks of 2027.</p><a class="btn" href="https://lilyjrobbins.gumroad.com/l/weeklytracker" target="_blank" rel="noopener noreferrer">Get the tracker, US$5</a></div>
+      </div>
+  
   </section>
 
   <section aria-labelledby="inside" id="subscribe">
@@ -1323,5 +1562,14 @@ addEventListener("message",e=>{const d=e.data||{};const f=document.getElementByI
  addEventListener("message",e=>{const d=e.data||{};if(d.journey2State){st=d.journey2State;bar.querySelector('[data-go="prev"]').textContent=st.prev;bar.querySelector('[data-go="next"]').textContent=st.next;document.getElementById("pbar-count").textContent=st.open?(st.cur+1)+" of "+st.total:"";place()}});
  bar.addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;const f=frame();if(f)f.contentWindow.postMessage({journey2Go:b.dataset.go},"*")});
  addEventListener("scroll",place,{passive:true});addEventListener("resize",place)})();
+</script>
+
+<script>
+(function(){const r=document.getElementById("tflip");if(!r)return;const sl=[...r.querySelectorAll(".tf-slide")];let i=0;
+ const cnt=r.querySelector(".tf-count"),line=r.querySelector(".tf-line"),bk=r.querySelector('[data-go="-1"]'),nx=r.querySelector('[data-go="1"]');
+ function fit(){r.querySelectorAll(".tf-frame").forEach(f=>{const w=f.clientWidth||f.parentElement.clientWidth;const W=+getComputedStyle(f).getPropertyValue("--w");if(w&&W)f.style.setProperty("--s",w/W)})}
+ function show(n){i=Math.max(0,Math.min(sl.length-1,n));sl.forEach((s,k)=>s.hidden=k!==i);cnt.textContent=(i+1)+" of "+sl.length;line.textContent=sl[i].dataset.line;bk.disabled=i===0;nx.textContent=i===sl.length-1?"Start again":"Next";fit()}
+ r.addEventListener("click",e=>{const b=e.target.closest("[data-go]");if(!b)return;if(b===nx&&i===sl.length-1)return show(0);show(i+ +b.dataset.go)});
+ addEventListener("resize",fit);try{new ResizeObserver(fit).observe(r)}catch(e){}show(0)})();
 </script>
 </body></html>
